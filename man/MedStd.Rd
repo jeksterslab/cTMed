@@ -49,7 +49,7 @@ total, direct, and indirect effects.}
 This function computes the standardized total, direct, and indirect effects
 of the independent variable \eqn{X}
 on the dependent variable \eqn{Y}
-through mediator variables \eqn{\mathbf{m}}
+through mediator variables \eqn{\boldsymbol{m}}
 over a specific time interval \eqn{\Delta t}
 or a range of time intervals
 using the first-order stochastic differential equation model's

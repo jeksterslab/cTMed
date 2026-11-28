@@ -43,12 +43,12 @@ The `cTMed` package provides a bootstrap approach, in addition to the delta and 
 
 ```{r}
 #| include = FALSE
-set.seed(42)
+set.seed(seed = 42)
 n <- 100
 time <- 1000
 delta_t <- 0.10
 k <- p <- 3
-iden <- diag(k)
+iden <- diag(x = k)
 null_vec <- rep(x = 0, times = k)
 null_mat <- matrix(
   data = 0,
@@ -70,7 +70,7 @@ sigma0 <- matrix(
   ),
   nrow = 3
 )
-sigma0_l <- t(chol(sigma0))
+sigma0_l <- t(x = chol(x = sigma0))
 mu <- null_vec
 phi <- matrix(
   data = c(
@@ -87,7 +87,7 @@ phi <- matrix(
   nrow = k
 )
 beta_var1 <- expm::expm(
-  phi
+  x = phi
 )
 sigma <- matrix(
   data = c(
@@ -103,17 +103,17 @@ sigma <- matrix(
   ),
   nrow = p
 )
-sigma_l <- t(chol(sigma))
+sigma_l <- t(x = chol(x = sigma))
 nu <- null_vec
 lambda <- iden
 theta <- 0.2 * iden
-theta_l <- t(chol(theta))
+theta_l <- t(x = chol(x = theta))
 ```
 
 ```{r}
 #| include = FALSE
-library(simStateSpace)
-sim <- SimSSMOUFixed(
+library(package = simStateSpace)
+sim <- simStateSpace::SimSSMOUFixed(
   n = n,
   time = time,
   delta_t = delta_t,
@@ -127,18 +127,18 @@ sim <- SimSSMOUFixed(
   theta_l = theta_l,
   type = 0
 )
-data <- as.data.frame(sim)
-colnames(data) <- c("id", "time", "x", "m", "y")
+data <- as.data.frame(x = sim)
+colnames(x = data) <- c("id", "time", "x", "m", "y")
 ```
 
 ```{r}
 #| include = FALSE
-library(dynr)
+library(package = dynr)
 ```
 
 ```{r}
 #| include = FALSE
-dynr_data <- dynr.data(
+dynr_data <- dynr::dynr.data(
   dataframe = data,
   id = "id",
   time = "time",
@@ -148,7 +148,7 @@ dynr_data <- dynr.data(
 
 ```{r}
 #| include = FALSE
-dynr_initial <- prep.initial(
+dynr_initial <- dynr::prep.initial(
   values.inistate = c(
     0, 0, 0
   ),
@@ -176,8 +176,8 @@ dynr_initial <- prep.initial(
 
 ```{r}
 #| include = FALSE
-dynr_measurement <- prep.measurement(
-  values.load = diag(3),
+dynr_measurement <- dynr::prep.measurement(
+  values.load = diag(x = 3),
   params.load = matrix(
     data = "fixed",
     nrow = 3,
@@ -190,7 +190,7 @@ dynr_measurement <- prep.measurement(
 
 ```{r}
 #| include = FALSE
-dynr_dynamics <- prep.formulaDynamics(
+dynr_dynamics <- dynr::prep.formulaDynamics(
   formula = list(
     eta_x ~ phi_1_1 * eta_x + phi_1_2 * eta_m + phi_1_3 * eta_y,
     eta_m ~ phi_2_1 * eta_x + phi_2_2 * eta_m + phi_2_3 * eta_y,
@@ -207,9 +207,9 @@ dynr_dynamics <- prep.formulaDynamics(
 
 ```{r}
 #| include = FALSE
-dynr_noise <- prep.noise(
+dynr_noise <- dynr::prep.noise(
   values.latent = matrix(
-    data = 0.2 * diag(3),
+    data = 0.2 * diag(x = 3),
     nrow = 3
   ),
   params.latent = matrix(
@@ -220,7 +220,7 @@ dynr_noise <- prep.noise(
     ),
     nrow = 3
   ),
-  values.observed = 0.2 * diag(3),
+  values.observed = 0.2 * diag(x = 3),
   params.observed = matrix(
     data = c(
       "theta_1_1", "fixed", "fixed",
@@ -234,7 +234,7 @@ dynr_noise <- prep.noise(
 
 ```{r}
 #| include = FALSE
-dynr_model <- dynr.model(
+dynr_model <- dynr::dynr.model(
   data = dynr_data,
   initial = dynr_initial,
   measurement = dynr_measurement,
@@ -243,8 +243,8 @@ dynr_model <- dynr.model(
   outfile = "fit-ct-var-dynr.c"
 )
 dynr_model@options$maxeval <- 100000
-lb <- ub <- rep(NA, times = length(dynr_model$xstart))
-names(ub) <- names(lb) <- names(dynr_model$xstart)
+lb <- ub <- rep(x = NA, times = length(x = dynr_model$xstart))
+names(x = ub) <- names(x = lb) <- names(x = dynr_model$xstart)
 lb[
   c(
     "phi_1_1", "phi_2_1", "phi_3_1",
@@ -265,8 +265,8 @@ dynr_model$ub <- ub
 
 ```{r}
 #| include = FALSE
-fit <- dynr.cook(
-  dynr_model,
+fit <- dynr::dynr.cook(
+  dynrModel = dynr_model,
   verbose = FALSE
 )
 ```
@@ -274,13 +274,13 @@ fit <- dynr.cook(
 In this example, we will use the fitted model from [Fit the Continuous-Time Vector Autoregressive Model Using the dynr Package](https://jeksterslab.github.io/cTMed/articles/fit-ct-var-dynr.html). The object `fit` represents a fitted CT-VAR model created using the `dynr` package.
 
 ```{r}
-summary(fit)
+summary(object = fit)
 ```
 
 We need to extract the estimated parameters from the fitted object, which will be used to generate bootstrap samples.
 
 ```{r}
-est <- coef(fit)
+est <- stats::coef(object = fit)
 n
 time
 delta_t
@@ -313,7 +313,7 @@ sigma0 <- matrix(
   ncol = 3
 )
 sigma0
-sigma0_l <- t(chol(sigma0))
+sigma0_l <- t(x = chol(x = sigma0))
 phi <- matrix(
   data = est[
     c(
@@ -344,9 +344,9 @@ sigma <- matrix(
   ncol = 3
 )
 sigma
-sigma_l <- t(chol(sigma))
-theta <- diag(3)
-diag(theta) <- est[
+sigma_l <- t(x = chol(x = sigma))
+theta <- diag(x = 3)
+diag(x = theta) <- est[
   c(
     "theta_1_1",
     "theta_2_2",
@@ -354,7 +354,7 @@ diag(theta) <- est[
   )
 ]
 theta
-theta_l <- t(chol(theta))
+theta_l <- t(x = chol(x = theta))
 ```
 
 ```{r}
@@ -370,8 +370,8 @@ The `ncores = parallel::detectCores()` argument instructs the function to use al
 > **_NOTE:_**  Fitting the CT-VAR model multiple times is computationally intensive. 
 
 ```{r}
-library(bootStateSpace)
-boot <- PBSSMOUFixed(
+library(package = bootStateSpace)
+boot <- bootStateSpace::PBSSMOUFixed(
   R = R,
   path = path,
   prefix = prefix,
@@ -395,11 +395,11 @@ boot <- PBSSMOUFixed(
 The `extract` function from the `bootStateSpace` package is used to extract the bootstrap phi matrices as well as the sigma matrices.
 
 ```{r}
-phi <- extract(object = boot, what = "phi")
+phi <- bootStateSpace::extract(object = boot, what = "phi")
 ```
 
 ```{r}
-sigma <- extract(object = boot, what = "sigma")
+sigma <- bootStateSpace::extract(object = boot, what = "sigma")
 ```
 
 In this example, we calculate total and indirect effect centrality for the variables `x`, `m`, and `y` over time intervals ranging from 0 to 10. Unlike the path-specific mediation functions, the centrality functions do not require `from`, `to`, or `med` arguments because centrality is computed for each variable in the dynamic system.
@@ -430,7 +430,7 @@ phi_hat <- matrix(
   nrow = 3,
   ncol = 3
 )
-colnames(phi_hat) <- rownames(phi_hat) <- c("x", "m", "y")
+colnames(x = phi_hat) <- rownames(x = phi_hat) <- c("x", "m", "y")
 ```
 
 For the standardized centrality estimates, the estimated process noise covariance matrix from the original sample is also needed.
@@ -448,7 +448,7 @@ sigma_hat <- matrix(
   nrow = 3,
   ncol = 3
 )
-colnames(sigma_hat) <- rownames(sigma_hat) <- c("x", "m", "y")
+colnames(x = sigma_hat) <- rownames(x = sigma_hat) <- c("x", "m", "y")
 ```
 
 ## Bootstrap Method: Unstandardized Centrality
@@ -456,7 +456,7 @@ colnames(sigma_hat) <- rownames(sigma_hat) <- c("x", "m", "y")
 The following code generates bootstrap confidence intervals for the unstandardized total effect centrality.
 
 ```{r}
-library(cTMed)
+library(package = cTMed)
 boot_total <- BootTotalCentral(
   phi = phi,
   phi_hat = phi_hat,
@@ -466,8 +466,8 @@ boot_total <- BootTotalCentral(
 ```
 
 ```{r boot-total-central}
-plot(boot_total)
-plot(boot_total, type = "bc")
+plot(x = boot_total)
+plot(x = boot_total, type = "bc")
 ```
 
 The following code generates bootstrap confidence intervals for the unstandardized indirect effect centrality.
@@ -482,8 +482,8 @@ boot_indirect <- BootIndirectCentral(
 ```
 
 ```{r boot-indirect-central}
-plot(boot_indirect)
-plot(boot_indirect, type = "bc")
+plot(x = boot_indirect)
+plot(x = boot_indirect, type = "bc")
 ```
 
 ## Bootstrap Method: Standardized Centrality
@@ -502,8 +502,8 @@ boot_total_std <- BootTotalCentralStd(
 ```
 
 ```{r boot-total-central-std}
-plot(boot_total_std)
-plot(boot_total_std, type = "bc")
+plot(x = boot_total_std)
+plot(x = boot_total_std, type = "bc")
 ```
 
 The following code generates bootstrap confidence intervals for the standardized indirect effect centrality.
@@ -520,15 +520,15 @@ boot_indirect_std <- BootIndirectCentralStd(
 ```
 
 ```{r boot-indirect-central-std}
-plot(boot_indirect_std)
-plot(boot_indirect_std, type = "bc")
+plot(x = boot_indirect_std)
+plot(x = boot_indirect_std, type = "bc")
 ```
 
 ## References
 
 ```{r}
 #| include = FALSE
-unlink(c("fit-ct-var-dynr.c", "fit-ct-var-dynr.s", "fit-ct-var-dynr.so", "fit-ct-var-dynr.o"))
+unlink(x = c("fit-ct-var-dynr.c", "fit-ct-var-dynr.s", "fit-ct-var-dynr.so", "fit-ct-var-dynr.o"))
 ```
 
 ```{r}

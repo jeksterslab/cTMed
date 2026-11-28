@@ -48,7 +48,11 @@ If \code{ncores = NULL},
 use a single core.
 Consider using multiple cores
 when number of replications \code{R}
-is a large value.}
+is a large value.
+With more than one core, limit the BLAS library to one thread
+(for example, set the environment variable
+\code{OPENBLAS_NUM_THREADS=1} before starting R);
+otherwise the workers can oversubscribe the cores.}
 
 \item{tol}{Numeric.
 Smallest possible time interval to allow.}

@@ -32,12 +32,12 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| echo = FALSE
-set.seed(42)
+set.seed(seed = 42)
 n <- 100
 time <- 1000
 delta_t <- 0.10
 k <- p <- 3
-iden <- diag(k)
+iden <- diag(x = k)
 null_vec <- rep(x = 0, times = k)
 null_mat <- matrix(
   data = 0,
@@ -59,7 +59,7 @@ sigma0 <- matrix(
   ),
   nrow = 3
 )
-sigma0_l <- t(chol(sigma0))
+sigma0_l <- t(x = chol(x = sigma0))
 mu <- null_vec
 phi <- matrix(
   data = c(
@@ -76,7 +76,7 @@ phi <- matrix(
   nrow = p
 )
 beta_var1 <- expm::expm(
-  phi
+  x = phi
 )
 sigma <- matrix(
   data = c(
@@ -92,11 +92,11 @@ sigma <- matrix(
   ),
   nrow = p
 )
-sigma_l <- t(chol(sigma))
+sigma_l <- t(x = chol(x = sigma))
 nu <- null_vec
 lambda <- iden
 theta <- 0.2 * iden
-theta_l <- t(chol(theta))
+theta_l <- t(x = chol(x = theta))
 ```
 
 ## Data Generation Using the `SimSSMOUFixed` Function from the `simStateSpace` Package
@@ -119,8 +119,8 @@ theta_l # theta_l <- t(chol(theta))
 ```
 
 ```{r}
-library(simStateSpace)
-sim <- SimSSMOUFixed(
+library(package = simStateSpace)
+sim <- simStateSpace::SimSSMOUFixed(
   n = n,
   time = time,
   delta_t = delta_t,
@@ -134,9 +134,9 @@ sim <- SimSSMOUFixed(
   theta_l = theta_l,
   type = 0
 )
-data <- as.data.frame(sim)
-colnames(data) <- c("id", "time", "x", "m", "y")
-head(data)
+data <- as.data.frame(x = sim)
+colnames(x = data) <- c("id", "time", "x", "m", "y")
+utils::head(x = data)
 ```
 
 ## Model Fitting
@@ -145,11 +145,11 @@ We use the `OpenMx` package to fit the continuous-time vector autoregressive mod
 
 ```{r}
 #| include = FALSE
-library(OpenMx)
+library(package = OpenMx)
 ```
 
 ```{r}
-library(OpenMx)
+library(package = OpenMx)
 ```
 
 ### Prepare the Initial Condition
@@ -291,7 +291,7 @@ sigma <- mxMatrix(
   nrow = 3,
   ncol = 3,
   free = TRUE,
-  values = 0.2 * diag(3),
+  values = 0.2 * diag(x = 3),
   labels = matrix(
     data = c(
       "sigma_1_1", "sigma_2_1", "sigma_3_1",
@@ -323,7 +323,7 @@ theta <- mxMatrix(
   nrow = 3,
   ncol = 3,
   free = TRUE,
-  values = 0.2 * diag(3),
+  values = 0.2 * diag(x = 3),
   labels = matrix(
     data = c(
       "theta_1_1", "fixed", "fixed",
@@ -420,26 +420,24 @@ model <- mxModel(
   )
 )
 ids <- sort(
-  unique(data[, "id"])
+  x = unique(x = data[, "id"])
 )
 model_id <- lapply(
   X = ids,
   FUN = function(i,
                  data,
                  model) {
-    return(
-      mxModel(
-        name = paste0("CTVAR", "_", i),
-        model = model,
-        mxData(
-          observed = data[
-            which(
-              data[, "id"] == i
-            ), ,
-            drop = FALSE
-          ],
-          type = "raw"
-        )
+    mxModel(
+      name = paste0("CTVAR", "_", i),
+      model = model,
+      mxData(
+        observed = data[
+          which(
+            x = data[, "id"] == i
+          ), ,
+          drop = FALSE
+        ],
+        type = "raw"
       )
     )
   },
@@ -465,9 +463,9 @@ fit <- mxTryHardctsem(
   ),
   extraTries = 1000
 )
-summary(fit)
-coefs <- coef(fit)
-vcovs <- vcov(fit)
+summary(object = fit)
+coefs <- stats::coef(object = fit)
+vcovs <- stats::vcov(object = fit)
 ```
 
 ### Extract Matrices from the Fitted Model to use in cTMed

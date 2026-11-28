@@ -5,63 +5,20 @@ lapply(
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "PosteriorTotalCentral"),
-      {
+      desc = paste(text, "PosteriorTotalCentral"),
+      code = {
         testthat::skip_on_cran()
         answer <- c(
           0.7297791,
           0.4398068,
           0.0000000
         )
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        vcov_phi_vec <- matrix(
-          data = c(
-            0.00843, 0.00040, -0.00151,
-            -0.00600, -0.00033, 0.00110,
-            0.00324, 0.00020, -0.00061,
-            0.00040, 0.00374, 0.00016,
-            -0.00022, -0.00273, -0.00016,
-            0.00009, 0.00150, 0.00012,
-            -0.00151, 0.00016, 0.00389,
-            0.00103, -0.00007, -0.00283,
-            -0.00050, 0.00000, 0.00156,
-            -0.00600, -0.00022, 0.00103,
-            0.00644, 0.00031, -0.00119,
-            -0.00374, -0.00021, 0.00070,
-            -0.00033, -0.00273, -0.00007,
-            0.00031, 0.00287, 0.00013,
-            -0.00014, -0.00170, -0.00012,
-            0.00110, -0.00016, -0.00283,
-            -0.00119, 0.00013, 0.00297,
-            0.00063, -0.00004, -0.00177,
-            0.00324, 0.00009, -0.00050,
-            -0.00374, -0.00014, 0.00063,
-            0.00495, 0.00024, -0.00093,
-            0.00020, 0.00150, 0.00000,
-            -0.00021, -0.00170, -0.00004,
-            0.00024, 0.00214, 0.00012,
-            -0.00061, 0.00012, 0.00156,
-            0.00070, -0.00012, -0.00177,
-            -0.00093, 0.00012, 0.00223
-          ),
-          nrow = 9
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        vcov_phi_vec <- .FixtureVcovPhiVec()
         delta_t <- 2
         phi <- MCPhi(
           phi = phi,
@@ -74,59 +31,21 @@ lapply(
           delta_t = delta_t
         )
         testthat::expect_true(
-          all(
+          object = all(
             (
-              answer - summary(posterior)$est
+              answer - summary(object = posterior)$est
             ) <= tol
           )
         )
       }
     )
     testthat::test_that(
-      paste(text, "plot error"),
-      {
+      desc = paste(text, "plot error"),
+      code = {
         testthat::skip_on_cran()
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        vcov_phi_vec <- matrix(
-          data = c(
-            0.00843, 0.00040, -0.00151,
-            -0.00600, -0.00033, 0.00110,
-            0.00324, 0.00020, -0.00061,
-            0.00040, 0.00374, 0.00016,
-            -0.00022, -0.00273, -0.00016,
-            0.00009, 0.00150, 0.00012,
-            -0.00151, 0.00016, 0.00389,
-            0.00103, -0.00007, -0.00283,
-            -0.00050, 0.00000, 0.00156,
-            -0.00600, -0.00022, 0.00103,
-            0.00644, 0.00031, -0.00119,
-            -0.00374, -0.00021, 0.00070,
-            -0.00033, -0.00273, -0.00007,
-            0.00031, 0.00287, 0.00013,
-            -0.00014, -0.00170, -0.00012,
-            0.00110, -0.00016, -0.00283,
-            -0.00119, 0.00013, 0.00297,
-            0.00063, -0.00004, -0.00177,
-            0.00324, 0.00009, -0.00050,
-            -0.00374, -0.00014, 0.00063,
-            0.00495, 0.00024, -0.00093,
-            0.00020, 0.00150, 0.00000,
-            -0.00021, -0.00170, -0.00004,
-            0.00024, 0.00214, 0.00012,
-            -0.00061, 0.00012, 0.00156,
-            0.00070, -0.00012, -0.00177,
-            -0.00093, 0.00012, 0.00223
-          ),
-          nrow = 9
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        vcov_phi_vec <- .FixtureVcovPhiVec()
         phi <- MCPhi(
           phi = phi,
           vcov_phi_vec = vcov_phi_vec,
@@ -137,19 +56,19 @@ lapply(
           phi = phi,
           delta_t = 1:5
         )
-        print(posterior)
-        summary(posterior)
-        confint(posterior, level = 0.95)
-        plot(posterior)
+        print(x = posterior)
+        summary(object = posterior)
+        stats::confint(object = posterior, level = 0.95)
+        plot(x = posterior)
         posterior <- PosteriorTotalCentral(
           phi = phi,
           delta_t = 1
         )
-        print(posterior)
-        summary(posterior)
-        confint(posterior, level = 0.95)
+        print(x = posterior)
+        summary(object = posterior)
+        stats::confint(object = posterior, level = 0.95)
         testthat::expect_error(
-          plot(posterior)
+          object = plot(x = posterior)
         )
       }
     )

@@ -43,12 +43,12 @@ The `cTMed` package offers tools for estimating standardized total and indirect 
 
 ```{r}
 #| include = FALSE
-set.seed(42)
+set.seed(seed = 42)
 n <- 100
 time <- 1000
 delta_t <- 0.10
 k <- p <- 3
-iden <- diag(k)
+iden <- diag(x = k)
 null_vec <- rep(x = 0, times = k)
 null_mat <- matrix(
   data = 0,
@@ -70,7 +70,7 @@ sigma0 <- matrix(
   ),
   nrow = 3
 )
-sigma0_l <- t(chol(sigma0))
+sigma0_l <- t(x = chol(x = sigma0))
 mu <- null_vec
 phi <- matrix(
   data = c(
@@ -87,7 +87,7 @@ phi <- matrix(
   nrow = k
 )
 beta_var1 <- expm::expm(
-  phi
+  x = phi
 )
 sigma <- matrix(
   data = c(
@@ -103,17 +103,17 @@ sigma <- matrix(
   ),
   nrow = p
 )
-sigma_l <- t(chol(sigma))
+sigma_l <- t(x = chol(x = sigma))
 nu <- null_vec
 lambda <- iden
 theta <- 0.2 * iden
-theta_l <- t(chol(theta))
+theta_l <- t(x = chol(x = theta))
 ```
 
 ```{r}
 #| include = FALSE
-library(simStateSpace)
-sim <- SimSSMOUFixed(
+library(package = simStateSpace)
+sim <- simStateSpace::SimSSMOUFixed(
   n = n,
   time = time,
   delta_t = delta_t,
@@ -127,18 +127,18 @@ sim <- SimSSMOUFixed(
   theta_l = theta_l,
   type = 0
 )
-data <- as.data.frame(sim)
-colnames(data) <- c("id", "time", "x", "m", "y")
+data <- as.data.frame(x = sim)
+colnames(x = data) <- c("id", "time", "x", "m", "y")
 ```
 
 ```{r}
 #| include = FALSE
-library(dynr)
+library(package = dynr)
 ```
 
 ```{r}
 #| include = FALSE
-dynr_data <- dynr.data(
+dynr_data <- dynr::dynr.data(
   dataframe = data,
   id = "id",
   time = "time",
@@ -148,7 +148,7 @@ dynr_data <- dynr.data(
 
 ```{r}
 #| include = FALSE
-dynr_initial <- prep.initial(
+dynr_initial <- dynr::prep.initial(
   values.inistate = c(
     0, 0, 0
   ),
@@ -176,8 +176,8 @@ dynr_initial <- prep.initial(
 
 ```{r}
 #| include = FALSE
-dynr_measurement <- prep.measurement(
-  values.load = diag(3),
+dynr_measurement <- dynr::prep.measurement(
+  values.load = diag(x = 3),
   params.load = matrix(
     data = "fixed",
     nrow = 3,
@@ -190,7 +190,7 @@ dynr_measurement <- prep.measurement(
 
 ```{r}
 #| include = FALSE
-dynr_dynamics <- prep.formulaDynamics(
+dynr_dynamics <- dynr::prep.formulaDynamics(
   formula = list(
     eta_x ~ phi_1_1 * eta_x + phi_1_2 * eta_m + phi_1_3 * eta_y,
     eta_m ~ phi_2_1 * eta_x + phi_2_2 * eta_m + phi_2_3 * eta_y,
@@ -207,9 +207,9 @@ dynr_dynamics <- prep.formulaDynamics(
 
 ```{r}
 #| include = FALSE
-dynr_noise <- prep.noise(
+dynr_noise <- dynr::prep.noise(
   values.latent = matrix(
-    data = 0.2 * diag(3),
+    data = 0.2 * diag(x = 3),
     nrow = 3
   ),
   params.latent = matrix(
@@ -220,7 +220,7 @@ dynr_noise <- prep.noise(
     ),
     nrow = 3
   ),
-  values.observed = 0.2 * diag(3),
+  values.observed = 0.2 * diag(x = 3),
   params.observed = matrix(
     data = c(
       "theta_1_1", "fixed", "fixed",
@@ -234,7 +234,7 @@ dynr_noise <- prep.noise(
 
 ```{r}
 #| include = FALSE
-dynr_model <- dynr.model(
+dynr_model <- dynr::dynr.model(
   data = dynr_data,
   initial = dynr_initial,
   measurement = dynr_measurement,
@@ -243,8 +243,8 @@ dynr_model <- dynr.model(
   outfile = "fit-ct-var-dynr.c"
 )
 dynr_model@options$maxeval <- 100000
-lb <- ub <- rep(NA, times = length(dynr_model$xstart))
-names(ub) <- names(lb) <- names(dynr_model$xstart)
+lb <- ub <- rep(x = NA, times = length(x = dynr_model$xstart))
+names(x = ub) <- names(x = lb) <- names(x = dynr_model$xstart)
 lb[
   c(
     "phi_1_1", "phi_2_1", "phi_3_1",
@@ -265,14 +265,14 @@ dynr_model$ub <- ub
 
 ```{r}
 #| include = FALSE
-fit <- dynr.cook(
-  dynr_model,
+fit <- dynr::dynr.cook(
+  dynrModel = dynr_model,
   verbose = FALSE
 )
 ```
 
 ```{r}
-summary(fit)
+summary(object = fit)
 ```
 
 ```{r}
@@ -288,18 +288,18 @@ phi_varnames <- c(
   "phi_3_3"
 )
 phi <- matrix(
-  data = coef(fit)[phi_varnames],
+  data = stats::coef(object = fit)[phi_varnames],
   nrow = 3,
   ncol = 3
 )
-colnames(phi) <- rownames(phi) <- c("x", "m", "y")
+colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
 sigma_varnames <- c(
   "sigma_1_1", "sigma_2_1", "sigma_3_1",
   "sigma_2_1", "sigma_2_2", "sigma_3_2",
   "sigma_3_1", "sigma_3_2", "sigma_3_3"
 )
 sigma <- matrix(
-  data = coef(fit)[sigma_varnames],
+  data = stats::coef(object = fit)[sigma_varnames],
   nrow = 3,
   ncol = 3
 )
@@ -309,7 +309,7 @@ theta_varnames <- c(
   "sigma_2_2", "sigma_3_2",
   "sigma_3_3"
 )
-vcov_theta <- vcov(fit)[theta_varnames, theta_varnames]
+vcov_theta <- stats::vcov(object = fit)[theta_varnames, theta_varnames]
 ```
 
 ```{r}
@@ -333,7 +333,7 @@ delta_t <- seq(from = 0, to = 10, length.out = 1000)
 The delta method uses the estimated drift matrix, the estimated process noise covariance matrix, and their joint sampling variance-covariance matrix to approximate the sampling distribution of the standardized centrality estimates.
 
 ```{r}
-library(cTMed)
+library(package = cTMed)
 start <- Sys.time()
 delta_total_std <- DeltaTotalCentralStd(
   phi = phi,
@@ -348,11 +348,11 @@ elapsed
 ```
 
 ```{r}
-summary(delta_total_std)
+summary(object = delta_total_std)
 ```
 
 ```{r delta-total-central-std}
-plot(delta_total_std)
+plot(x = delta_total_std)
 ```
 
 ```{r}
@@ -370,11 +370,11 @@ elapsed
 ```
 
 ```{r}
-summary(delta_indirect_std)
+summary(object = delta_indirect_std)
 ```
 
 ```{r delta-indirect-central-std}
-plot(delta_indirect_std)
+plot(x = delta_indirect_std)
 ```
 
 ## Monte Carlo Method
@@ -397,11 +397,11 @@ elapsed
 ```
 
 ```{r}
-summary(mc_total_std)
+summary(object = mc_total_std)
 ```
 
 ```{r mc-total-central-std}
-plot(mc_total_std)
+plot(x = mc_total_std)
 ```
 
 ```{r}
@@ -420,18 +420,18 @@ elapsed
 ```
 
 ```{r}
-summary(mc_indirect_std)
+summary(object = mc_indirect_std)
 ```
 
 ```{r mc-indirect-central-std}
-plot(mc_indirect_std)
+plot(x = mc_indirect_std)
 ```
 
 ## References
 
 ```{r}
 #| include = FALSE
-unlink(c("fit-ct-var-dynr.c", "fit-ct-var-dynr.s", "fit-ct-var-dynr.so", "fit-ct-var-dynr.o"))
+unlink(x = c("fit-ct-var-dynr.c", "fit-ct-var-dynr.s", "fit-ct-var-dynr.so", "fit-ct-var-dynr.o"))
 ```
 
 ```{r}

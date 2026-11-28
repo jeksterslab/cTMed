@@ -1,3 +1,19 @@
+#' Posterior Draws of the Standardized Total, Direct, and Indirect Effects
+#'
+#' The point estimates are the means of the draws.
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inheritParams .MedDraws
+#' @param phi List of numeric matrices.
+#'   Posterior draws of the drift matrix.
+#' @param sigma List of numeric matrices.
+#'   Posterior draws of the process noise covariance matrix.
+#'
+#' @return See `.Draws()`.
+#'
+#' @keywords cTMed internal
+#' @noRd
 .PosteriorMedStd <- function(phi,
                              sigma,
                              delta_t,
@@ -5,190 +21,13 @@
                              to,
                              med,
                              ncores = NULL) {
-  # nocov start
-  par <- FALSE
-  R <- length(phi)
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      phis <- parallel::mclapply(
-        X = seq_len(R),
-        FUN = function(i) {
-          list(
-            phi[[i]],
-            sigma[[i]]
-          )
-        },
-        mc.cores = ncores
-      )
-      output <- lapply(
-        X = delta_t,
-        FUN = function(i) {
-          thetahatstar <- parallel::mclapply(
-            X = phis,
-            FUN = function(x,
-                           delta_t,
-                           from,
-                           to,
-                           med) {
-              .MedStd(
-                phi = x[[1]],
-                sigma = x[[2]],
-                delta_t = delta_t,
-                from = from,
-                to = to,
-                med = med
-              )
-            },
-            delta_t = i,
-            from = from,
-            to = to,
-            med = med,
-            mc.cores = ncores
-          )
-          thetahatstar <- do.call(
-            what = "rbind",
-            args = thetahatstar
-          )
-          colnames(thetahatstar) <- c(
-            "total",
-            "direct",
-            "indirect",
-            "interval"
-          )
-          list(
-            delta_t = i,
-            est = colMeans(thetahatstar),
-            thetahatstar = thetahatstar
-          )
-        }
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      phis <- parallel::parLapply(
-        cl = cl,
-        X = seq_len(R),
-        fun = function(i) {
-          list(
-            phi[[i]],
-            sigma[[i]]
-          )
-        }
-      )
-      output <- lapply(
-        X = delta_t,
-        FUN = function(i) {
-          thetahatstar <- parallel::parLapply(
-            cl = cl,
-            X = phis,
-            fun = function(x,
-                           delta_t,
-                           from,
-                           to,
-                           med) {
-              .MedStd(
-                phi = x[[1]],
-                sigma = x[[2]],
-                delta_t = delta_t,
-                from = from,
-                to = to,
-                med = med
-              )
-            },
-            delta_t = i,
-            from = from,
-            to = to,
-            med = med
-          )
-          thetahatstar <- do.call(
-            what = "rbind",
-            args = thetahatstar
-          )
-          colnames(thetahatstar) <- c(
-            "total",
-            "direct",
-            "indirect",
-            "interval"
-          )
-          list(
-            delta_t = i,
-            est = colMeans(thetahatstar),
-            thetahatstar = thetahatstar
-          )
-        }
-      )
-    }
-    # nocov end
-  } else {
-    phis <- lapply(
-      X = seq_len(R),
-      FUN = function(i) {
-        list(
-          phi[[i]],
-          sigma[[i]]
-        )
-      }
-    )
-    output <- lapply(
-      X = delta_t,
-      FUN = function(i) {
-        thetahatstar <- lapply(
-          X = phis,
-          FUN = function(x,
-                         delta_t,
-                         from,
-                         to,
-                         med) {
-            .MedStd(
-              phi = x[[1]],
-              sigma = x[[2]],
-              delta_t = delta_t,
-              from = from,
-              to = to,
-              med = med
-            )
-          },
-          delta_t = i,
-          from = from,
-          to = to,
-          med = med
-        )
-        thetahatstar <- do.call(
-          what = "rbind",
-          args = thetahatstar
-        )
-        colnames(thetahatstar) <- c(
-          "total",
-          "direct",
-          "indirect",
-          "interval"
-        )
-        list(
-          delta_t = i,
-          est = colMeans(thetahatstar),
-          thetahatstar = thetahatstar
-        )
-      }
-    )
-  }
-  output
+  .MedDraws(
+    delta_t = delta_t,
+    from = from,
+    to = to,
+    med = med,
+    phi = phi,
+    sigma = sigma,
+    ncores = ncores
+  )
 }

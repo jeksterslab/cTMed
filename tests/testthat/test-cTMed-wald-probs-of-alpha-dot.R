@@ -5,21 +5,16 @@ lapply(
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              c(2.5, 97.5) - cTMed:::.ProbsofAlpha(alpha = 0.05) * 100
+              x = c(2.5, 97.5) - cTMed:::.ProbsofAlpha(alpha = 0.05) * 100
             ) <= tol
           )
         )

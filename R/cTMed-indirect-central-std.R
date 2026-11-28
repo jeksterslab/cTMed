@@ -73,8 +73,8 @@ IndirectCentralStd <- function(phi,
                                delta_t,
                                tol = 0.001) {
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -88,7 +88,7 @@ IndirectCentralStd <- function(phi,
     type = "indirect",
     standardized = TRUE
   )
-  if (length(delta_t) > 1) {
+  if (length(x = delta_t) > 1) {
     output <- .IndirectCentralStds(
       phi = phi,
       sigma = sigma,
@@ -108,7 +108,7 @@ IndirectCentralStd <- function(phi,
   }
 
   output <- cbind(output, delta_t)
-  colnames(output) <- c(colnames(phi), "interval")
+  colnames(x = output) <- c(colnames(x = phi), "interval")
 
   out <- list(
     call = match.call(),
@@ -117,6 +117,6 @@ IndirectCentralStd <- function(phi,
     output = output
   )
 
-  class(out) <- c("ctmedmed", class(out))
+  class(x = out) <- c("ctmedmed", class(x = out))
   out
 }

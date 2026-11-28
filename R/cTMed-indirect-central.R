@@ -61,8 +61,8 @@ IndirectCentral <- function(phi,
                             delta_t,
                             tol = 0.001) {
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -76,7 +76,7 @@ IndirectCentral <- function(phi,
     type = "indirect",
     standardized = FALSE
   )
-  if (length(delta_t) > 1) {
+  if (length(x = delta_t) > 1) {
     output <- .IndirectCentrals(
       phi = phi,
       delta_t = delta_t
@@ -96,8 +96,8 @@ IndirectCentral <- function(phi,
     output,
     delta_t
   )
-  colnames(output) <- c(
-    colnames(phi),
+  colnames(x = output) <- c(
+    colnames(x = phi),
     "interval"
   )
   out <- list(
@@ -106,9 +106,9 @@ IndirectCentral <- function(phi,
     fun = "IndirectCentral",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmed",
-    class(out)
+    class(x = out)
   )
   out
 }

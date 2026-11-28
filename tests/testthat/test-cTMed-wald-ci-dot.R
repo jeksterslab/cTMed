@@ -6,102 +6,97 @@ lapply(
                  n,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "t"),
-      {
+      desc = paste(text, "t"),
+      code = {
         testthat::skip_on_cran()
         x <- data.frame(
-          x1 = rnorm(n = n),
-          x2 = rnorm(n = n),
-          x3 = rnorm(n = n)
+          x1 = stats::rnorm(n = n),
+          x2 = stats::rnorm(n = n),
+          x3 = stats::rnorm(n = n)
         )
-        x$y <- data.matrix(x) %*% c(.5, .25, 0) + rnorm(n = n)
+        x$y <- data.matrix(frame = x) %*% c(.5, .25, 0) + stats::rnorm(n = n)
         lm_obj <- stats::lm(
           formula = y ~ .,
           data = x
         )
-        lm_ci <- confint(lm_obj)
-        k <- ncol(x)
+        lm_ci <- stats::confint(object = lm_obj)
+        k <- ncol(x = x)
         student <- cTMed:::.CIWald(
-          est = coef(lm_obj),
-          se = sqrt(diag(vcov(lm_obj))),
+          est = stats::coef(object = lm_obj),
+          se = sqrt(x = diag(x = stats::vcov(object = lm_obj))),
           alpha = 0.05,
           z = FALSE,
           df = n - k,
           test = FALSE
         )
         z <- cTMed:::.CIWald(
-          est = coef(lm_obj),
-          se = sqrt(diag(vcov(lm_obj))),
+          est = stats::coef(object = lm_obj),
+          se = sqrt(x = diag(x = stats::vcov(object = lm_obj))),
           alpha = 0.05,
           z = TRUE,
           test = FALSE
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              lm_ci[, 1] - student[, 6]
+              x = lm_ci[, 1] - student[, 6]
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              lm_ci[, 2] - student[, 7]
+              x = lm_ci[, 2] - student[, 7]
             ) <= tol
           )
         )
       }
     )
     testthat::test_that(
-      paste(text, "z"),
-      {
+      desc = paste(text, "z"),
+      code = {
         testthat::skip_on_cran()
         x <- data.frame(
-          x1 = rnorm(n = n),
-          x2 = rnorm(n = n),
-          x3 = rnorm(n = n)
+          x1 = stats::rnorm(n = n),
+          x2 = stats::rnorm(n = n),
+          x3 = stats::rnorm(n = n)
         )
-        x$y <- data.matrix(x) %*% c(.5, .25, 0) + rnorm(n = n)
+        x$y <- data.matrix(frame = x) %*% c(.5, .25, 0) + stats::rnorm(n = n)
         lm_obj <- stats::lm(
           formula = y ~ .,
           data = x
         )
-        lm_ci <- confint(lm_obj)
-        k <- ncol(x)
+        lm_ci <- stats::confint(object = lm_obj)
+        k <- ncol(x = x)
         student <- cTMed:::.CIWald(
-          est = coef(lm_obj),
-          se = sqrt(diag(vcov(lm_obj))),
+          est = stats::coef(object = lm_obj),
+          se = sqrt(x = diag(x = stats::vcov(object = lm_obj))),
           alpha = 0.05,
           z = FALSE,
           df = n - k,
           test = FALSE
         )
         z <- cTMed:::.CIWald(
-          est = coef(lm_obj),
-          se = sqrt(diag(vcov(lm_obj))),
+          est = stats::coef(object = lm_obj),
+          se = sqrt(x = diag(x = stats::vcov(object = lm_obj))),
           alpha = 0.05,
           z = TRUE,
           test = FALSE
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              lm_ci[, 1] - z[, 5]
+              x = lm_ci[, 1] - z[, 5]
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              lm_ci[, 2] - z[, 6]
+              x = lm_ci[, 2] - z[, 6]
             ) <= tol
           )
         )

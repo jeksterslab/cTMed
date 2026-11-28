@@ -6,7 +6,7 @@
 #' This function computes the standardized total, direct, and indirect effects
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' or a range of time intervals
 #' using the first-order stochastic differential equation model's
@@ -98,34 +98,34 @@ MedStd <- function(phi,
                    to,
                    med,
                    tol = 0.001) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
   }
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
     )
   )
-  from <- which(idx == from)
-  to <- which(idx == to)
+  from <- which(x = idx == from)
+  to <- which(x = idx == to)
   med <- sapply(
     X = med,
     FUN = function(x,
                    idx) {
-      which(idx == x)
+      which(x = idx == x)
     },
     idx = idx
   )
@@ -138,7 +138,7 @@ MedStd <- function(phi,
     med = med,
     network = FALSE
   )
-  if (length(delta_t) > 1) {
+  if (length(x = delta_t) > 1) {
     output <- .MedStds(
       phi = phi,
       sigma = sigma,
@@ -147,7 +147,7 @@ MedStd <- function(phi,
       to = to,
       med = med
     )
-    colnames(output) <- c(
+    colnames(x = output) <- c(
       "total",
       "direct",
       "indirect",
@@ -165,7 +165,7 @@ MedStd <- function(phi,
       ),
       nrow = 1
     )
-    colnames(output) <- c(
+    colnames(x = output) <- c(
       "total",
       "direct",
       "indirect",
@@ -178,9 +178,9 @@ MedStd <- function(phi,
     fun = "MedStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmed",
-    class(out)
+    class(x = out)
   )
   out
 }

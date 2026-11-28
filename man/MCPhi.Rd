@@ -15,7 +15,7 @@ pertaining to the variables in the system.}
 
 \item{vcov_phi_vec}{Numeric matrix.
 The sampling variance-covariance matrix of
-\eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.}
+\eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.}
 
 \item{R}{Positive integer.
 Number of replications.}
@@ -35,7 +35,11 @@ If \code{ncores = NULL},
 use a single core.
 Consider using multiple cores
 when number of replications \code{R}
-is a large value.}
+is a large value.
+With more than one core, limit the BLAS library to one thread
+(for example, set the environment variable
+\code{OPENBLAS_NUM_THREADS=1} before starting R);
+otherwise the workers can oversubscribe the cores.}
 
 \item{seed}{Random seed.}
 }
@@ -58,12 +62,12 @@ using the Monte Carlo method.
 \subsection{Monte Carlo Method}{
 
 Let \eqn{\boldsymbol{\theta}} be
-\eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)},
+\eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)},
 that is,
 the elements of the \eqn{\boldsymbol{\Phi}} matrix
 in vector form sorted column-wise.
 Let \eqn{\hat{\boldsymbol{\theta}}} be
-\eqn{\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
+\eqn{\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
 Based on the asymptotic properties of maximum likelihood estimators,
 we can assume that estimators are normally distributed
 around the population parameters.

@@ -62,13 +62,13 @@ Trajectory <- function(mu0,
                        time,
                        phi,
                        med) {
-  idx <- rownames(phi)
-  p <- dim(phi)[1]
+  idx <- rownames(x = phi)
+  p <- dim(x = phi)[1]
   stopifnot(
-    idx == colnames(phi),
-    length(mu0) == p
+    idx == colnames(x = phi),
+    length(x = mu0) == p
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
@@ -84,11 +84,11 @@ Trajectory <- function(mu0,
   phi_direct <- phi
   phi_direct[, med] <- 0
   phi_direct[med, ] <- 0
-  diag(phi_direct) <- diag(phi)
+  diag(x = phi_direct) <- diag(x = phi)
   phi_indirect <- phi - phi_direct
-  diag(phi_indirect) <- diag(phi)
+  diag(x = phi_indirect) <- diag(x = phi)
   # generate data
-  iden_mat <- diag(p)
+  iden_mat <- diag(x = p)
   null_vec <- rep(x = 0, times = p)
   null_mat <- matrix(
     data = 0,
@@ -145,9 +145,9 @@ Trajectory <- function(mu0,
     fun = "Trajectory",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedtraj",
-    class(out)
+    class(x = out)
   )
   out
 }

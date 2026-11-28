@@ -11,18 +11,18 @@
 #' ## Monte Carlo Method
 #'   Let \eqn{\boldsymbol{\theta}} be
 #'   a vector that combines
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)},
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)},
 #'   that is,
 #'   the elements of the \eqn{\boldsymbol{\Phi}} matrix
 #'   in vector form sorted column-wise and
-#'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)},
+#'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)},
 #'   that is,
 #'   the unique elements of the \eqn{\boldsymbol{\Sigma}} matrix
 #'   in vector form sorted column-wise.
 #'   Let \eqn{\hat{\boldsymbol{\theta}}} be
 #'   a vector that combines
-#'   \eqn{\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)} and
-#'   \eqn{\mathrm{vech} \left( \hat{\boldsymbol{\Sigma}} \right)}.
+#'   \eqn{\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)} and
+#'   \eqn{\operatorname{vech} \left( \hat{\boldsymbol{\Sigma}} \right)}.
 #'   Based on the asymptotic properties of maximum likelihood estimators,
 #'   we can assume that estimators are normally distributed
 #'   around the population parameters.
@@ -57,8 +57,8 @@
 #' @inheritParams MCPhi
 #' @param vcov_theta Numeric matrix.
 #'   The sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)} and
-#'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)}
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)} and
+#'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)}
 #' @param sigma_diag Logical.
 #'   If `sigma_diag = TRUE`,
 #'   treat \eqn{\boldsymbol{\Sigma}} as a diagonal matrix.
@@ -111,14 +111,14 @@ MCPhiSigma <- function(phi,
                        sigma_diag = FALSE,
                        ncores = NULL,
                        seed = NULL) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi)
+    idx == colnames(x = phi)
   )
   if (sigma_diag) {
     theta <- c(
       .Vec(phi),
-      diag(sigma)
+      diag(x = sigma)
     )
   } else {
     theta <- c(
@@ -136,83 +136,33 @@ MCPhiSigma <- function(phi,
     seed = seed,
     method = "mc"
   )
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      if (!is.null(seed)) {
-        set.seed(seed)
-      }
-      output <- parallel::mclapply(
-        X = seq_len(R),
-        FUN = function(i) {
-          .MCPhiSigmaI(
-            theta = theta,
-            vcov_theta = vcov_theta,
-            test_phi = test_phi,
-            sigma_diag = sigma_diag
-          )
-        },
-        mc.cores = ncores
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      if (!is.null(seed)) {
-        parallel::clusterSetRNGStream(
-          cl = cl,
-          iseed = seed
+  output <- do.call(
+    what = "c",
+    args = .Lapply(
+      X = lapply(
+        X = .Chunks(
+          n = R,
+          ncores = ncores
+        ),
+        FUN = length
+      ),
+      FUN = function(x) {
+        .MCPhiSigma(
+          theta = theta,
+          vcov_theta = vcov_theta,
+          r_n = x,
+          test_phi = test_phi,
+          sigma_diag = sigma_diag
         )
-      }
-      output <- parallel::parLapply(
-        cl = cl,
-        X = seq_len(R),
-        fun = function(i) {
-          .MCPhiSigmaI(
-            theta = theta,
-            vcov_theta = vcov_theta,
-            test_phi = test_phi,
-            sigma_diag = sigma_diag
-          )
-        }
-      )
-    }
-    # nocov end
-  } else {
-    if (!is.null(seed)) {
-      set.seed(seed)
-    }
-    output <- .MCPhiSigma(
-      theta = theta,
-      vcov_theta = vcov_theta,
-      R = R,
-      test_phi = test_phi,
-      sigma_diag = sigma_diag
+      },
+      ncores = ncores,
+      seed = seed
     )
-  }
+  )
   output <- lapply(
     X = output,
     FUN = function(x) {
-      colnames(x[[1]]) <- rownames(x[[1]]) <- idx
+      colnames(x = x[[1]]) <- rownames(x = x[[1]]) <- idx
       x
     }
   )
@@ -222,9 +172,9 @@ MCPhiSigma <- function(phi,
     fun = "MCPhiSigma",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmcphi",
-    class(out)
+    class(x = out)
   )
   out
 }

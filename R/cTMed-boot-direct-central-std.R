@@ -164,21 +164,21 @@ BootDirectCentralStd <- function(phi,
                                  ncores = NULL,
                                  tol = 0.001) {
   stopifnot(
-    is.list(phi),
-    is.list(sigma),
-    length(phi) == length(sigma),
-    is.matrix(phi_hat),
-    is.matrix(sigma_hat),
-    all(dim(phi_hat) == dim(sigma_hat))
+    is.list(x = phi),
+    is.list(x = sigma),
+    length(x = phi) == length(x = sigma),
+    is.matrix(x = phi_hat),
+    is.matrix(x = sigma_hat),
+    all(dim(x = phi_hat) == dim(x = sigma_hat))
   )
-  idx <- rownames(phi_hat)
+  idx <- rownames(x = phi_hat)
   stopifnot(
-    idx == colnames(phi_hat)
+    idx == colnames(x = phi_hat)
   )
   type <- "direct"
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -205,16 +205,16 @@ BootDirectCentralStd <- function(phi,
     type = type,
     ncores = ncores
   )
-  names(output) <- delta_t
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "BootDirectCentralStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedboot",
-    class(out)
+    class(x = out)
   )
   out
 }

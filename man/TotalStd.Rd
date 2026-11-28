@@ -42,9 +42,9 @@ The standardized total effect matrix
 over a specific time interval \eqn{\Delta t}
 is given by
 \deqn{
-    \mathrm{Total}^{\ast}_{{\Delta t}_{i, j}}
+    \operatorname{Total}^{\ast}_{{\Delta t}_{i, j}}
     =
-    \mathrm{Total}_{{\Delta t}_{i, j}}
+    \operatorname{Total}_{{\Delta t}_{i, j}}
     \left(
     \frac{\sigma_{{x}_{j}}}{\sigma_{{y}_{i}}}
     \right)

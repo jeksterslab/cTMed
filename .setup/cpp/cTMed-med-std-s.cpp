@@ -13,8 +13,6 @@ arma::mat MedStds(const arma::mat& phi, const arma::mat& sigma,
   arma::mat total(phi.n_rows, phi.n_cols, arma::fill::none);
   arma::mat direct(phi.n_rows, phi.n_cols, arma::fill::none);
   arma::mat d = arma::eye(phi.n_rows, phi.n_cols);
-  arma::mat I = arma::eye(phi.n_rows, phi.n_cols);
-  arma::mat J = arma::eye(phi.n_rows * phi.n_cols, phi.n_rows * phi.n_cols);
   double total_dbl;
   double direct_dbl;
   double indirect_dbl;

@@ -6,8 +6,8 @@
       ci <- .CIWald(
         est = i$est,
         se = sqrt(
-          diag(
-            i$vcov
+          x = diag(
+            x = i$vcov
           )
         ),
         theta = 0,
@@ -20,12 +20,12 @@
         ci
       )
       if (object$args$network) {
-        rownames(ci) <- colnames(
-          object$args$phi
+        rownames(x = ci) <- colnames(
+          x = object$args$phi
         )
       } else {
         if (object$fun == "DeltaMed" || object$fun == "DeltaMedStd") {
-          rownames(ci) <- c(
+          rownames(x = ci) <- c(
             "total",
             "direct",
             "indirect"
@@ -33,14 +33,14 @@
         }
         if (object$fun == "DeltaBeta" || object$fun == "DeltaBetaStd") {
           varnames <- colnames(
-            object$args$phi
+            x = object$args$phi
           )
           x <- expand.grid(
             to = varnames,
             from = varnames
           )
-          rownames(ci) <- sapply(
-            X = seq_len(dim(x)[1]),
+          rownames(x = ci) <- sapply(
+            X = seq_len(length.out = dim(x = x)[1]),
             FUN = function(i) {
               paste0("from ", x[i, 2], " to ", x[i, 1])
             }

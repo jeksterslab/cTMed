@@ -5,37 +5,18 @@ lapply(
                  text,
                  tol) {
     message(text)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "PosteriorBetaStd"),
-      {
+      desc = paste(text, "PosteriorBetaStd"),
+      code = {
         testthat::skip_on_cran()
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
-        colnames(sigma) <- rownames(sigma) <- c("x", "m", "y")
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
+        colnames(x = sigma) <- rownames(x = sigma) <- c("x", "m", "y")
         delta_t <- 2
         answer <- as.vector(
-          TotalStd(
+          x = TotalStd(
             phi = phi,
             sigma = sigma,
             delta_t = delta_t
@@ -53,36 +34,22 @@ lapply(
           delta_t = delta_t
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              answer - summary(posterior)$est
+              x = answer - summary(object = posterior)$est
             ) <= tol
           )
         )
       }
     )
     testthat::test_that(
-      paste(text, "plot error"),
-      {
+      desc = paste(text, "plot error"),
+      code = {
         testthat::skip_on_cran()
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
-        colnames(sigma) <- rownames(sigma) <- c("x", "m", "y")
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
+        colnames(x = sigma) <- rownames(x = sigma) <- c("x", "m", "y")
         posterior <- PosteriorBetaStd(
           phi = rep(
             x = list(phi),
@@ -94,10 +61,10 @@ lapply(
           ),
           delta_t = 1:5
         )
-        print(posterior)
-        summary(posterior)
-        confint(posterior, level = 0.95)
-        plot(posterior)
+        print(x = posterior)
+        summary(object = posterior)
+        stats::confint(object = posterior, level = 0.95)
+        plot(x = posterior)
         posterior <- PosteriorBetaStd(
           phi = rep(
             x = list(phi),
@@ -109,11 +76,11 @@ lapply(
           ),
           delta_t = 1
         )
-        print(posterior)
-        summary(posterior)
-        confint(posterior, level = 0.95)
+        print(x = posterior)
+        summary(object = posterior)
+        stats::confint(object = posterior, level = 0.95)
         testthat::expect_error(
-          plot(posterior)
+          object = plot(x = posterior)
         )
       }
     )

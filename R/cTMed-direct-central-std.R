@@ -73,8 +73,8 @@ DirectCentralStd <- function(phi,
                              delta_t,
                              tol = 0.001) {
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -88,7 +88,7 @@ DirectCentralStd <- function(phi,
     type = "direct",
     standardized = TRUE
   )
-  if (length(delta_t) > 1) {
+  if (length(x = delta_t) > 1) {
     output <- .DirectCentralStds(
       phi = phi,
       sigma = sigma,
@@ -110,8 +110,8 @@ DirectCentralStd <- function(phi,
     output,
     delta_t
   )
-  colnames(output) <- c(
-    colnames(phi),
+  colnames(x = output) <- c(
+    colnames(x = phi),
     "interval"
   )
   out <- list(
@@ -120,9 +120,9 @@ DirectCentralStd <- function(phi,
     fun = "DirectCentralStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmed",
-    class(out)
+    class(x = out)
   )
   out
 }

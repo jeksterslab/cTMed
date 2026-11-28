@@ -5,40 +5,28 @@ lapply(
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
-    if (requireNamespace("expm")) {
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
+    if (requireNamespace(package = "expm")) {
       testthat::test_that(
-        paste(text, "DirectCentral"),
-        {
+        desc = paste(text, "DirectCentral"),
+        code = {
           testthat::skip_on_cran()
-          phi <- matrix(
-            data = c(
-              -0.357, 0.771, -0.450,
-              0.0, -0.511, 0.729,
-              0, 0, -0.693
-            ),
-            nrow = 3
-          )
-          colnames(phi) <- rownames(phi) <- c("x", "m", "y")
+          phi <- .FixturePhi()
+          colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
           delta_t <- 2
           answer <- rep(
             x = 0.0,
-            times = nrow(phi)
+            times = nrow(x = phi)
           )
-          for (m in seq_len(nrow(phi))) {
-            d <- diag(nrow(phi))
+          for (m in seq_len(length.out = nrow(x = phi))) {
+            d <- diag(x = nrow(x = phi))
             d[m, m] <- 0
             direct <- expm::expm(
-              delta_t * d %*% phi %*% d
+              x = delta_t * d %*% phi %*% d
             )
-            for (j in seq_len(nrow(phi))) {
-              for (i in seq_len(nrow(phi))) {
+            for (j in seq_len(length.out = nrow(x = phi))) {
+              for (i in seq_len(length.out = nrow(x = phi))) {
                 if (!(m == i || m == j || i == j)) {
                   answer[m] <- answer[m] + direct[i, j]
                 }
@@ -46,44 +34,37 @@ lapply(
             }
           }
           obtained <- as.numeric(
-            DirectCentral(
+            x = DirectCentral(
               phi = phi,
               delta_t = delta_t
-            )$output[1, colnames(phi)]
+            )$output[1, colnames(x = phi)]
           )
           testthat::expect_equal(
-            obtained,
-            answer,
+            object = obtained,
+            expected = answer,
             tolerance = tol
           )
         }
       )
       testthat::test_that(
-        paste(text, "DirectCentrals"),
-        {
+        desc = paste(text, "DirectCentrals"),
+        code = {
           testthat::skip_on_cran()
-          phi <- matrix(
-            data = c(
-              -0.357, 0.771, -0.450,
-              0.0, -0.511, 0.729,
-              0, 0, -0.693
-            ),
-            nrow = 3
-          )
-          colnames(phi) <- rownames(phi) <- c("x", "m", "y")
+          phi <- .FixturePhi()
+          colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
           delta_t <- 2
           answer <- rep(
             x = 0.0,
-            times = nrow(phi)
+            times = nrow(x = phi)
           )
-          for (m in seq_len(nrow(phi))) {
-            d <- diag(nrow(phi))
+          for (m in seq_len(length.out = nrow(x = phi))) {
+            d <- diag(x = nrow(x = phi))
             d[m, m] <- 0
             direct <- expm::expm(
-              delta_t * d %*% phi %*% d
+              x = delta_t * d %*% phi %*% d
             )
-            for (j in seq_len(nrow(phi))) {
-              for (i in seq_len(nrow(phi))) {
+            for (j in seq_len(length.out = nrow(x = phi))) {
+              for (i in seq_len(length.out = nrow(x = phi))) {
                 if (!(m == i || m == j || i == j)) {
                   answer[m] <- answer[m] + direct[i, j]
                 }
@@ -91,46 +72,39 @@ lapply(
             }
           }
           obtained <- as.vector(
-            cTMed:::.DirectCentrals(
+            x = cTMed:::.DirectCentrals(
               phi = phi,
               delta_t = delta_t
             )
           )
           testthat::expect_equal(
-            obtained,
-            answer,
+            object = obtained,
+            expected = answer,
             tolerance = tol
           )
         }
       )
       testthat::test_that(
-        paste(text, "plot error"),
-        {
+        desc = paste(text, "plot error"),
+        code = {
           testthat::skip_on_cran()
-          phi <- matrix(
-            data = c(
-              -0.357, 0.771, -0.450,
-              0.0, -0.511, 0.729,
-              0, 0, -0.693
-            ),
-            nrow = 3
-          )
-          colnames(phi) <- rownames(phi) <- c("x", "m", "y")
+          phi <- .FixturePhi()
+          colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
           direct_central <- DirectCentral(
             phi = phi,
             delta_t = 1:5
           )
-          print(direct_central)
-          summary(direct_central)
-          plot(direct_central)
+          print(x = direct_central)
+          summary(object = direct_central)
+          plot(x = direct_central)
           direct_central <- DirectCentral(
             phi = phi,
             delta_t = 1
           )
-          print(direct_central)
-          summary(direct_central)
+          print(x = direct_central)
+          summary(object = direct_central)
           testthat::expect_error(
-            plot(direct_central)
+            object = plot(x = direct_central)
           )
         }
       )

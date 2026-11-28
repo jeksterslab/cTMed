@@ -11,6 +11,56 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// BetasDraws
+Rcpp::List BetasDraws(const Rcpp::List& draws, const arma::vec& delta_t);
+RcppExport SEXP _cTMed_BetasDraws(SEXP drawsSEXP, SEXP delta_tSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type draws(drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type delta_t(delta_tSEXP);
+    rcpp_result_gen = Rcpp::wrap(BetasDraws(draws, delta_t));
+    return rcpp_result_gen;
+END_RCPP
+}
+// BetasStdDraws
+Rcpp::List BetasStdDraws(const Rcpp::List& draws, const arma::vec& delta_t);
+RcppExport SEXP _cTMed_BetasStdDraws(SEXP drawsSEXP, SEXP delta_tSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type draws(drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type delta_t(delta_tSEXP);
+    rcpp_result_gen = Rcpp::wrap(BetasStdDraws(draws, delta_t));
+    return rcpp_result_gen;
+END_RCPP
+}
+// CentralsDraws
+Rcpp::List CentralsDraws(const Rcpp::List& draws, const arma::vec& delta_t, const std::string& type);
+RcppExport SEXP _cTMed_CentralsDraws(SEXP drawsSEXP, SEXP delta_tSEXP, SEXP typeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type draws(drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type delta_t(delta_tSEXP);
+    Rcpp::traits::input_parameter< const std::string& >::type type(typeSEXP);
+    rcpp_result_gen = Rcpp::wrap(CentralsDraws(draws, delta_t, type));
+    return rcpp_result_gen;
+END_RCPP
+}
+// CentralsStdDraws
+Rcpp::List CentralsStdDraws(const Rcpp::List& draws, const arma::vec& delta_t, const std::string& type);
+RcppExport SEXP _cTMed_CentralsStdDraws(SEXP drawsSEXP, SEXP delta_tSEXP, SEXP typeSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type draws(drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type delta_t(delta_tSEXP);
+    Rcpp::traits::input_parameter< const std::string& >::type type(typeSEXP);
+    rcpp_result_gen = Rcpp::wrap(CentralsStdDraws(draws, delta_t, type));
+    return rcpp_result_gen;
+END_RCPP
+}
 // DirectCentrals
 arma::mat DirectCentrals(const arma::mat& phi, const arma::vec& delta_t);
 RcppExport SEXP _cTMed_DirectCentrals(SEXP phiSEXP, SEXP delta_tSEXP) {
@@ -251,31 +301,31 @@ BEGIN_RCPP
 END_RCPP
 }
 // MCPhiSigma
-Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta, const arma::uword& R, bool test_phi, bool sigma_diag);
-RcppExport SEXP _cTMed_MCPhiSigma(SEXP thetaSEXP, SEXP vcov_thetaSEXP, SEXP RSEXP, SEXP test_phiSEXP, SEXP sigma_diagSEXP) {
+Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta, const arma::uword& r_n, bool test_phi, bool sigma_diag);
+RcppExport SEXP _cTMed_MCPhiSigma(SEXP thetaSEXP, SEXP vcov_thetaSEXP, SEXP r_nSEXP, SEXP test_phiSEXP, SEXP sigma_diagSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const arma::vec& >::type theta(thetaSEXP);
     Rcpp::traits::input_parameter< const arma::mat& >::type vcov_theta(vcov_thetaSEXP);
-    Rcpp::traits::input_parameter< const arma::uword& >::type R(RSEXP);
+    Rcpp::traits::input_parameter< const arma::uword& >::type r_n(r_nSEXP);
     Rcpp::traits::input_parameter< bool >::type test_phi(test_phiSEXP);
     Rcpp::traits::input_parameter< bool >::type sigma_diag(sigma_diagSEXP);
-    rcpp_result_gen = Rcpp::wrap(MCPhiSigma(theta, vcov_theta, R, test_phi, sigma_diag));
+    rcpp_result_gen = Rcpp::wrap(MCPhiSigma(theta, vcov_theta, r_n, test_phi, sigma_diag));
     return rcpp_result_gen;
 END_RCPP
 }
 // MCPhi
-Rcpp::List MCPhi(const arma::mat& phi, const arma::mat& vcov_phi_vec_l, const arma::uword& R, bool test_phi);
-RcppExport SEXP _cTMed_MCPhi(SEXP phiSEXP, SEXP vcov_phi_vec_lSEXP, SEXP RSEXP, SEXP test_phiSEXP) {
+Rcpp::List MCPhi(const arma::mat& phi, const arma::mat& vcov_phi_vec_l, const arma::uword& r_n, bool test_phi);
+RcppExport SEXP _cTMed_MCPhi(SEXP phiSEXP, SEXP vcov_phi_vec_lSEXP, SEXP r_nSEXP, SEXP test_phiSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< const arma::mat& >::type phi(phiSEXP);
     Rcpp::traits::input_parameter< const arma::mat& >::type vcov_phi_vec_l(vcov_phi_vec_lSEXP);
-    Rcpp::traits::input_parameter< const arma::uword& >::type R(RSEXP);
+    Rcpp::traits::input_parameter< const arma::uword& >::type r_n(r_nSEXP);
     Rcpp::traits::input_parameter< bool >::type test_phi(test_phiSEXP);
-    rcpp_result_gen = Rcpp::wrap(MCPhi(phi, vcov_phi_vec_l, R, test_phi));
+    rcpp_result_gen = Rcpp::wrap(MCPhi(phi, vcov_phi_vec_l, r_n, test_phi));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -369,6 +419,36 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< const arma::uword& >::type to(toSEXP);
     Rcpp::traits::input_parameter< const arma::vec& >::type med(medSEXP);
     rcpp_result_gen = Rcpp::wrap(Med(phi, delta_t, from, to, med));
+    return rcpp_result_gen;
+END_RCPP
+}
+// MedsDraws
+Rcpp::List MedsDraws(const Rcpp::List& draws, const arma::vec& delta_t, const arma::uword& from, const arma::uword& to, const arma::vec& med);
+RcppExport SEXP _cTMed_MedsDraws(SEXP drawsSEXP, SEXP delta_tSEXP, SEXP fromSEXP, SEXP toSEXP, SEXP medSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type draws(drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type delta_t(delta_tSEXP);
+    Rcpp::traits::input_parameter< const arma::uword& >::type from(fromSEXP);
+    Rcpp::traits::input_parameter< const arma::uword& >::type to(toSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type med(medSEXP);
+    rcpp_result_gen = Rcpp::wrap(MedsDraws(draws, delta_t, from, to, med));
+    return rcpp_result_gen;
+END_RCPP
+}
+// MedsStdDraws
+Rcpp::List MedsStdDraws(const Rcpp::List& draws, const arma::vec& delta_t, const arma::uword& from, const arma::uword& to, const arma::vec& med);
+RcppExport SEXP _cTMed_MedsStdDraws(SEXP drawsSEXP, SEXP delta_tSEXP, SEXP fromSEXP, SEXP toSEXP, SEXP medSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type draws(drawsSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type delta_t(delta_tSEXP);
+    Rcpp::traits::input_parameter< const arma::uword& >::type from(fromSEXP);
+    Rcpp::traits::input_parameter< const arma::uword& >::type to(toSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type med(medSEXP);
+    rcpp_result_gen = Rcpp::wrap(MedsStdDraws(draws, delta_t, from, to, med));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -544,8 +624,24 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// Quantile
+Rcpp::NumericVector Quantile(const arma::vec& x, const arma::vec& probs);
+RcppExport SEXP _cTMed_Quantile(SEXP xSEXP, SEXP probsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::vec& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type probs(probsSEXP);
+    rcpp_result_gen = Rcpp::wrap(Quantile(x, probs));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_cTMed_BetasDraws", (DL_FUNC) &_cTMed_BetasDraws, 2},
+    {"_cTMed_BetasStdDraws", (DL_FUNC) &_cTMed_BetasStdDraws, 2},
+    {"_cTMed_CentralsDraws", (DL_FUNC) &_cTMed_CentralsDraws, 3},
+    {"_cTMed_CentralsStdDraws", (DL_FUNC) &_cTMed_CentralsStdDraws, 3},
     {"_cTMed_DirectCentrals", (DL_FUNC) &_cTMed_DirectCentrals, 2},
     {"_cTMed_DirectCentralStds", (DL_FUNC) &_cTMed_DirectCentralStds, 3},
     {"_cTMed_DirectCentralStdVec", (DL_FUNC) &_cTMed_DirectCentralStdVec, 3},
@@ -572,6 +668,8 @@ static const R_CallMethodDef CallEntries[] = {
     {"_cTMed_MedStd", (DL_FUNC) &_cTMed_MedStd, 6},
     {"_cTMed_MedVec", (DL_FUNC) &_cTMed_MedVec, 5},
     {"_cTMed_Med", (DL_FUNC) &_cTMed_Med, 5},
+    {"_cTMed_MedsDraws", (DL_FUNC) &_cTMed_MedsDraws, 5},
+    {"_cTMed_MedsStdDraws", (DL_FUNC) &_cTMed_MedsStdDraws, 5},
     {"_cTMed_TestPhi", (DL_FUNC) &_cTMed_TestPhi, 1},
     {"_cTMed_TestStable", (DL_FUNC) &_cTMed_TestStable, 1},
     {"_cTMed_TotalCentrals", (DL_FUNC) &_cTMed_TotalCentrals, 2},
@@ -586,6 +684,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_cTMed_TotalStd", (DL_FUNC) &_cTMed_TotalStd, 3},
     {"_cTMed_TotalVec", (DL_FUNC) &_cTMed_TotalVec, 2},
     {"_cTMed_Total", (DL_FUNC) &_cTMed_Total, 2},
+    {"_cTMed_Quantile", (DL_FUNC) &_cTMed_Quantile, 2},
     {NULL, NULL, 0}
 };
 

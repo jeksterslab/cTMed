@@ -5,58 +5,15 @@ lapply(
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "MCPhi"),
-      {
+      desc = paste(text, "MCPhi"),
+      code = {
         testthat::skip_on_cran()
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        vcov_phi_vec <- matrix(
-          data = c(
-            0.00843, 0.00040, -0.00151,
-            -0.00600, -0.00033, 0.00110,
-            0.00324, 0.00020, -0.00061,
-            0.00040, 0.00374, 0.00016,
-            -0.00022, -0.00273, -0.00016,
-            0.00009, 0.00150, 0.00012,
-            -0.00151, 0.00016, 0.00389,
-            0.00103, -0.00007, -0.00283,
-            -0.00050, 0.00000, 0.00156,
-            -0.00600, -0.00022, 0.00103,
-            0.00644, 0.00031, -0.00119,
-            -0.00374, -0.00021, 0.00070,
-            -0.00033, -0.00273, -0.00007,
-            0.00031, 0.00287, 0.00013,
-            -0.00014, -0.00170, -0.00012,
-            0.00110, -0.00016, -0.00283,
-            -0.00119, 0.00013, 0.00297,
-            0.00063, -0.00004, -0.00177,
-            0.00324, 0.00009, -0.00050,
-            -0.00374, -0.00014, 0.00063,
-            0.00495, 0.00024, -0.00093,
-            0.00020, 0.00150, 0.00000,
-            -0.00021, -0.00170, -0.00004,
-            0.00024, 0.00214, 0.00012,
-            -0.00061, 0.00012, 0.00156,
-            0.00070, -0.00012, -0.00177,
-            -0.00093, 0.00012, 0.00223
-          ),
-          nrow = 9
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        vcov_phi_vec <- .FixtureVcovPhiVec()
         R <- 1000
         mc <- MCPhi(
           phi = phi,
@@ -66,9 +23,9 @@ lapply(
         )$output
         mc <- (1 / R) * Reduce(f = `+`, x = mc)
         testthat::expect_true(
-          all(
+          object = all(
             (
-              as.vector(phi - mc)
+              as.vector(x = phi - mc)
             ) <= tol
           )
         )
@@ -79,7 +36,7 @@ lapply(
           test_phi = FALSE,
           seed = 42
         )
-        print(mc)
+        print(x = mc)
       }
     )
   },

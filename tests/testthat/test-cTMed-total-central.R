@@ -5,16 +5,11 @@ lapply(
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "TotalCentral"),
-      {
+      desc = paste(text, "TotalCentral"),
+      code = {
         testthat::skip_on_cran()
         delta_t <- 2
         answer <- c(
@@ -23,17 +18,10 @@ lapply(
           0.0000000,
           delta_t
         )
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
         testthat::expect_true(
-          all(
+          object = all(
             (
               answer - TotalCentral(
                 phi = phi,
@@ -45,8 +33,8 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "TotalCentrals"),
-      {
+      desc = paste(text, "TotalCentrals"),
+      code = {
         testthat::skip_on_cran()
         delta_t <- 2
         answer <- c(
@@ -55,21 +43,14 @@ lapply(
           0.0000000,
           delta_t
         )
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
         testthat::expect_true(
-          all(
+          object = all(
             (
               answer - c(
                 as.vector(
-                  cTMed:::.TotalCentrals(
+                  x = cTMed:::.TotalCentrals(
                     phi = phi,
                     delta_t = delta_t
                   )
@@ -82,8 +63,8 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "plot error"),
-      {
+      desc = paste(text, "plot error"),
+      code = {
         testthat::skip_on_cran()
         delta_t <- 2
         answer <- c(
@@ -92,30 +73,23 @@ lapply(
           0.0000000,
           delta_t
         )
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
         total_central <- TotalCentral(
           phi = phi,
           delta_t = 1:5
         )
-        print(total_central)
-        summary(total_central)
-        plot(total_central)
+        print(x = total_central)
+        summary(object = total_central)
+        plot(x = total_central)
         total_central <- TotalCentral(
           phi = phi,
           delta_t = 1
         )
-        print(total_central)
-        summary(total_central)
+        print(x = total_central)
+        summary(object = total_central)
         testthat::expect_error(
-          plot(total_central)
+          object = plot(x = total_central)
         )
       }
     )

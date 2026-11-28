@@ -119,13 +119,13 @@ PosteriorBeta <- function(phi,
                           delta_t,
                           ncores = NULL,
                           tol = 0.001) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi)
+    idx == colnames(x = phi)
   )
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -143,16 +143,16 @@ PosteriorBeta <- function(phi,
     delta_t = delta_t,
     ncores = ncores
   )
-  names(output) <- delta_t
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "PosteriorBeta",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmc",
-    class(out)
+    class(x = out)
   )
   out
 }

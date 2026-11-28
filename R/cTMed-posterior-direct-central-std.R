@@ -112,16 +112,16 @@ PosteriorDirectCentralStd <- function(phi,
                                       ncores = NULL,
                                       tol = 0.001) {
   stopifnot(
-    is.list(phi),
-    is.list(sigma),
-    length(phi) == length(sigma),
-    is.matrix(phi[[1]]),
-    is.matrix(sigma[[1]])
+    is.list(x = phi),
+    is.list(x = sigma),
+    length(x = phi) == length(x = sigma),
+    is.matrix(x = phi[[1]]),
+    is.matrix(x = sigma[[1]])
   )
   type <- "direct"
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -144,16 +144,16 @@ PosteriorDirectCentralStd <- function(phi,
     type = type,
     ncores = ncores
   )
-  names(output) <- delta_t
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "PosteriorDirectCentralStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmc",
-    class(out)
+    class(x = out)
   )
   out
 }

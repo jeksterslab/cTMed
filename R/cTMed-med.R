@@ -6,7 +6,7 @@
 #' This function computes the total, direct, and indirect effects
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' or a range of time intervals
 #' using the first-order stochastic differential equation model's
@@ -20,7 +20,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -29,18 +29,18 @@
 #'     +
 #'     \boldsymbol{\varepsilon}_{i, t},
 #'     \quad
-#'     \mathrm{with}
+#'     \operatorname{with}
 #'     \quad
 #'     \boldsymbol{\varepsilon}_{i, t}
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{y}_{i, t}},
+#'   \eqn{\boldsymbol{y}_{i, t}},
 #'   \eqn{\boldsymbol{\eta}_{i, t}},
 #'   and
 #'   \eqn{\boldsymbol{\varepsilon}_{i, t}}
@@ -51,7 +51,7 @@
 #'   and
 #'   \eqn{\boldsymbol{\Theta}}
 #'   are model parameters.
-#'   \eqn{\mathbf{y}_{i, t}}
+#'   \eqn{\boldsymbol{y}_{i, t}}
 #'   represents a vector of observed random variables,
 #'   \eqn{\boldsymbol{\eta}_{i, t}}
 #'   a vector of latent random variables,
@@ -74,20 +74,20 @@
 #'     \boldsymbol{\varepsilon}_{i, t}
 #'     =
 #'     \boldsymbol{\Theta}^{\frac{1}{2}}
-#'     \mathbf{z}_{i, t},
+#'     \boldsymbol{z}_{i, t},
 #'     \quad
-#'     \mathrm{with}
+#'     \operatorname{with}
 #'     \quad
-#'     \mathbf{z}_{i, t}
+#'     \boldsymbol{z}_{i, t}
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
-#'     \mathbf{I}
+#'     \boldsymbol{0},
+#'     \boldsymbol{I}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{z}_{i, t}} is a vector of
+#'   \eqn{\boldsymbol{z}_{i, t}} is a vector of
 #'   independent standard normal random variables and
 #'   \eqn{
 #'     \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)
@@ -110,7 +110,7 @@
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t}
+#'     \boldsymbol{W}_{i, t}
 #'   }
 #'   where
 #'   \eqn{\boldsymbol{\iota}}
@@ -198,34 +198,34 @@ Med <- function(phi,
                 to,
                 med,
                 tol = 0.001) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
   }
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
     )
   )
-  from <- which(idx == from)
-  to <- which(idx == to)
+  from <- which(x = idx == from)
+  to <- which(x = idx == to)
   med <- sapply(
     X = med,
     FUN = function(x,
                    idx) {
-      which(idx == x)
+      which(x = idx == x)
     },
     idx = idx
   )
@@ -237,7 +237,7 @@ Med <- function(phi,
     med = med,
     network = FALSE
   )
-  if (length(delta_t) > 1) {
+  if (length(x = delta_t) > 1) {
     output <- .Meds(
       phi = phi,
       delta_t = delta_t,
@@ -245,7 +245,7 @@ Med <- function(phi,
       to = to,
       med = med
     )
-    colnames(output) <- c(
+    colnames(x = output) <- c(
       "total",
       "direct",
       "indirect",
@@ -262,7 +262,7 @@ Med <- function(phi,
       ),
       nrow = 1
     )
-    colnames(output) <- c(
+    colnames(x = output) <- c(
       "total",
       "direct",
       "indirect",
@@ -275,9 +275,9 @@ Med <- function(phi,
     fun = "Med",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmed",
-    class(out)
+    class(x = out)
   )
   out
 }

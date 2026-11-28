@@ -31,12 +31,12 @@ knitr::opts_chunk$set(
 
 ```{r}
 #| echo = FALSE
-set.seed(42)
+set.seed(seed = 42)
 n <- 100
 time <- 1000
 delta_t <- 0.10
 k <- p <- 3
-iden <- diag(k)
+iden <- diag(x = k)
 null_vec <- rep(x = 0, times = k)
 null_mat <- matrix(
   data = 0,
@@ -58,7 +58,7 @@ sigma0 <- matrix(
   ),
   nrow = 3
 )
-sigma0_l <- t(chol(sigma0))
+sigma0_l <- t(x = chol(x = sigma0))
 mu <- null_vec
 phi <- matrix(
   data = c(
@@ -75,7 +75,7 @@ phi <- matrix(
   nrow = p
 )
 beta_var1 <- expm::expm(
-  phi
+  x = phi
 )
 sigma <- matrix(
   data = c(
@@ -91,11 +91,11 @@ sigma <- matrix(
   ),
   nrow = p
 )
-sigma_l <- t(chol(sigma))
+sigma_l <- t(x = chol(x = sigma))
 nu <- null_vec
 lambda <- iden
 theta <- 0.2 * iden
-theta_l <- t(chol(theta))
+theta_l <- t(x = chol(x = theta))
 ```
 
 ## Data Generation Using the `SimSSMOUFixed` Function from the `simStateSpace` Package
@@ -118,8 +118,8 @@ theta_l # theta_l <- t(chol(theta))
 ```
 
 ```{r}
-library(simStateSpace)
-sim <- SimSSMOUFixed(
+library(package = simStateSpace)
+sim <- simStateSpace::SimSSMOUFixed(
   n = n,
   time = time,
   delta_t = delta_t,
@@ -133,9 +133,9 @@ sim <- SimSSMOUFixed(
   theta_l = theta_l,
   type = 0
 )
-data <- as.data.frame(sim)
-colnames(data) <- c("id", "time", "x", "m", "y")
-head(data)
+data <- as.data.frame(x = sim)
+colnames(x = data) <- c("id", "time", "x", "m", "y")
+utils::head(x = data)
 ```
 
 ## Model Fitting
@@ -144,17 +144,17 @@ We use the `dynr` package to fit the continuous-time vector autoregressive model
 
 ```{r}
 #| include = FALSE
-library(dynr)
+library(package = dynr)
 ```
 
 ```{r}
-library(dynr)
+library(package = dynr)
 ```
 
 ### Prepare the Data
 
 ```{r}
-dynr_data <- dynr.data(
+dynr_data <- dynr::dynr.data(
   dataframe = data,
   id = "id",
   time = "time",
@@ -165,7 +165,7 @@ dynr_data <- dynr.data(
 ### Prepare the Initial Condition
 
 ```{r}
-dynr_initial <- prep.initial(
+dynr_initial <- dynr::prep.initial(
   values.inistate = c(
     0, 0, 0
   ),
@@ -194,8 +194,8 @@ dynr_initial <- prep.initial(
 ### Prepare the Measurement Model
 
 ```{r}
-dynr_measurement <- prep.measurement(
-  values.load = diag(3),
+dynr_measurement <- dynr::prep.measurement(
+  values.load = diag(x = 3),
   params.load = matrix(
     data = "fixed",
     nrow = 3,
@@ -209,7 +209,7 @@ dynr_measurement <- prep.measurement(
 ### Prepare the Dynamic Model
 
 ```{r}
-dynr_dynamics <- prep.formulaDynamics(
+dynr_dynamics <- dynr::prep.formulaDynamics(
   formula = list(
     eta_x ~ phi_1_1 * eta_x + phi_1_2 * eta_m + phi_1_3 * eta_y,
     eta_m ~ phi_2_1 * eta_x + phi_2_2 * eta_m + phi_2_3 * eta_y,
@@ -227,9 +227,9 @@ dynr_dynamics <- prep.formulaDynamics(
 ### Prepare the Noise Matrices
 
 ```{r}
-dynr_noise <- prep.noise(
+dynr_noise <- dynr::prep.noise(
   values.latent = matrix(
-    data = 0.2 * diag(3),
+    data = 0.2 * diag(x = 3),
     nrow = 3
   ),
   params.latent = matrix(
@@ -240,7 +240,7 @@ dynr_noise <- prep.noise(
     ),
     nrow = 3
   ),
-  values.observed = 0.2 * diag(3),
+  values.observed = 0.2 * diag(x = 3),
   params.observed = matrix(
     data = c(
       "theta_1_1", "fixed", "fixed",
@@ -258,7 +258,7 @@ In this example, we increase the maximum evaluations in the optimization process
 and constrain the lower and upper bounds of the parameters for the drift matrix.
 
 ```{r}
-dynr_model <- dynr.model(
+dynr_model <- dynr::dynr.model(
   data = dynr_data,
   initial = dynr_initial,
   measurement = dynr_measurement,
@@ -267,8 +267,8 @@ dynr_model <- dynr.model(
   outfile = "fit-ct-var-dynr.c"
 )
 dynr_model@options$maxeval <- 100000
-lb <- ub <- rep(NA, times = length(dynr_model$xstart))
-names(ub) <- names(lb) <- names(dynr_model$xstart)
+lb <- ub <- rep(x = NA, times = length(x = dynr_model$xstart))
+names(x = ub) <- names(x = lb) <- names(x = dynr_model$xstart)
 lb[
   c(
     "phi_1_1", "phi_2_1", "phi_3_1",
@@ -290,13 +290,13 @@ dynr_model$ub <- ub
 ### Fit the Model
 
 ```{r}
-fit <- dynr.cook(
-  dynr_model,
+fit <- dynr::dynr.cook(
+  dynrModel = dynr_model,
   verbose = FALSE
 )
-summary(fit)
-coefs <- coef(fit)
-vcovs <- vcov(fit)
+summary(object = fit)
+coefs <- stats::coef(object = fit)
+vcovs <- stats::vcov(object = fit)
 ```
 
 ### Extract Matrices from the Fitted Model to use in cTMed
@@ -366,7 +366,7 @@ vcov_theta
 
 ```{r}
 #| include = FALSE
-unlink(c("fit-ct-var-dynr.c", "fit-ct-var-dynr.s", "fit-ct-var-dynr.so", "fit-ct-var-dynr.o"))
+unlink(x = c("fit-ct-var-dynr.c", "fit-ct-var-dynr.s", "fit-ct-var-dynr.so", "fit-ct-var-dynr.o"))
 ```
 
 ```{r}

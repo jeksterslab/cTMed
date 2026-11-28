@@ -30,11 +30,11 @@ vignette: >
 
 ## Description
 
-Computes effect sizes, standard errors, and confidence intervals for total, direct, and indirect effects in continuous-time mediation models as described in Pesigan, Russell, and Chow (2025: https://doi.org/10.1037/met0000779).
+Computes effect sizes, standard errors, and confidence intervals for total, direct, and indirect effects in continuous-time mediation models as described in Pesigan, Russell, and Chow (2025: <https://doi.org/10.1037/met0000779>).
     
 ## Author-Accepted Manuscript
 
-See https://github.com/jeksterslab/manCTMed/blob/main/.setup/latex/manCTMed-manuscript.Rtex for the latex file of the manuscript. See https://github.com/jeksterslab/manCTMed/blob/latex/manCTMed-manuscript.pdf for the compiled PDF.
+See <https://github.com/jeksterslab/manCTMed/blob/main/.setup/latex/manCTMed-manuscript.Rtex> for the latex file of the manuscript. See <https://github.com/jeksterslab/manCTMed/blob/latex/manCTMed-manuscript.pdf> for the compiled PDF.
 
 ## Installation
 
@@ -54,7 +54,7 @@ pak::pkg_install("jeksterslab/cTMed")
 
 ## Tutorial on cTMed Presented at BERD 
 
-https://jeksterslab.github.io/presentation-2026-02-02-berd/
+<https://jeksterslab.github.io/presentation-2026-02-02-berd/>
 
 ## Documentation
 

@@ -29,10 +29,10 @@
 % #| message = FALSE,
 % #| warning = FALSE,
 % #| results = "asis"
-% if (require("rProject")) {
+% if (require(package = "rProject")) {
 %   Bib(
 %     path = dirname(
-%       root$find_file(
+%       path = root$find_file(
 %         "project.Rproj"
 %       )
 %     )
@@ -87,7 +87,7 @@ You can install the CRAN release of `cTMed` with:
 
 %% begin.rcode
 % #| eval = FALSE
-% install.packages("cTMed")
+% utils::install.packages(pkgs = "cTMed")
 %% end.rcode
 
 \noindent You can install the development version of \texttt{cTMed} from
@@ -96,8 +96,8 @@ with:
 
 %% begin.rcode
 % #| eval = FALSE
-% if (!require("pak")) install.packages("pak")
-% pak::pkg_install("jeksterslab/cTMed")
+% if (!require(package = "pak")) { utils::install.packages(pkgs = "pak") }
+% pak::pkg_install(pkg = "jeksterslab/cTMed")
 %% end.rcode
 
 \section*{More Information}

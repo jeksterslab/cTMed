@@ -11,9 +11,9 @@
 #'   over a specific time interval \eqn{\Delta t}
 #'   is given by
 #'   \deqn{
-#'     \mathrm{Total}^{\ast}_{{\Delta t}_{i, j}}
+#'     \operatorname{Total}^{\ast}_{{\Delta t}_{i, j}}
 #'     =
-#'     \mathrm{Total}_{{\Delta t}_{i, j}}
+#'     \operatorname{Total}_{{\Delta t}_{i, j}}
 #'     \left(
 #'     \frac{\sigma_{{x}_{j}}}{\sigma_{{y}_{i}}}
 #'     \right)
@@ -70,9 +70,9 @@
 TotalStd <- function(phi,
                      sigma,
                      delta_t) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi)
+    idx == colnames(x = phi)
   )
   args <- list(
     phi = phi,
@@ -87,16 +87,16 @@ TotalStd <- function(phi,
     sigma = sigma,
     delta_t = delta_t
   )
-  colnames(output) <- rownames(output) <- idx
+  colnames(x = output) <- rownames(x = output) <- idx
   out <- list(
     call = match.call(),
     args = args,
     fun = "TotalStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedeffect",
-    class(out)
+    class(x = out)
   )
   out
 }

@@ -5,38 +5,19 @@ lapply(
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "MCDirectCentralStd"),
-      {
+      desc = paste(text, "MCDirectCentralStd"),
+      code = {
         testthat::skip_on_cran()
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
-        colnames(sigma) <- rownames(sigma) <- c("x", "m", "y")
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
+        colnames(x = sigma) <- rownames(x = sigma) <- c("x", "m", "y")
 
-        q <- length(cTMed:::.Vec(phi)) + length(cTMed:::.Vech(sigma))
-        vcov_theta <- diag(1.0e-8, q)
+        q <- length(x = cTMed:::.Vec(phi)) + length(x = cTMed:::.Vech(sigma))
+        vcov_theta <- diag(x = 1.0e-8, nrow = q)
         delta_t <- 1:2
         output <- MCDirectCentralStd(
           phi = phi,
@@ -47,11 +28,11 @@ lapply(
           test_phi = FALSE,
           seed = 42
         )
-        testthat::expect_s3_class(output, "ctmedmc")
-        testthat::expect_true(output$args$standardized)
+        testthat::expect_s3_class(object = output, class = "ctmedmc")
+        testthat::expect_true(object = output$args$standardized)
         testthat::expect_equal(
-          as.numeric(output$output[[1]]$est),
-          as.numeric(DirectCentralStd(
+          object = as.numeric(x = output$output[[1]]$est),
+          expected = as.numeric(x = DirectCentralStd(
             phi = phi,
             sigma = sigma,
             delta_t = 1
@@ -59,17 +40,17 @@ lapply(
           tolerance = tol
         )
         testthat::expect_equal(
-          dim(output$output[[1]]$thetahatstar),
-          c(10L, 4L)
+          object = dim(x = output$output[[1]]$thetahatstar),
+          expected = c(10L, 4L)
         )
         testthat::expect_equal(
-          colnames(output$output[[1]]$thetahatstar),
-          c("x", "m", "y", "interval")
+          object = colnames(x = output$output[[1]]$thetahatstar),
+          expected = c("x", "m", "y", "interval")
         )
-        print(output)
-        summary(output)
-        confint(output)
-        plot(output)
+        print(x = output)
+        summary(object = output)
+        stats::confint(object = output)
+        plot(x = output)
       }
     )
   },

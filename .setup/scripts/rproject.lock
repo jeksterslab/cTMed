@@ -1,0 +1,15 @@
+# Written by rProject::Lock() at make auto. Do not edit.
+# make project restores it (locally and in GitHub Actions);
+# make upgrade moves it forward at the next make auto.
+rproject_sha <- "8771349141056397a05d37fe27c5eb0184ef4c7c"
+rproject_version <- "0.0.81"
+# the image: CI runs `image` (a digest), or `image_name`:latest
+# when it has no digest; packages the image lacks come from the
+# Posit Package Manager snapshot of `snapshot`
+image <- "docker.io/ijapesigan/docs@sha256:98cea82b7b07d462add1afc2b11e890840e07a17210c909d3a67aa266fab582e"
+image_name <- "docker.io/ijapesigan/docs"
+snapshot <- "2026-11-25"
+r_version <- "4.6.2"
+# packages the project adds (project.R): version or commit
+extra_cran <- c("Rcpp" = "1.1.2", "RcppArmadillo" = "15.8.0-1", "numDeriv" = "2016.8-1.1", "expm" = "1.0-1", "simStateSpace" = "1.2.17", "bootStateSpace" = "1.0.3.9000")
+extra_github <- c("jeksterslab/bootStateSpace" = "71323704c8e9c1fb719b8418c2953f8627b64d7c", "jeksterslab/simStateSpace" = "d70c3ae37a05191d0e1cc8f61411ef4d57685b3d", "jeksterslab/dynUtils" = "17380f15237d4156ce6f4d76752ec1656d66b697")

@@ -38,7 +38,7 @@
 .PlotMed <- function(object,
                      col = NULL,
                      legend_pos = "topright") {
-  if (dim(object$output)[1] == 1) {
+  if (dim(x = object$output)[1] == 1) {
     stop(
       paste0(
         "The input argument \'object\' only has a single `delta_t` value.",
@@ -48,7 +48,7 @@
       )
     )
   }
-  if (is.null(col)) {
+  if (is.null(x = col)) {
     col_direct <- "#2c7bb6"
     col_indirect <- "#d7191c"
     col_total <- "#5e3c99"
@@ -121,5 +121,5 @@
     cex = 0.8,
     lwd = 2
   )
-  invisible(NULL)
+  invisible(x = NULL)
 }

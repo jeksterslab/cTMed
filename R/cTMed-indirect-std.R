@@ -4,7 +4,7 @@
 #' This function computes the standardized indirect effect
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' using the first-order stochastic differential equation model's
 #' drift matrix \eqn{\boldsymbol{\Phi}}
@@ -13,18 +13,18 @@
 #' @details The standardized indirect effect
 #'   of the independent variable \eqn{X}
 #'   on the dependent variable \eqn{Y}
-#'   relative to some mediator variables \eqn{\mathbf{m}}
+#'   relative to some mediator variables \eqn{\boldsymbol{m}}
 #'   over a specific time interval \eqn{\Delta t}
 #'   is given by
 #'   \deqn{
-#'     \mathrm{Indirect}^{\ast}_{{\Delta t}_{i, j}}
+#'     \operatorname{Indirect}^{\ast}_{{\Delta t}_{i, j}}
 #'     =
-#'     \mathrm{Total}^{\ast}_{{\Delta t}_{i, j}} -
-#'     \mathrm{Direct}^{\ast}_{{\Delta t}_{i, j}}
+#'     \operatorname{Total}^{\ast}_{{\Delta t}_{i, j}} -
+#'     \operatorname{Direct}^{\ast}_{{\Delta t}_{i, j}}
 #'   }
 #'   where
-#'   \eqn{\mathrm{Total}^{\ast}_{\Delta t}} and
-#'   \eqn{\mathrm{Direct}^{\ast}_{\Delta t}}
+#'   \eqn{\operatorname{Total}^{\ast}_{\Delta t}} and
+#'   \eqn{\operatorname{Direct}^{\ast}_{\Delta t}}
 #'   are standardized total and direct effects
 #'   for time interval \eqn{\Delta t}.
 #'
@@ -81,15 +81,15 @@ IndirectStd <- function(phi,
                         from,
                         to,
                         med) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
@@ -109,13 +109,13 @@ IndirectStd <- function(phi,
     phi = phi,
     sigma = sigma,
     delta_t = delta_t,
-    from = which(idx == from),
-    to = which(idx == to),
+    from = which(x = idx == from),
+    to = which(x = idx == to),
     med = sapply(
       X = med,
       FUN = function(x,
                      idx) {
-        which(idx == x)
+        which(x = idx == x)
       },
       idx = idx
     )
@@ -126,9 +126,9 @@ IndirectStd <- function(phi,
     fun = "IndirectStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedeffect",
-    class(out)
+    class(x = out)
   )
   out
 }

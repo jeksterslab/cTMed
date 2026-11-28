@@ -119,13 +119,13 @@ PosteriorTotalCentral <- function(phi,
                                   ncores = NULL,
                                   tol = 0.001) {
   stopifnot(
-    is.list(phi),
-    is.matrix(phi[[1]])
+    is.list(x = phi),
+    is.matrix(x = phi[[1]])
   )
   type <- "total"
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -145,16 +145,16 @@ PosteriorTotalCentral <- function(phi,
     type = type,
     ncores = ncores
   )
-  names(output) <- delta_t
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "PosteriorTotalCentral",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmc",
-    class(out)
+    class(x = out)
   )
   out
 }

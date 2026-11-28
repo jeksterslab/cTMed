@@ -1,144 +1,43 @@
+#' Posterior Draws of the Total Effect Matrix
+#'
+#' The point estimates are the total effects
+#' of the mean of the drift matrix draws.
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inheritParams .Draws
+#' @param phi List of numeric matrices.
+#'   Posterior draws of the drift matrix.
+#'
+#' @return See `.Draws()`.
+#'
+#' @keywords cTMed internal
+#' @noRd
 .PosteriorBeta <- function(phi,
                            delta_t,
                            ncores = NULL) {
-  varnames <- colnames(phi[[1]])
-  p <- dim(phi[[1]])[1]
+  varnames <- colnames(x = phi[[1]])
+  p <- dim(x = phi[[1]])[1]
   x <- do.call(
     what = "rbind",
     args = lapply(
       X = phi,
       FUN = function(x) {
-        dim(x) <- NULL
+        dim(x = x) <- NULL
         x
       }
     )
   )
-  phi_vec <- colMeans(x)
   phi_mean <- matrix(
-    data = phi_vec,
+    data = colMeans(x = x),
     nrow = p
   )
-  colnames(phi_mean) <- rownames(phi_mean) <- varnames
-  x <- expand.grid(
-    to = varnames,
-    from = varnames
+  colnames(x = phi_mean) <- rownames(x = phi_mean) <- varnames
+  .BetaDraws(
+    delta_t = delta_t,
+    varnames = varnames,
+    phi = phi,
+    phi_hat = phi_mean,
+    ncores = ncores
   )
-  varnames <- c(
-    sapply(
-      X = seq_len(dim(x)[1]),
-      FUN = function(i) {
-        paste0("from ", x[i, 2], " to ", x[i, 1])
-      }
-    ),
-    "interval"
-  )
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    R <- length(delta_t)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      output <- lapply(
-        X = delta_t,
-        FUN = function(i) {
-          thetahatstar <- parallel::mclapply(
-            X = phi,
-            FUN = .TotalDeltaT,
-            delta_t = i,
-            mc.cores = ncores
-          )
-          thetahatstar <- do.call(
-            what = "rbind",
-            args = thetahatstar
-          )
-          colnames(thetahatstar) <- varnames
-          est <- .TotalDeltaT(
-            phi = phi_mean,
-            delta_t = i
-          )
-          names(est) <- varnames
-          list(
-            delta_t = i,
-            est = est,
-            thetahatstar = thetahatstar
-          )
-        }
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      output <- lapply(
-        X = delta_t,
-        FUN = function(i) {
-          thetahatstar <- parallel::parLapply(
-            cl = cl,
-            X = phi,
-            fun = .TotalDeltaT,
-            delta_t = i
-          )
-          thetahatstar <- do.call(
-            what = "rbind",
-            args = thetahatstar
-          )
-          colnames(thetahatstar) <- varnames
-          est <- .TotalDeltaT(
-            phi = phi_mean,
-            delta_t = i
-          )
-          names(est) <- varnames
-          list(
-            delta_t = i,
-            est = est,
-            thetahatstar = thetahatstar
-          )
-        }
-      )
-    }
-    # nocov end
-  } else {
-    output <- lapply(
-      X = delta_t,
-      FUN = function(i) {
-        thetahatstar <- lapply(
-          X = phi,
-          FUN = .TotalDeltaT,
-          delta_t = i
-        )
-        thetahatstar <- do.call(
-          what = "rbind",
-          args = thetahatstar
-        )
-        colnames(thetahatstar) <- varnames
-        est <- .TotalDeltaT(
-          phi = phi_mean,
-          delta_t = i
-        )
-        names(est) <- varnames
-        list(
-          delta_t = i,
-          est = est,
-          thetahatstar = thetahatstar
-        )
-      }
-    )
-  }
-  output
 }

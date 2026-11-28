@@ -8,9 +8,9 @@
 
 // [[Rcpp::export(.MCPhiSigma)]]
 Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta,
-                      const arma::uword& R, bool test_phi = true,
+                      const arma::uword& r_n, bool test_phi = true,
                       bool sigma_diag = false) {
-  Rcpp::List output(R);
+  Rcpp::List output(r_n);
   arma::uword n = theta.n_elem;
   arma::uword p;
   arma::uword q;
@@ -29,7 +29,7 @@ Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta,
   arma::vec sigma_vec_i(q, arma::fill::none);
   arma::vec eigval;
   arma::mat eigvec;
-  for (arma::uword r = 0; r < R; ++r) {
+  for (arma::uword r = 0; r < r_n; ++r) {
     bool run = true;
     Rcpp::List output_i(2);
     while (run) {

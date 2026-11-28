@@ -4,7 +4,7 @@
 #' This function computes the standardized direct effect
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' using the first-order stochastic differential equation model's
 #' drift matrix \eqn{\boldsymbol{\Phi}}
@@ -13,12 +13,12 @@
 #' @details The standardized direct effect
 #'   of the independent variable \eqn{X}
 #'   on the dependent variable \eqn{Y}
-#'   relative to some mediator variables \eqn{\mathbf{m}}
+#'   relative to some mediator variables \eqn{\boldsymbol{m}}
 #'   is given by
 #'   \deqn{
-#'     \mathrm{Direct}^{\ast}_{{\Delta t}_{i, j}}
+#'     \operatorname{Direct}^{\ast}_{{\Delta t}_{i, j}}
 #'     =
-#'     \mathrm{Direct}_{{\Delta t}_{i, j}}
+#'     \operatorname{Direct}_{{\Delta t}_{i, j}}
 #'     \left(
 #'     \frac{\sigma_{{x}_{j}}}{\sigma_{{y}_{i}}}
 #'     \right)
@@ -81,15 +81,15 @@ DirectStd <- function(phi,
                       from,
                       to,
                       med) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
@@ -109,13 +109,13 @@ DirectStd <- function(phi,
     phi = phi,
     sigma = sigma,
     delta_t = delta_t,
-    from = which(idx == from),
-    to = which(idx == to),
+    from = which(x = idx == from),
+    to = which(x = idx == to),
     med = sapply(
       X = med,
       FUN = function(x,
                      idx) {
-        which(idx == x)
+        which(x = idx == x)
       },
       idx = idx
     )
@@ -126,9 +126,9 @@ DirectStd <- function(phi,
     fun = "DirectStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedeffect",
-    class(out)
+    class(x = out)
   )
   out
 }

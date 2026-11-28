@@ -1,6 +1,6 @@
 Package: cTMed
 Title: Continuous-Time Mediation
-Version: 1.0.10
+Version: 1.0.11
 Authors@R: c(
     person(given = "Ivan Jacob Agaloos",
            family = "Pesigan",
@@ -46,4 +46,4 @@ Suggests:
     betaDelta,
     bootStateSpace
 SystemRequirements: GNU GSL (>= 2.5)
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1.9000

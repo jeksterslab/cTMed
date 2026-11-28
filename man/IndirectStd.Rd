@@ -43,7 +43,7 @@ of class \code{ctmedeffect} which is a list with the following elements:
 This function computes the standardized indirect effect
 of the independent variable \eqn{X}
 on the dependent variable \eqn{Y}
-through mediator variables \eqn{\mathbf{m}}
+through mediator variables \eqn{\boldsymbol{m}}
 over a specific time interval \eqn{\Delta t}
 using the first-order stochastic differential equation model's
 drift matrix \eqn{\boldsymbol{\Phi}}
@@ -53,18 +53,18 @@ and process noise covariance matrix \eqn{\boldsymbol{\Sigma}}.
 The standardized indirect effect
 of the independent variable \eqn{X}
 on the dependent variable \eqn{Y}
-relative to some mediator variables \eqn{\mathbf{m}}
+relative to some mediator variables \eqn{\boldsymbol{m}}
 over a specific time interval \eqn{\Delta t}
 is given by
 \deqn{
-    \mathrm{Indirect}^{\ast}_{{\Delta t}_{i, j}}
+    \operatorname{Indirect}^{\ast}_{{\Delta t}_{i, j}}
     =
-    \mathrm{Total}^{\ast}_{{\Delta t}_{i, j}} -
-    \mathrm{Direct}^{\ast}_{{\Delta t}_{i, j}}
+    \operatorname{Total}^{\ast}_{{\Delta t}_{i, j}} -
+    \operatorname{Direct}^{\ast}_{{\Delta t}_{i, j}}
   }
 where
-\eqn{\mathrm{Total}^{\ast}_{\Delta t}} and
-\eqn{\mathrm{Direct}^{\ast}_{\Delta t}}
+\eqn{\operatorname{Total}^{\ast}_{\Delta t}} and
+\eqn{\operatorname{Direct}^{\ast}_{\Delta t}}
 are standardized total and direct effects
 for time interval \eqn{\Delta t}.
 }

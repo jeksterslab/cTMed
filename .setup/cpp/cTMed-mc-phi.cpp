@@ -7,12 +7,12 @@
 // [[Rcpp::depends(RcppArmadillo)]]
 // [[Rcpp::export(.MCPhi)]]
 Rcpp::List MCPhi(const arma::mat& phi, const arma::mat& vcov_phi_vec_l,
-                 const arma::uword& R, bool test_phi = true) {
-  Rcpp::List output(R);
+                 const arma::uword& r_n, bool test_phi = true) {
+  Rcpp::List output(r_n);
   arma::mat phi_i(phi.n_rows, phi.n_cols, arma::fill::none);
   arma::vec phi_vec = arma::vectorise(phi);
   arma::vec phi_vec_i(phi.n_rows * phi.n_cols, arma::fill::none);
-  for (arma::uword i = 0; i < R; i++) {
+  for (arma::uword i = 0; i < r_n; i++) {
     bool run = true;
     while (run) {
       // generate data

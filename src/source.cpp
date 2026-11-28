@@ -6,9 +6,374 @@
 #include <RcppArmadillo.h>
 // [[Rcpp::depends(RcppArmadillo)]]
 
+Rcpp::List BetasDraws(const Rcpp::List& draws, const arma::vec& delta_t);
+
+Rcpp::List BetasStdDraws(const Rcpp::List& draws, const arma::vec& delta_t);
+
+Rcpp::List CentralsDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                         const std::string& type);
+
+Rcpp::List CentralsStdDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                            const std::string& type);
+
+arma::mat DirectCentrals(const arma::mat& phi, const arma::vec& delta_t);
+
+arma::mat DirectCentralStds(const arma::mat& phi, const arma::mat& sigma,
+                            const arma::vec& delta_t);
+
+arma::vec DirectCentralStdVec(const arma::vec& v, const double& delta_t,
+                              const bool& sigma_diag);
+
+Rcpp::NumericVector DirectCentralStd(const arma::mat& phi,
+                                     const arma::mat& sigma,
+                                     const double& delta_t);
+
+Rcpp::NumericVector DirectCentralVec(const arma::vec& phi_vec,
+                                     const double& delta_t);
+
+Rcpp::NumericVector DirectCentral(const arma::mat& phi, const double& delta_t);
+
+double DirectStd(const arma::mat& phi, const arma::mat& sigma,
+                 const double& delta_t, const arma::uword& from,
+                 const arma::uword& to, const arma::vec& med);
+
+double Direct(const arma::mat& phi, const double& delta_t,
+              const arma::uword& from, const arma::uword& to,
+              const arma::vec& med);
+
+arma::mat IndirectCentrals(const arma::mat& phi, const arma::vec& delta_t);
+
+arma::mat IndirectCentralStds(const arma::mat& phi, const arma::mat& sigma,
+                              const arma::vec& delta_t);
+
+arma::vec IndirectCentralStdVec(const arma::vec& v, const double& delta_t,
+                                const bool& sigma_diag);
+
+Rcpp::NumericVector IndirectCentralStd(const arma::mat& phi,
+                                       const arma::mat& sigma,
+                                       const double& delta_t);
+
+Rcpp::NumericVector IndirectCentralVec(const arma::vec& phi_vec,
+                                       const double& delta_t);
+
+Rcpp::NumericVector IndirectCentral(const arma::mat& phi,
+                                    const double& delta_t);
+
+double IndirectStd(const arma::mat& phi, const arma::mat& sigma,
+                   const double& delta_t, const arma::uword& from,
+                   const arma::uword& to, const arma::vec& med);
+
+double Indirect(const arma::mat& phi, const double& delta_t,
+                const arma::uword& from, const arma::uword& to,
+                const arma::vec& med);
+
+arma::mat MCPhiI(const arma::mat& phi, const arma::mat& vcov_phi_vec_l,
+                 bool test_phi);
+
+Rcpp::List MCPhiSigmaI(const arma::vec& theta, const arma::mat& vcov_theta,
+                       bool test_phi, bool sigma_diag);
+
+Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta,
+                      const arma::uword& r_n, bool test_phi, bool sigma_diag);
+
+Rcpp::List MCPhi(const arma::mat& phi, const arma::mat& vcov_phi_vec_l,
+                 const arma::uword& r_n, bool test_phi);
+
+arma::mat Meds(const arma::mat& phi, const arma::vec& delta_t,
+               const arma::uword& from, const arma::uword& to,
+               const arma::vec& med);
+
+arma::mat MedStds(const arma::mat& phi, const arma::mat& sigma,
+                  const arma::vec& delta_t, const arma::uword& from,
+                  const arma::uword& to, const arma::vec& med);
+
+Rcpp::NumericVector MedStdVec(const arma::vec& v, const double& delta_t,
+                              const arma::uword& from, const arma::uword& to,
+                              const arma::vec& med, const bool& sigma_diag);
+
+Rcpp::NumericVector MedStd(const arma::mat& phi, const arma::mat& sigma,
+                           const double& delta_t, const arma::uword& from,
+                           const arma::uword& to, const arma::vec& med);
+
+Rcpp::NumericVector MedVec(const arma::vec& phi_vec, const double& delta_t,
+                           const arma::uword& from, const arma::uword& to,
+                           const arma::vec& med);
+
+Rcpp::NumericVector Med(const arma::mat& phi, const double& delta_t,
+                        const arma::uword& from, const arma::uword& to,
+                        const arma::vec& med);
+
+Rcpp::List MedsDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                     const arma::uword& from, const arma::uword& to,
+                     const arma::vec& med);
+
+Rcpp::List MedsStdDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                        const arma::uword& from, const arma::uword& to,
+                        const arma::vec& med);
+
+Rcpp::NumericVector Quantile(const arma::vec& x, const arma::vec& probs);
+
 bool TestPhi(const arma::mat& phi);
 
 bool TestStable(const arma::mat& x);
+
+arma::mat TotalCentrals(const arma::mat& phi, const arma::vec& delta_t);
+
+arma::mat TotalCentralStds(const arma::mat& phi, const arma::mat& sigma,
+                           const arma::vec& delta_t);
+
+arma::vec TotalCentralStdVec(const arma::vec& v, const double& delta_t,
+                             const bool& sigma_diag);
+
+Rcpp::NumericVector TotalCentralStd(const arma::mat& phi,
+                                    const arma::mat& sigma,
+                                    const double& delta_t);
+
+Rcpp::NumericVector TotalCentralVec(const arma::vec& phi_vec,
+                                    const double& delta_t);
+
+Rcpp::NumericVector TotalCentral(const arma::mat& phi, const double& delta_t);
+
+Rcpp::NumericVector TotalDeltaT(const arma::mat& phi, const double& delta_t);
+
+Rcpp::NumericVector TotalStdDeltaT(const arma::mat& phi, const arma::mat& sigma,
+                                   const double& delta_t);
+
+arma::vec TotalStdVec(const arma::vec& v, const double& delta_t,
+                      const bool& sigma_diag);
+
+arma::mat TotalStd(const arma::mat& phi, const arma::mat& sigma,
+                   const double& delta_t);
+
+arma::vec TotalVec(const arma::vec& phi_vec, const double& delta_t);
+
+arma::mat Total(const arma::mat& phi, const double& delta_t);
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/cTMed-betas-draws-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+//' Total Effect Matrix for a List of Draws
+//'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @param draws List of numeric matrices.
+//'   Draws of the drift matrix.
+//' @param delta_t Numeric vector.
+//'   Time intervals.
+//'
+//' @return A list with one matrix per time interval,
+//'   with one row per draw,
+//'   the vectorized total effect matrix in the columns,
+//'   and a last column for the time interval,
+//'   as given by `.TotalDeltaT()`.
+//'
+//' @keywords cTMed internal
+//' @noRd
+// [[Rcpp::export(.BetasDraws)]]
+Rcpp::List BetasDraws(const Rcpp::List& draws, const arma::vec& delta_t) {
+  arma::uword r_n = draws.size();
+  arma::uword t_n = delta_t.n_elem;
+  arma::uword q = Rcpp::as<arma::mat>(draws[0]).n_elem + 1;
+  arma::cube output(r_n, q, t_n, arma::fill::none);
+  for (arma::uword r = 0; r < r_n; ++r) {
+    arma::mat phi_r = Rcpp::as<arma::mat>(draws[r]);
+    for (arma::uword t = 0; t < t_n; ++t) {
+      Rcpp::NumericVector out = TotalDeltaT(phi_r, delta_t[t]);
+      for (arma::uword k = 0; k < q; ++k) {
+        output(r, k, t) = out[k];
+      }
+    }
+  }
+  Rcpp::List result(t_n);
+  for (arma::uword t = 0; t < t_n; ++t) {
+    result[t] = output.slice(t);
+  }
+  return result;
+}
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/cTMed-betas-std-draws-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+//' Standardized Total Effect Matrix for a List of Draws
+//'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @param draws List.
+//'   Each element is a list of two numeric matrices:
+//'   a draw of the drift matrix
+//'   and a draw of the process noise covariance matrix.
+//' @param delta_t Numeric vector.
+//'   Time intervals.
+//'
+//' @return A list with one matrix per time interval,
+//'   with one row per draw,
+//'   the vectorized standardized total effect matrix in the columns,
+//'   and a last column for the time interval,
+//'   as given by `.TotalStdDeltaT()`.
+//'
+//' @keywords cTMed internal
+//' @noRd
+// [[Rcpp::export(.BetasStdDraws)]]
+Rcpp::List BetasStdDraws(const Rcpp::List& draws, const arma::vec& delta_t) {
+  arma::uword r_n = draws.size();
+  arma::uword t_n = delta_t.n_elem;
+  Rcpp::List draw = draws[0];
+  arma::uword q = Rcpp::as<arma::mat>(draw[0]).n_elem + 1;
+  arma::cube output(r_n, q, t_n, arma::fill::none);
+  for (arma::uword r = 0; r < r_n; ++r) {
+    draw = draws[r];
+    arma::mat phi_r = Rcpp::as<arma::mat>(draw[0]);
+    arma::mat sigma_r = Rcpp::as<arma::mat>(draw[1]);
+    for (arma::uword t = 0; t < t_n; ++t) {
+      Rcpp::NumericVector out = TotalStdDeltaT(phi_r, sigma_r, delta_t[t]);
+      for (arma::uword k = 0; k < q; ++k) {
+        output(r, k, t) = out[k];
+      }
+    }
+  }
+  Rcpp::List result(t_n);
+  for (arma::uword t = 0; t < t_n; ++t) {
+    result[t] = output.slice(t);
+  }
+  return result;
+}
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/cTMed-centrals-draws-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+//' Total, Direct, or Indirect Effect Centrality for a List of Draws
+//'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @param draws List of numeric matrices.
+//'   Draws of the drift matrix.
+//' @param delta_t Numeric vector.
+//'   Time intervals.
+//' @param type Character string.
+//'   `"total"`, `"direct"`, or `"indirect"`.
+//'
+//' @return A list with one matrix per time interval,
+//'   with one row per draw,
+//'   one column per variable,
+//'   and a last column for the time interval,
+//'   as given by `.TotalCentral()`, `.DirectCentral()`,
+//'   or `.IndirectCentral()`.
+//'
+//' @keywords cTMed internal
+//' @noRd
+// [[Rcpp::export(.CentralsDraws)]]
+Rcpp::List CentralsDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                         const std::string& type) {
+  arma::uword r_n = draws.size();
+  arma::uword t_n = delta_t.n_elem;
+  arma::uword p = Rcpp::as<arma::mat>(draws[0]).n_rows;
+  int fun = 0;
+  if (type == "direct") {
+    fun = 1;
+  } else if (type == "indirect") {
+    fun = 2;
+  }
+  arma::cube output(r_n, p + 1, t_n, arma::fill::none);
+  Rcpp::NumericVector out(p);
+  for (arma::uword r = 0; r < r_n; ++r) {
+    arma::mat phi_r = Rcpp::as<arma::mat>(draws[r]);
+    for (arma::uword t = 0; t < t_n; ++t) {
+      if (fun == 0) {
+        out = TotalCentral(phi_r, delta_t[t]);
+      } else if (fun == 1) {
+        out = DirectCentral(phi_r, delta_t[t]);
+      } else {
+        out = IndirectCentral(phi_r, delta_t[t]);
+      }
+      for (arma::uword k = 0; k < p; ++k) {
+        output(r, k, t) = out[k];
+      }
+      output(r, p, t) = delta_t[t];
+    }
+  }
+  Rcpp::List result(t_n);
+  for (arma::uword t = 0; t < t_n; ++t) {
+    result[t] = output.slice(t);
+  }
+  return result;
+}
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/cTMed-centrals-std-draws-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+//' Standardized Effect Centrality for a List of Draws
+//'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @param draws List.
+//'   Each element is a list of two numeric matrices:
+//'   a draw of the drift matrix
+//'   and a draw of the process noise covariance matrix.
+//' @param delta_t Numeric vector.
+//'   Time intervals.
+//' @param type Character string.
+//'   `"total"`, `"direct"`, or `"indirect"`.
+//'
+//' @return A list with one matrix per time interval,
+//'   with one row per draw,
+//'   one column per variable,
+//'   and a last column for the time interval,
+//'   as given by `.TotalCentralStd()`, `.DirectCentralStd()`,
+//'   or `.IndirectCentralStd()`.
+//'
+//' @keywords cTMed internal
+//' @noRd
+// [[Rcpp::export(.CentralsStdDraws)]]
+Rcpp::List CentralsStdDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                            const std::string& type) {
+  arma::uword r_n = draws.size();
+  arma::uword t_n = delta_t.n_elem;
+  Rcpp::List draw = draws[0];
+  arma::uword p = Rcpp::as<arma::mat>(draw[0]).n_rows;
+  int fun = 0;
+  if (type == "direct") {
+    fun = 1;
+  } else if (type == "indirect") {
+    fun = 2;
+  }
+  arma::cube output(r_n, p + 1, t_n, arma::fill::none);
+  Rcpp::NumericVector out(p);
+  for (arma::uword r = 0; r < r_n; ++r) {
+    draw = draws[r];
+    arma::mat phi_r = Rcpp::as<arma::mat>(draw[0]);
+    arma::mat sigma_r = Rcpp::as<arma::mat>(draw[1]);
+    for (arma::uword t = 0; t < t_n; ++t) {
+      if (fun == 0) {
+        out = TotalCentralStd(phi_r, sigma_r, delta_t[t]);
+      } else if (fun == 1) {
+        out = DirectCentralStd(phi_r, sigma_r, delta_t[t]);
+      } else {
+        out = IndirectCentralStd(phi_r, sigma_r, delta_t[t]);
+      }
+      for (arma::uword k = 0; k < p; ++k) {
+        output(r, k, t) = out[k];
+      }
+      output(r, p, t) = delta_t[t];
+    }
+  }
+  Rcpp::List result(t_n);
+  for (arma::uword t = 0; t < t_n; ++t) {
+    result[t] = output.slice(t);
+  }
+  return result;
+}
 // -----------------------------------------------------------------------------
 // edit .setup/cpp/cTMed-direct-central-s.cpp
 // Ivan Jacob Agaloos Pesigan
@@ -660,9 +1025,9 @@ Rcpp::List MCPhiSigmaI(const arma::vec& theta, const arma::mat& vcov_theta,
 
 // [[Rcpp::export(.MCPhiSigma)]]
 Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta,
-                      const arma::uword& R, bool test_phi = true,
+                      const arma::uword& r_n, bool test_phi = true,
                       bool sigma_diag = false) {
-  Rcpp::List output(R);
+  Rcpp::List output(r_n);
   arma::uword n = theta.n_elem;
   arma::uword p;
   arma::uword q;
@@ -681,7 +1046,7 @@ Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta,
   arma::vec sigma_vec_i(q, arma::fill::none);
   arma::vec eigval;
   arma::mat eigvec;
-  for (arma::uword r = 0; r < R; ++r) {
+  for (arma::uword r = 0; r < r_n; ++r) {
     bool run = true;
     Rcpp::List output_i(2);
     while (run) {
@@ -735,12 +1100,12 @@ Rcpp::List MCPhiSigma(const arma::vec& theta, const arma::mat& vcov_theta,
 // [[Rcpp::depends(RcppArmadillo)]]
 // [[Rcpp::export(.MCPhi)]]
 Rcpp::List MCPhi(const arma::mat& phi, const arma::mat& vcov_phi_vec_l,
-                 const arma::uword& R, bool test_phi = true) {
-  Rcpp::List output(R);
+                 const arma::uword& r_n, bool test_phi = true) {
+  Rcpp::List output(r_n);
   arma::mat phi_i(phi.n_rows, phi.n_cols, arma::fill::none);
   arma::vec phi_vec = arma::vectorise(phi);
   arma::vec phi_vec_i(phi.n_rows * phi.n_cols, arma::fill::none);
-  for (arma::uword i = 0; i < R; i++) {
+  for (arma::uword i = 0; i < r_n; i++) {
     bool run = true;
     while (run) {
       // generate data
@@ -812,8 +1177,6 @@ arma::mat MedStds(const arma::mat& phi, const arma::mat& sigma,
   arma::mat total(phi.n_rows, phi.n_cols, arma::fill::none);
   arma::mat direct(phi.n_rows, phi.n_cols, arma::fill::none);
   arma::mat d = arma::eye(phi.n_rows, phi.n_cols);
-  arma::mat I = arma::eye(phi.n_rows, phi.n_cols);
-  arma::mat J = arma::eye(phi.n_rows * phi.n_cols, phi.n_rows * phi.n_cols);
   double total_dbl;
   double direct_dbl;
   double indirect_dbl;
@@ -1032,6 +1395,113 @@ Rcpp::NumericVector Med(const arma::mat& phi, const double& delta_t,
   output(2) = indirect_dbl;
   output(3) = delta_t;
   return output;
+}
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/cTMed-meds-draws-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+//' Total, Direct, and Indirect Effects for a List of Draws
+//'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @param draws List of numeric matrices.
+//'   Draws of the drift matrix.
+//' @param delta_t Numeric vector.
+//'   Time intervals.
+//' @param from Positive integer.
+//'   Index of the independent variable.
+//' @param to Positive integer.
+//'   Index of the dependent variable.
+//' @param med Numeric vector.
+//'   Indices of the mediator variables.
+//'
+//' @return A list with one matrix per time interval,
+//'   with one row per draw and the columns
+//'   total, direct, indirect, and interval,
+//'   as given by `.Med()`.
+//'
+//' @keywords cTMed internal
+//' @noRd
+// [[Rcpp::export(.MedsDraws)]]
+Rcpp::List MedsDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                     const arma::uword& from, const arma::uword& to,
+                     const arma::vec& med) {
+  arma::uword r_n = draws.size();
+  arma::uword t_n = delta_t.n_elem;
+  arma::cube output(r_n, 4, t_n, arma::fill::none);
+  for (arma::uword r = 0; r < r_n; ++r) {
+    arma::mat phi_r = Rcpp::as<arma::mat>(draws[r]);
+    for (arma::uword t = 0; t < t_n; ++t) {
+      Rcpp::NumericVector out = Med(phi_r, delta_t[t], from, to, med);
+      for (arma::uword k = 0; k < 4; ++k) {
+        output(r, k, t) = out[k];
+      }
+    }
+  }
+  Rcpp::List result(t_n);
+  for (arma::uword t = 0; t < t_n; ++t) {
+    result[t] = output.slice(t);
+  }
+  return result;
+}
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/cTMed-meds-std-draws-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+//' Standardized Total, Direct, and Indirect Effects for a List of Draws
+//'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @param draws List.
+//'   Each element is a list of two numeric matrices:
+//'   a draw of the drift matrix
+//'   and a draw of the process noise covariance matrix.
+//' @param delta_t Numeric vector.
+//'   Time intervals.
+//' @param from Positive integer.
+//'   Index of the independent variable.
+//' @param to Positive integer.
+//'   Index of the dependent variable.
+//' @param med Numeric vector.
+//'   Indices of the mediator variables.
+//'
+//' @return A list with one matrix per time interval,
+//'   with one row per draw and the columns
+//'   total, direct, indirect, and interval,
+//'   as given by `.MedStd()`.
+//'
+//' @keywords cTMed internal
+//' @noRd
+// [[Rcpp::export(.MedsStdDraws)]]
+Rcpp::List MedsStdDraws(const Rcpp::List& draws, const arma::vec& delta_t,
+                        const arma::uword& from, const arma::uword& to,
+                        const arma::vec& med) {
+  arma::uword r_n = draws.size();
+  arma::uword t_n = delta_t.n_elem;
+  arma::cube output(r_n, 4, t_n, arma::fill::none);
+  for (arma::uword r = 0; r < r_n; ++r) {
+    Rcpp::List draw = draws[r];
+    arma::mat phi_r = Rcpp::as<arma::mat>(draw[0]);
+    arma::mat sigma_r = Rcpp::as<arma::mat>(draw[1]);
+    for (arma::uword t = 0; t < t_n; ++t) {
+      Rcpp::NumericVector out =
+          MedStd(phi_r, sigma_r, delta_t[t], from, to, med);
+      for (arma::uword k = 0; k < 4; ++k) {
+        output(r, k, t) = out[k];
+      }
+    }
+  }
+  Rcpp::List result(t_n);
+  for (arma::uword t = 0; t < t_n; ++t) {
+    result[t] = output.slice(t);
+  }
+  return result;
 }
 // -----------------------------------------------------------------------------
 // edit .setup/cpp/cTMed-test-phi.cpp
@@ -1365,4 +1835,65 @@ arma::vec TotalVec(const arma::vec& phi_vec, const double& delta_t) {
 // [[Rcpp::export(.Total)]]
 arma::mat Total(const arma::mat& phi, const double& delta_t) {
   return arma::expmat(delta_t * phi);
+}
+// -----------------------------------------------------------------------------
+// edit .setup/cpp/nBootstrap-quantile-dot.cpp
+// Ivan Jacob Agaloos Pesigan
+// -----------------------------------------------------------------------------
+
+#include <RcppArmadillo.h>
+// [[Rcpp::depends(RcppArmadillo)]]
+
+//' Sample Quantiles, Type 7 (C++)
+//'
+//' Returns the sample quantiles of `x` at `probs`
+//' with the same arithmetic as `stats::quantile(type = 7)`:
+//' with \eqn{h = 1 + (n - 1) p}, \eqn{l = \lfloor h \rfloor},
+//' and \eqn{u = \lceil h \rceil},
+//' the quantile is \eqn{(1 - (h - l)) x_{(l)} + (h - l) x_{(u)}},
+//' or \eqn{x_{(l)}} when \eqn{h = l} or \eqn{x_{(u)} = x_{(l)}}.
+//' `x` has no missing values (the callers drop them).
+//' An empty `x` gives `NA`, as in R;
+//' a probability outside \eqn{\left[ 0, 1 \right]} or missing stops.
+//'
+//' @author Ivan Jacob Agaloos Pesigan
+//'
+//' @param x Numeric vector.
+//'   Draws, without missing values.
+//' @param probs Numeric vector.
+//'   Probabilities.
+//'
+//' @return Numeric vector of the length of `probs`.
+//'
+//' @examples
+//' .Quantile(x = c(3, 1, 2, 5), probs = c(0.025, 0.5, 0.975))
+//'
+//' @noRd
+// [[Rcpp::export(.Quantile)]]
+Rcpp::NumericVector Quantile(const arma::vec& x, const arma::vec& probs) {
+  const arma::vec xs = arma::sort(x);
+  const arma::uword n = xs.n_elem;
+  Rcpp::NumericVector out(probs.n_elem, NA_REAL);
+  if (n == 0) {
+    return out;
+  }
+  const double nm1 = static_cast<double>(n - 1);
+  for (arma::uword i = 0; i < probs.n_elem; i++) {
+    if (!(probs(i) >= 0.0 && probs(i) <= 1.0)) {
+      Rcpp::stop("probabilities must be in [0, 1].");
+    }
+    // 1-based index as in R
+    const double index = 1.0 + nm1 * probs(i);
+    const double lo = std::floor(index);
+    const double hi = std::ceil(index);
+    const double qs = xs(static_cast<arma::uword>(lo) - 1);
+    const double xhi = xs(static_cast<arma::uword>(hi) - 1);
+    if (index > lo && xhi != qs) {
+      const double h = index - lo;
+      out[i] = (1.0 - h) * qs + h * xhi;
+    } else {
+      out[i] = qs;
+    }
+  }
+  return out;
 }

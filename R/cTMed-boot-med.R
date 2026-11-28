@@ -9,7 +9,7 @@
 #' of the total, direct and indirect effects
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' or a range of time intervals
 #' using the first-order stochastic differential equation model
@@ -179,34 +179,34 @@ BootMed <- function(phi,
                     med,
                     ncores = NULL,
                     tol = 0.001) {
-  idx <- rownames(phi_hat)
+  idx <- rownames(x = phi_hat)
   stopifnot(
-    idx == colnames(phi_hat),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi_hat),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
   }
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
     )
   )
-  from <- which(idx == from)
-  to <- which(idx == to)
+  from <- which(x = idx == from)
+  to <- which(x = idx == to)
   med <- sapply(
     X = med,
     FUN = function(x,
                    idx) {
-      which(idx == x)
+      which(x = idx == x)
     },
     idx = idx
   )
@@ -230,16 +230,16 @@ BootMed <- function(phi,
     med = med,
     ncores = ncores
   )
-  names(output) <- delta_t
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "BootMed",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedboot",
-    class(out)
+    class(x = out)
   )
   out
 }
