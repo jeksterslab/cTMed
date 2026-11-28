@@ -17,7 +17,7 @@ summary(object, alpha = 0.05, type = "pc", digits = 4, ...)
 
 - alpha:
 
-  Numeric vector. Significance level \\\alpha\\.
+  Numeric vector. Significance level \\(\alpha\\).
 
 - type:
 

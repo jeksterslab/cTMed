@@ -173,7 +173,7 @@ centrality estimates.
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`cTMed`](https://github.com/jeksterslab/cTMed)`)`\
 `start`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`\
-`delta_total_std`` ``<-`` `[`DeltaTotalCentralStd`](https://github.com/jeksterslab/cTMed/reference/DeltaTotalCentralStd.md)`(`\
+`delta_total_std`` ``<-`` `[`DeltaTotalCentralStd`](https://jeksterslab.github.io/cTMed/reference/DeltaTotalCentralStd.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  sigma ``=`` ``sigma``,`\
 `  vcov_theta ``=`` ``vcov_theta``,`\
@@ -3201,7 +3201,7 @@ centrality estimates.
 
 \
 `start`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`\
-`delta_indirect_std`` ``<-`` `[`DeltaIndirectCentralStd`](https://github.com/jeksterslab/cTMed/reference/DeltaIndirectCentralStd.md)`(`\
+`delta_indirect_std`` ``<-`` `[`DeltaIndirectCentralStd`](https://jeksterslab.github.io/cTMed/reference/DeltaIndirectCentralStd.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  sigma ``=`` ``sigma``,`\
 `  vcov_theta ``=`` ``vcov_theta``,`\
@@ -6235,7 +6235,7 @@ evaluates the standardized centrality functions across those draws.
 
 \
 `start`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`\
-`mc_total_std`` ``<-`` `[`MCTotalCentralStd`](https://github.com/jeksterslab/cTMed/reference/MCTotalCentralStd.md)`(`\
+`mc_total_std`` ``<-`` `[`MCTotalCentralStd`](https://jeksterslab.github.io/cTMed/reference/MCTotalCentralStd.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  sigma ``=`` ``sigma``,`\
 `  vcov_theta ``=`` ``vcov_theta``,`\
@@ -9264,7 +9264,7 @@ evaluates the standardized centrality functions across those draws.
 
 \
 `start`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`\
-`mc_indirect_std`` ``<-`` `[`MCIndirectCentralStd`](https://github.com/jeksterslab/cTMed/reference/MCIndirectCentralStd.md)`(`\
+`mc_indirect_std`` ``<-`` `[`MCIndirectCentralStd`](https://jeksterslab.github.io/cTMed/reference/MCIndirectCentralStd.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  sigma ``=`` ``sigma``,`\
 `  vcov_theta ``=`` ``vcov_theta``,`\
@@ -12293,20 +12293,6 @@ evaluates the standardized centrality functions across those draws.
 
 ## References
 
-Deboeck, P. R., & Preacher, K. J. (2015). No need to be discrete: A
-method for continuous time mediation analysis. *Structural Equation
-Modeling: A Multidisciplinary Journal*, *23*(1), 61–75.
-<https://doi.org/10.1080/10705511.2014.973960>
-
-Pesigan, I. J. A., Russell, M. A., & Chow, S.-M. (2025). Inferences and
-effect sizes for direct, indirect, and total effects in continuous-time
-mediation models. *Psychological Methods*.
-<https://doi.org/10.1037/met0000779>
-
 R Core Team. (2026). *R: A language and environment for statistical
 computing*. R Foundation for Statistical Computing.
 <https://www.R-project.org/>
-
-Ryan, O., & Hamaker, E. L. (2021). Time to intervene: A continuous-time
-approach to network analysis and centrality. *Psychometrika*, *87*(1),
-214–252. <https://doi.org/10.1007/s11336-021-09767-0>

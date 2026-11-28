@@ -116,7 +116,7 @@ from 0 to 10.
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`cTMed`](https://github.com/jeksterslab/cTMed)`)`\
 `start`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`\
-`delta`` ``<-`` `[`DeltaMed`](https://github.com/jeksterslab/cTMed/reference/DeltaMed.md)`(`\
+`delta`` ``<-`` `[`DeltaMed`](https://jeksterslab.github.io/cTMed/reference/DeltaMed.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  vcov_phi_vec ``=`` ``vcov_phi_vec``,`\
 `  delta_t ``=`` ``delta_t``,`\
@@ -139,7 +139,7 @@ from 0 to 10.
 
 \
 `start`` ``<-`` `[`Sys.time`](https://rdrr.io/r/base/Sys.time.html)`(``)`\
-`mc`` ``<-`` `[`MCMed`](https://github.com/jeksterslab/cTMed/reference/MCMed.md)`(`\
+`mc`` ``<-`` `[`MCMed`](https://jeksterslab.github.io/cTMed/reference/MCMed.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  vcov_phi_vec ``=`` ``vcov_phi_vec``,`\
 `  delta_t ``=`` ``delta_t``,`\
@@ -161,20 +161,6 @@ from 0 to 10.
 
 ## References
 
-Deboeck, P. R., & Preacher, K. J. (2015). No need to be discrete: A
-method for continuous time mediation analysis. *Structural Equation
-Modeling: A Multidisciplinary Journal*, *23*(1), 61–75.
-<https://doi.org/10.1080/10705511.2014.973960>
-
-Pesigan, I. J. A., Russell, M. A., & Chow, S.-M. (2025). Inferences and
-effect sizes for direct, indirect, and total effects in continuous-time
-mediation models. *Psychological Methods*.
-<https://doi.org/10.1037/met0000779>
-
 R Core Team. (2026). *R: A language and environment for statistical
 computing*. R Foundation for Statistical Computing.
 <https://www.R-project.org/>
-
-Ryan, O., & Hamaker, E. L. (2021). Time to intervene: A continuous-time
-approach to network analysis and centrality. *Psychometrika*, *87*(1),
-214–252. <https://doi.org/10.1007/s11336-021-09767-0>

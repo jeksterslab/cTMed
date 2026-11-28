@@ -17,7 +17,7 @@ print(x, alpha = 0.05, digits = 4, type = "pc", ...)
 
 - alpha:
 
-  Numeric vector. Significance level \\\alpha\\.
+  Numeric vector. Significance level \\(\alpha\\).
 
 - digits:
 

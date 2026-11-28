@@ -1,5 +1,43 @@
 # Changelog
 
+## cTMed 1.0.11
+
+### Patch
+
+- Internal refactor of the Monte Carlo, bootstrap, and posterior
+  sampling code: one parallel engine and one pass over the draws for all
+  time intervals, in C++. The sampling functions are faster, most of all
+  with `ncores > 1`. The exported functions, their arguments, and their
+  output are unchanged.
+- Results with `ncores = NULL` (serial) are identical to 1.0.10 for a
+  given seed.
+- With `ncores > 1`, the Monte Carlo draws now use L’Ecuyer-CMRG
+  streams, one per worker, so a given seed (`seed`, or
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) before the call)
+  with the same `ncores` gives the same results. In 1.0.10 these results
+  changed from run to run on Linux and macOS. They differ from 1.0.10
+  for a given seed. The user’s random number generator kind is restored
+  after the call.
+- Shared internals for the `print`, `summary`, `confint`, and `plot`
+  methods of `ctmeddelta`, `ctmedmc`, and `ctmedboot` objects.
+- The `print` and `summary` output of
+  [`MCBeta()`](https://jeksterslab.github.io/cTMed/reference/MCBeta.md),
+  [`MCBetaStd()`](https://jeksterslab.github.io/cTMed/reference/MCBetaStd.md),
+  [`BootBeta()`](https://jeksterslab.github.io/cTMed/reference/BootBeta.md),
+  and
+  [`BootBetaStd()`](https://jeksterslab.github.io/cTMed/reference/BootBetaStd.md)
+  objects now names the elements of the matrix of lagged coefficients,
+  as for
+  [`DeltaBeta()`](https://jeksterslab.github.io/cTMed/reference/DeltaBeta.md).
+- [`plot()`](https://rdrr.io/r/graphics/plot.default.html) of
+  `ctmedboot` centrality objects now uses `type` (`"pc"` or `"bc"`).
+- The `ncores` documentation notes that the BLAS library should use one
+  thread when `ncores > 1`, to avoid oversubscribing the cores.
+- The bootstrap percentile and bias-corrected confidence intervals use
+  the quantiles of the internal helpers of nBootstrap 0.1.0, computed in
+  C++ with the arithmetic of
+  [`stats::quantile()`](https://rdrr.io/r/stats/quantile.html) (type 7).
+
 ## cTMed 1.0.10
 
 CRAN release: 2026-07-21
@@ -8,17 +46,17 @@ CRAN release: 2026-07-21
 
 - Added standardized centrality measures.
 - Allow diagonal `sigma` in
-  - [`DeltaBetaStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaBetaStd.md),
-  - [`DeltaMedStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaMedStd.md),
-  - [`DeltaTotalCentralStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaTotalCentralStd.md),
-  - [`DeltaDirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaDirectCentralStd.md),
-  - [`DeltaIndirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaIndirectCentralStd.md),
-  - [`MCBetaStd()`](https://github.com/jeksterslab/cTMed/reference/MCBetaStd.md),
-  - [`MCMedStd()`](https://github.com/jeksterslab/cTMed/reference/MCMedStd.md),
-  - [`MCTotalCentralStd()`](https://github.com/jeksterslab/cTMed/reference/MCTotalCentralStd.md),
-  - [`MCDirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/MCDirectCentralStd.md),
+  - [`DeltaBetaStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaBetaStd.md),
+  - [`DeltaMedStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaMedStd.md),
+  - [`DeltaTotalCentralStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaTotalCentralStd.md),
+  - [`DeltaDirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaDirectCentralStd.md),
+  - [`DeltaIndirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaIndirectCentralStd.md),
+  - [`MCBetaStd()`](https://jeksterslab.github.io/cTMed/reference/MCBetaStd.md),
+  - [`MCMedStd()`](https://jeksterslab.github.io/cTMed/reference/MCMedStd.md),
+  - [`MCTotalCentralStd()`](https://jeksterslab.github.io/cTMed/reference/MCTotalCentralStd.md),
+  - [`MCDirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/MCDirectCentralStd.md),
     and
-  - [`MCIndirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/MCIndirectCentralStd.md).
+  - [`MCIndirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/MCIndirectCentralStd.md).
 
 ## cTMed 1.0.9
 
@@ -63,12 +101,12 @@ CRAN release: 2025-01-23
 ### Patch
 
 - Added the
-  [`MCPhiSigma()`](https://github.com/jeksterslab/cTMed/reference/MCPhiSigma.md)
+  [`MCPhiSigma()`](https://jeksterslab.github.io/cTMed/reference/MCPhiSigma.md)
   function.
 - Added the
-  [`BootIndirectCentral()`](https://github.com/jeksterslab/cTMed/reference/BootIndirectCentral.md)
+  [`BootIndirectCentral()`](https://jeksterslab.github.io/cTMed/reference/BootIndirectCentral.md)
   and
-  [`BootTotalCentral()`](https://github.com/jeksterslab/cTMed/reference/BootTotalCentral.md)
+  [`BootTotalCentral()`](https://jeksterslab.github.io/cTMed/reference/BootTotalCentral.md)
   functions.
 
 ## cTMed 1.0.4
@@ -78,11 +116,11 @@ CRAN release: 2025-01-08
 ### Patch
 
 - Added the
-  [`BootMed()`](https://github.com/jeksterslab/cTMed/reference/BootMed.md),
-  [`BootMedStd()`](https://github.com/jeksterslab/cTMed/reference/BootMedStd.md),
-  [`BootBeta()`](https://github.com/jeksterslab/cTMed/reference/BootBeta.md),
+  [`BootMed()`](https://jeksterslab.github.io/cTMed/reference/BootMed.md),
+  [`BootMedStd()`](https://jeksterslab.github.io/cTMed/reference/BootMedStd.md),
+  [`BootBeta()`](https://jeksterslab.github.io/cTMed/reference/BootBeta.md),
   and
-  [`BootBetaStd()`](https://github.com/jeksterslab/cTMed/reference/BootBetaStd.md)
+  [`BootBetaStd()`](https://jeksterslab.github.io/cTMed/reference/BootBetaStd.md)
   functions.
 
 ## cTMed 1.0.3

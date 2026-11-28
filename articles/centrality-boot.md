@@ -178,7 +178,7 @@ use all available CPU cores in the system.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`bootStateSpace`](https://github.com/jeksterslab/bootStateSpace)`)`\
-`boot`` ``<-`` `[`PBSSMOUFixed`](https://github.com/jeksterslab/bootStateSpace/reference/PBSSMOUFixed.html)`(`\
+`boot`` ``<-`` `[`PBSSMOUFixed`](https://jeksterslab.github.io/bootStateSpace//reference/PBSSMOUFixed.html)`(`\
 `  R ``=`` ``R``,`\
 `  path ``=`` ``path``,`\
 `  prefix ``=`` ``prefix``,`\
@@ -202,10 +202,10 @@ The `extract` function from the `bootStateSpace` package is used to
 extract the bootstrap phi matrices as well as the sigma matrices.
 
 \
-`phi`` ``<-`` `[`extract`](https://github.com/jeksterslab/bootStateSpace/reference/extract.html)`(``object ``=`` ``boot``, what ``=`` ``"phi"``)`
+`phi`` ``<-`` `[`extract`](https://jeksterslab.github.io/bootStateSpace//reference/extract.html)`(``object ``=`` ``boot``, what ``=`` ``"phi"``)`
 
 \
-`sigma`` ``<-`` `[`extract`](https://github.com/jeksterslab/bootStateSpace/reference/extract.html)`(``object ``=`` ``boot``, what ``=`` ``"sigma"``)`
+`sigma`` ``<-`` `[`extract`](https://jeksterslab.github.io/bootStateSpace//reference/extract.html)`(``object ``=`` ``boot``, what ``=`` ``"sigma"``)`
 
 In this example, we calculate total and indirect effect centrality for
 the variables `x`, `m`, and `y` over time intervals ranging from 0 to
@@ -265,7 +265,7 @@ unstandardized total effect centrality.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`cTMed`](https://github.com/jeksterslab/cTMed)`)`\
-`boot_total`` ``<-`` `[`BootTotalCentral`](https://github.com/jeksterslab/cTMed/reference/BootTotalCentral.md)`(`\
+`boot_total`` ``<-`` `[`BootTotalCentral`](https://jeksterslab.github.io/cTMed/reference/BootTotalCentral.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  phi_hat ``=`` ``phi_hat``,`\
 `  delta_t ``=`` ``delta_t``,`\
@@ -286,7 +286,7 @@ The following code generates bootstrap confidence intervals for the
 unstandardized indirect effect centrality.
 
 \
-`boot_indirect`` ``<-`` `[`BootIndirectCentral`](https://github.com/jeksterslab/cTMed/reference/BootIndirectCentral.md)`(`\
+`boot_indirect`` ``<-`` `[`BootIndirectCentral`](https://jeksterslab.github.io/cTMed/reference/BootIndirectCentral.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  phi_hat ``=`` ``phi_hat``,`\
 `  delta_t ``=`` ``delta_t``,`\
@@ -309,7 +309,7 @@ The following code generates bootstrap confidence intervals for the
 standardized total effect centrality.
 
 \
-`boot_total_std`` ``<-`` `[`BootTotalCentralStd`](https://github.com/jeksterslab/cTMed/reference/BootTotalCentralStd.md)`(`\
+`boot_total_std`` ``<-`` `[`BootTotalCentralStd`](https://jeksterslab.github.io/cTMed/reference/BootTotalCentralStd.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  sigma ``=`` ``sigma``,`\
 `  phi_hat ``=`` ``phi_hat``,`\
@@ -332,7 +332,7 @@ The following code generates bootstrap confidence intervals for the
 standardized indirect effect centrality.
 
 \
-`boot_indirect_std`` ``<-`` `[`BootIndirectCentralStd`](https://github.com/jeksterslab/cTMed/reference/BootIndirectCentralStd.md)`(`\
+`boot_indirect_std`` ``<-`` `[`BootIndirectCentralStd`](https://jeksterslab.github.io/cTMed/reference/BootIndirectCentralStd.md)`(`\
 `  phi ``=`` ``phi``,`\
 `  sigma ``=`` ``sigma``,`\
 `  phi_hat ``=`` ``phi_hat``,`\
@@ -353,20 +353,6 @@ standardized indirect effect centrality.
 
 ## References
 
-Deboeck, P. R., & Preacher, K. J. (2015). No need to be discrete: A
-method for continuous time mediation analysis. *Structural Equation
-Modeling: A Multidisciplinary Journal*, *23*(1), 61–75.
-<https://doi.org/10.1080/10705511.2014.973960>
-
-Pesigan, I. J. A., Russell, M. A., & Chow, S.-M. (2025). Inferences and
-effect sizes for direct, indirect, and total effects in continuous-time
-mediation models. *Psychological Methods*.
-<https://doi.org/10.1037/met0000779>
-
 R Core Team. (2026). *R: A language and environment for statistical
 computing*. R Foundation for Statistical Computing.
 <https://www.R-project.org/>
-
-Ryan, O., & Hamaker, E. L. (2021). Time to intervene: A continuous-time
-approach to network analysis and centrality. *Psychometrika*, *87*(1),
-214–252. <https://doi.org/10.1007/s11336-021-09767-0>

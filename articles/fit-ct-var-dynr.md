@@ -58,7 +58,7 @@
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`simStateSpace`](https://github.com/jeksterslab/simStateSpace)`)`\
-`sim`` ``<-`` `[`SimSSMOUFixed`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.html)`(`\
+`sim`` ``<-`` `[`SimSSMOUFixed`](https://jeksterslab.github.io/simStateSpace//reference/SimSSMOUFixed.html)`(`\
 `  n ``=`` ``n``,`\
 `  time ``=`` ``time``,`\
 `  delta_t ``=`` ``delta_t``,`\
@@ -452,11 +452,6 @@ the drift matrix.
 Ou, L., Hunter, M. D., & Chow, S.-M. (2019). What’s for dynr: A package
 for linear and nonlinear dynamic modeling in R. *The R Journal*,
 *11*(1), 91. <https://doi.org/10.32614/rj-2019-012>
-
-Pesigan, I. J. A., Russell, M. A., & Chow, S.-M. (2025). Inferences and
-effect sizes for direct, indirect, and total effects in continuous-time
-mediation models. *Psychological Methods*.
-<https://doi.org/10.1037/met0000779>
 
 R Core Team. (2026). *R: A language and environment for statistical
 computing*. R Foundation for Statistical Computing.

@@ -2,10 +2,10 @@
 
 This function computes the delta method sampling variance-covariance
 matrix for the standardized indirect effect centrality over a specific
-time interval \\\Delta t\\ or a range of time intervals using the
+time interval \\(\Delta t\\) or a range of time intervals using the
 first-order stochastic differential equation model's drift matrix
-\\\boldsymbol{\Phi}\\ and process noise covariance matrix
-\\\boldsymbol{\Sigma}\\.
+\\(\boldsymbol{\Phi}\\) and process noise covariance matrix
+\\(\boldsymbol{\Sigma}\\).
 
 ## Usage
 
@@ -25,34 +25,38 @@ DeltaIndirectCentralStd(
 
 - phi:
 
-  Numeric matrix. The drift matrix (\\\boldsymbol{\Phi}\\). `phi` should
-  have row and column names pertaining to the variables in the system.
+  Numeric matrix. The drift matrix (\\(\boldsymbol{\Phi}\\)). `phi`
+  should have row and column names pertaining to the variables in the
+  system.
 
 - sigma:
 
   Numeric matrix. The process noise covariance matrix
-  (\\\boldsymbol{\Sigma}\\).
+  (\\(\boldsymbol{\Sigma}\\)).
 
 - vcov_theta:
 
   Numeric matrix. The sampling variance-covariance matrix of
-  \\\mathrm{vec} \left( \boldsymbol{\Phi} \right)\\ and \\\mathrm{vech}
-  \left( \boldsymbol{\Sigma} \right)\\
+  \\(\operatorname{vec} \left( \boldsymbol{\Phi} \right)\\) and
+  \\(\operatorname{vech} \left( \boldsymbol{\Sigma} \right)\\)
 
 - delta_t:
 
-  Vector of positive numbers. Time interval (\\\Delta t\\).
+  Vector of positive numbers. Time interval (\\(\Delta t\\)).
 
 - sigma_diag:
 
-  Logical. If `sigma_diag = TRUE`, treat \\\boldsymbol{\Sigma}\\ as a
+  Logical. If `sigma_diag = TRUE`, treat \\(\boldsymbol{\Sigma}\\) as a
   diagonal matrix.
 
 - ncores:
 
   Positive integer. Number of cores to use. If `ncores = NULL`, use a
   single core. Consider using multiple cores when the length of
-  `delta_t` is long.
+  `delta_t` is long. With more than one core, limit the BLAS library to
+  one thread (for example, set the environment variable
+  `OPENBLAS_NUM_THREADS=1` before starting R); otherwise the workers can
+  oversubscribe the cores.
 
 - tol:
 
@@ -101,53 +105,57 @@ Each element in the `output` list has the following elements:
 ## Details
 
 See
-[`IndirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/IndirectCentralStd.md)
+[`IndirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/IndirectCentralStd.md)
 for more details.
 
 ### Delta Method
 
-Let \\\boldsymbol{\theta}\\ be a vector that combines \\\mathrm{vec}
-\left( \boldsymbol{\Phi} \right)\\, that is, the elements of the
-\\\boldsymbol{\Phi}\\ matrix in vector form sorted column-wise and
-\\\mathrm{vech} \left( \boldsymbol{\Sigma} \right)\\, that is, the
-unique elements of the \\\boldsymbol{\Sigma}\\ matrix in vector form
-sorted column-wise. Let \\\hat{\boldsymbol{\theta}}\\ be a vector that
-combines \\\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)\\ and
-\\\mathrm{vech} \left( \hat{\boldsymbol{\Sigma}} \right)\\. By the
-multivariate central limit theory, the function \\\mathbf{g}\\ using
-\\\hat{\boldsymbol{\theta}}\\ as input can be expressed as:
+Let \\(\boldsymbol{\theta}\\) be a vector that combines
+\\(\operatorname{vec} \left( \boldsymbol{\Phi} \right)\\), that is, the
+elements of the \\(\boldsymbol{\Phi}\\) matrix in vector form sorted
+column-wise and \\(\operatorname{vech} \left( \boldsymbol{\Sigma}
+\right)\\), that is, the unique elements of the
+\\(\boldsymbol{\Sigma}\\) matrix in vector form sorted column-wise. Let
+\\(\hat{\boldsymbol{\theta}}\\) be a vector that combines
+\\(\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)\\) and
+\\(\operatorname{vech} \left( \hat{\boldsymbol{\Sigma}} \right)\\). By
+the multivariate central limit theory, the function \\(\boldsymbol{g}\\)
+using \\(\hat{\boldsymbol{\theta}}\\) as input can be expressed as:
 
-\$\$ \sqrt{n} \left( \mathbf{g} \left( \hat{\boldsymbol{\theta}}
-\right) - \mathbf{g} \left( \boldsymbol{\theta} \right) \right)
-\xrightarrow\[\]{ \mathrm{D} } \mathcal{N} \left( 0, \mathbf{J}
-\boldsymbol{\Gamma} \mathbf{J}^{\prime} \right) \$\$
+\$\$ \sqrt{n} \left( \boldsymbol{g} \left( \hat{\boldsymbol{\theta}}
+\right) - \boldsymbol{g} \left( \boldsymbol{\theta} \right) \right)
+\xrightarrow\[\]{ \operatorname{D} } \mathcal{N} \left( 0,
+\boldsymbol{J} \boldsymbol{\Gamma} \boldsymbol{J}^{\prime} \right) \$\$
 
-where \\\mathbf{J}\\ is the matrix of first-order derivatives of the
-function \\\mathbf{g}\\ with respect to the elements of
-\\\boldsymbol{\theta}\\ and \\\boldsymbol{\Gamma}\\ is the asymptotic
-variance-covariance matrix of \\\hat{\boldsymbol{\theta}}\\.
+where \\(\boldsymbol{J}\\) is the matrix of first-order derivatives of
+the function \\(\boldsymbol{g}\\) with respect to the elements of
+\\(\boldsymbol{\theta}\\) and \\(\boldsymbol{\Gamma}\\) is the
+asymptotic variance-covariance matrix of
+\\(\hat{\boldsymbol{\theta}}\\).
 
-From the former, we can derive the distribution of \\\mathbf{g} \left(
-\hat{\boldsymbol{\theta}} \right)\\ as follows:
+From the former, we can derive the distribution of \\(\boldsymbol{g}
+\left( \hat{\boldsymbol{\theta}} \right)\\) as follows:
 
-\$\$ \mathbf{g} \left( \hat{\boldsymbol{\theta}} \right) \approx
-\mathcal{N} \left( \mathbf{g} \left( \boldsymbol{\theta} \right) ,
-n^{-1} \mathbf{J} \boldsymbol{\Gamma} \mathbf{J}^{\prime} \right) \$\$
+\$\$ \boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right) \approx
+\mathcal{N} \left( \boldsymbol{g} \left( \boldsymbol{\theta} \right) ,
+n^{-1} \boldsymbol{J} \boldsymbol{\Gamma} \boldsymbol{J}^{\prime}
+\right) \$\$
 
-The uncertainty associated with the estimator \\\mathbf{g} \left(
-\hat{\boldsymbol{\theta}} \right)\\ is, therefore, given by \\n^{-1}
-\mathbf{J} \boldsymbol{\Gamma} \mathbf{J}^{\prime}\\ . When
-\\\boldsymbol{\Gamma}\\ is unknown, by substitution, we can use the
+The uncertainty associated with the estimator \\(\boldsymbol{g} \left(
+\hat{\boldsymbol{\theta}} \right)\\) is, therefore, given by \\(n^{-1}
+\boldsymbol{J} \boldsymbol{\Gamma} \boldsymbol{J}^{\prime}\\) . When
+\\(\boldsymbol{\Gamma}\\) is unknown, by substitution, we can use the
 estimated sampling variance-covariance matrix of
-\\\hat{\boldsymbol{\theta}}\\, that is, \\\hat{\mathbb{V}} \left(
-\hat{\boldsymbol{\theta}} \right)\\ for \\n^{-1} \boldsymbol{\Gamma}\\.
-Therefore, the sampling variance-covariance matrix of \\\mathbf{g}
-\left( \hat{\boldsymbol{\theta}} \right)\\ is given by
+\\(\hat{\boldsymbol{\theta}}\\), that is, \\(\hat{\mathbb{V}} \left(
+\hat{\boldsymbol{\theta}} \right)\\) for \\(n^{-1}
+\boldsymbol{\Gamma}\\). Therefore, the sampling variance-covariance
+matrix of \\(\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)\\)
+is given by
 
-\$\$ \mathbf{g} \left( \hat{\boldsymbol{\theta}} \right) \approx
-\mathcal{N} \left( \mathbf{g} \left( \boldsymbol{\theta} \right) ,
-\mathbf{J} \hat{\mathbb{V}} \left( \hat{\boldsymbol{\theta}} \right)
-\mathbf{J}^{\prime} \right) . \$\$
+\$\$ \boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right) \approx
+\mathcal{N} \left( \boldsymbol{g} \left( \boldsymbol{\theta} \right) ,
+\boldsymbol{J} \hat{\mathbb{V}} \left( \hat{\boldsymbol{\theta}} \right)
+\boldsymbol{J}^{\prime} \right) . \$\$
 
 ## References
 

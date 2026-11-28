@@ -1,10 +1,10 @@
 # Indirect Effect of X on Y Through M Over a Specific Time Interval
 
 This function computes the indirect effect of the independent variable
-\\X\\ on the dependent variable \\Y\\ through mediator variables
-\\\mathbf{m}\\ over a specific time interval \\\Delta t\\ using the
-first-order stochastic differential equation model's drift matrix
-\\\boldsymbol{\Phi}\\.
+\\(X\\) on the dependent variable \\(Y\\) through mediator variables
+\\(\boldsymbol{m}\\) over a specific time interval \\(\Delta t\\) using
+the first-order stochastic differential equation model's drift matrix
+\\(\boldsymbol{\Phi}\\).
 
 ## Usage
 
@@ -16,20 +16,21 @@ Indirect(phi, delta_t, from, to, med)
 
 - phi:
 
-  Numeric matrix. The drift matrix (\\\boldsymbol{\Phi}\\). `phi` should
-  have row and column names pertaining to the variables in the system.
+  Numeric matrix. The drift matrix (\\(\boldsymbol{\Phi}\\)). `phi`
+  should have row and column names pertaining to the variables in the
+  system.
 
 - delta_t:
 
-  Numeric. Time interval (\\\Delta t\\).
+  Numeric. Time interval (\\(\Delta t\\)).
 
 - from:
 
-  Character string. Name of the independent variable \\X\\ in `phi`.
+  Character string. Name of the independent variable \\(X\\) in `phi`.
 
 - to:
 
-  Character string. Name of the dependent variable \\Y\\ in `phi`.
+  Character string. Name of the dependent variable \\(Y\\) in `phi`.
 
 - med:
 
@@ -58,57 +59,61 @@ following elements:
 
 ## Details
 
-The indirect effect of the independent variable \\X\\ on the dependent
-variable \\Y\\ relative to some mediator variables \\\mathbf{m}\\ over a
-specific time interval \\\Delta t\\ is given by \$\$
-\mathrm{Indirect}\_{{\Delta t}\_{i, j}} = \exp \left( \Delta t
-\boldsymbol{\Phi} \right)\_{i, j} - \exp \left( \Delta t
-\mathbf{D}\_{\mathbf{m}} \boldsymbol{\Phi} \mathbf{D}\_{\mathbf{m}}
-\right)\_{i, j} \$\$ where \\\boldsymbol{\Phi}\\ denotes the drift
-matrix, \\\mathbf{D}\_{\mathbf{m}}\\ a matrix where the off diagonal
+The indirect effect of the independent variable \\(X\\) on the dependent
+variable \\(Y\\) relative to some mediator variables
+\\(\boldsymbol{m}\\) over a specific time interval \\(\Delta t\\) is
+given by \$\$ \operatorname{Indirect}\_{{\Delta t}\_{i, j}} = \exp
+\left( \Delta t \boldsymbol{\Phi} \right)\_{i, j} - \exp \left( \Delta t
+\boldsymbol{D}\_{\boldsymbol{m}} \boldsymbol{\Phi}
+\boldsymbol{D}\_{\boldsymbol{m}} \right)\_{i, j} \$\$ where
+\\(\boldsymbol{\Phi}\\) denotes the drift matrix,
+\\(\boldsymbol{D}\_{\boldsymbol{m}}\\) a matrix where the off diagonal
 elements are zeros and the diagonal elements are zero for the
-index/indices of mediator variables \\\mathbf{m}\\ and one otherwise,
-\\i\\ the row index of \\Y\\ in \\\boldsymbol{\Phi}\\, \\j\\ the column
-index of \\X\\ in \\\boldsymbol{\Phi}\\, and \\\Delta t\\ the time
-interval.
+index/indices of mediator variables \\(\boldsymbol{m}\\) and one
+otherwise, \\(i\\) the row index of \\(Y\\) in \\(\boldsymbol{\Phi}\\),
+\\(j\\) the column index of \\(X\\) in \\(\boldsymbol{\Phi}\\), and
+\\(\Delta t\\) the time interval.
 
 ### Linear Stochastic Differential Equation Model
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
-\boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
-\boldsymbol{\Theta} \right) \$\$ where \\\mathbf{y}\_{i, t}\\,
-\\\boldsymbol{\eta}\_{i, t}\\, and \\\boldsymbol{\varepsilon}\_{i, t}\\
-are random variables and \\\boldsymbol{\nu}\\, \\\boldsymbol{\Lambda}\\,
-and \\\boldsymbol{\Theta}\\ are model parameters. \\\mathbf{y}\_{i, t}\\
-represents a vector of observed random variables,
-\\\boldsymbol{\eta}\_{i, t}\\ a vector of latent random variables, and
-\\\boldsymbol{\varepsilon}\_{i, t}\\ a vector of random measurement
-errors, at time \\t\\ and individual \\i\\. \\\boldsymbol{\nu}\\ denotes
-a vector of intercepts, \\\boldsymbol{\Lambda}\\ a matrix of factor
-loadings, and \\\boldsymbol{\Theta}\\ the covariance matrix of
-\\\boldsymbol{\varepsilon}\\.
+\boldsymbol{\varepsilon}\_{i, t}, \quad \operatorname{with} \quad
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta} \right) \$\$ where \\(\boldsymbol{y}\_{i, t}\\),
+\\(\boldsymbol{\eta}\_{i, t}\\), and \\(\boldsymbol{\varepsilon}\_{i,
+t}\\) are random variables and \\(\boldsymbol{\nu}\\),
+\\(\boldsymbol{\Lambda}\\), and \\(\boldsymbol{\Theta}\\) are model
+parameters. \\(\boldsymbol{y}\_{i, t}\\) represents a vector of observed
+random variables, \\(\boldsymbol{\eta}\_{i, t}\\) a vector of latent
+random variables, and \\(\boldsymbol{\varepsilon}\_{i, t}\\) a vector of
+random measurement errors, at time \\(t\\) and individual \\(i\\).
+\\(\boldsymbol{\nu}\\) denotes a vector of intercepts,
+\\(\boldsymbol{\Lambda}\\) a matrix of factor loadings, and
+\\(\boldsymbol{\Theta}\\) the covariance matrix of
+\\(\boldsymbol{\varepsilon}\\).
 
 An alternative representation of the measurement error is given by \$\$
 \boldsymbol{\varepsilon}\_{i, t} = \boldsymbol{\Theta}^{\frac{1}{2}}
-\mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where
-\\\mathbf{z}\_{i, t}\\ is a vector of independent standard normal random
-variables and \\ \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right) \left(
+\boldsymbol{z}\_{i, t}, \quad \operatorname{with} \quad
+\boldsymbol{z}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{I} \right) \$\$ where \\(\boldsymbol{z}\_{i, t}\\) is a
+vector of independent standard normal random variables and \\( \left(
+\boldsymbol{\Theta}^{\frac{1}{2}} \right) \left(
 \boldsymbol{\Theta}^{\frac{1}{2}} \right)^{\prime} = \boldsymbol{\Theta}
-. \\
+. \\)
 
 The dynamic structure is given by \$\$ \mathrm{d} \boldsymbol{\eta}\_{i,
 t} = \left( \boldsymbol{\iota} + \boldsymbol{\Phi}
 \boldsymbol{\eta}\_{i, t} \right) \mathrm{d}t +
-\boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d} \mathbf{W}\_{i, t} \$\$
-where \\\boldsymbol{\iota}\\ is a term which is unobserved and constant
-over time, \\\boldsymbol{\Phi}\\ is the drift matrix which represents
-the rate of change of the solution in the absence of any random
-fluctuations, \\\boldsymbol{\Sigma}\\ is the matrix of volatility or
-randomness in the process, and \\\mathrm{d}\boldsymbol{W}\\ is a Wiener
-process or Brownian motion, which represents random fluctuations.
+\boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d} \boldsymbol{W}\_{i, t} \$\$
+where \\(\boldsymbol{\iota}\\) is a term which is unobserved and
+constant over time, \\(\boldsymbol{\Phi}\\) is the drift matrix which
+represents the rate of change of the solution in the absence of any
+random fluctuations, \\(\boldsymbol{\Sigma}\\) is the matrix of
+volatility or randomness in the process, and
+\\(\mathrm{d}\boldsymbol{W}\\) is a Wiener process or Brownian motion,
+which represents random fluctuations.
 
 ## References
 
@@ -134,61 +139,61 @@ approach to network analysis and centrality. Psychometrika, 87 (1),
 ## See also
 
 Other Continuous-Time Mediation Functions:
-[`BootBeta()`](https://github.com/jeksterslab/cTMed/reference/BootBeta.md),
-[`BootBetaStd()`](https://github.com/jeksterslab/cTMed/reference/BootBetaStd.md),
-[`BootDirectCentral()`](https://github.com/jeksterslab/cTMed/reference/BootDirectCentral.md),
-[`BootDirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/BootDirectCentralStd.md),
-[`BootIndirectCentral()`](https://github.com/jeksterslab/cTMed/reference/BootIndirectCentral.md),
-[`BootIndirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/BootIndirectCentralStd.md),
-[`BootMed()`](https://github.com/jeksterslab/cTMed/reference/BootMed.md),
-[`BootMedStd()`](https://github.com/jeksterslab/cTMed/reference/BootMedStd.md),
-[`BootTotalCentral()`](https://github.com/jeksterslab/cTMed/reference/BootTotalCentral.md),
-[`BootTotalCentralStd()`](https://github.com/jeksterslab/cTMed/reference/BootTotalCentralStd.md),
-[`DeltaBeta()`](https://github.com/jeksterslab/cTMed/reference/DeltaBeta.md),
-[`DeltaBetaStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaBetaStd.md),
-[`DeltaDirectCentral()`](https://github.com/jeksterslab/cTMed/reference/DeltaDirectCentral.md),
-[`DeltaDirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaDirectCentralStd.md),
-[`DeltaIndirectCentral()`](https://github.com/jeksterslab/cTMed/reference/DeltaIndirectCentral.md),
-[`DeltaMed()`](https://github.com/jeksterslab/cTMed/reference/DeltaMed.md),
-[`DeltaMedStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaMedStd.md),
-[`DeltaTotalCentral()`](https://github.com/jeksterslab/cTMed/reference/DeltaTotalCentral.md),
-[`DeltaTotalCentralStd()`](https://github.com/jeksterslab/cTMed/reference/DeltaTotalCentralStd.md),
-[`Direct()`](https://github.com/jeksterslab/cTMed/reference/Direct.md),
-[`DirectCentral()`](https://github.com/jeksterslab/cTMed/reference/DirectCentral.md),
-[`DirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/DirectCentralStd.md),
-[`DirectStd()`](https://github.com/jeksterslab/cTMed/reference/DirectStd.md),
-[`IndirectCentral()`](https://github.com/jeksterslab/cTMed/reference/IndirectCentral.md),
-[`IndirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/IndirectCentralStd.md),
-[`IndirectStd()`](https://github.com/jeksterslab/cTMed/reference/IndirectStd.md),
-[`MCBeta()`](https://github.com/jeksterslab/cTMed/reference/MCBeta.md),
-[`MCBetaStd()`](https://github.com/jeksterslab/cTMed/reference/MCBetaStd.md),
-[`MCDirectCentral()`](https://github.com/jeksterslab/cTMed/reference/MCDirectCentral.md),
-[`MCDirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/MCDirectCentralStd.md),
-[`MCIndirectCentral()`](https://github.com/jeksterslab/cTMed/reference/MCIndirectCentral.md),
-[`MCIndirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/MCIndirectCentralStd.md),
-[`MCMed()`](https://github.com/jeksterslab/cTMed/reference/MCMed.md),
-[`MCMedStd()`](https://github.com/jeksterslab/cTMed/reference/MCMedStd.md),
-[`MCPhi()`](https://github.com/jeksterslab/cTMed/reference/MCPhi.md),
-[`MCPhiSigma()`](https://github.com/jeksterslab/cTMed/reference/MCPhiSigma.md),
-[`MCTotalCentral()`](https://github.com/jeksterslab/cTMed/reference/MCTotalCentral.md),
-[`MCTotalCentralStd()`](https://github.com/jeksterslab/cTMed/reference/MCTotalCentralStd.md),
-[`Med()`](https://github.com/jeksterslab/cTMed/reference/Med.md),
-[`MedStd()`](https://github.com/jeksterslab/cTMed/reference/MedStd.md),
-[`PosteriorBeta()`](https://github.com/jeksterslab/cTMed/reference/PosteriorBeta.md),
-[`PosteriorBetaStd()`](https://github.com/jeksterslab/cTMed/reference/PosteriorBetaStd.md),
-[`PosteriorDirectCentral()`](https://github.com/jeksterslab/cTMed/reference/PosteriorDirectCentral.md),
-[`PosteriorDirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/PosteriorDirectCentralStd.md),
-[`PosteriorIndirectCentral()`](https://github.com/jeksterslab/cTMed/reference/PosteriorIndirectCentral.md),
-[`PosteriorIndirectCentralStd()`](https://github.com/jeksterslab/cTMed/reference/PosteriorIndirectCentralStd.md),
-[`PosteriorMed()`](https://github.com/jeksterslab/cTMed/reference/PosteriorMed.md),
-[`PosteriorMedStd()`](https://github.com/jeksterslab/cTMed/reference/PosteriorMedStd.md),
-[`PosteriorTotalCentral()`](https://github.com/jeksterslab/cTMed/reference/PosteriorTotalCentral.md),
-[`PosteriorTotalCentralStd()`](https://github.com/jeksterslab/cTMed/reference/PosteriorTotalCentralStd.md),
-[`Total()`](https://github.com/jeksterslab/cTMed/reference/Total.md),
-[`TotalCentral()`](https://github.com/jeksterslab/cTMed/reference/TotalCentral.md),
-[`TotalCentralStd()`](https://github.com/jeksterslab/cTMed/reference/TotalCentralStd.md),
-[`TotalStd()`](https://github.com/jeksterslab/cTMed/reference/TotalStd.md),
-[`Trajectory()`](https://github.com/jeksterslab/cTMed/reference/Trajectory.md)
+[`BootBeta()`](https://jeksterslab.github.io/cTMed/reference/BootBeta.md),
+[`BootBetaStd()`](https://jeksterslab.github.io/cTMed/reference/BootBetaStd.md),
+[`BootDirectCentral()`](https://jeksterslab.github.io/cTMed/reference/BootDirectCentral.md),
+[`BootDirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/BootDirectCentralStd.md),
+[`BootIndirectCentral()`](https://jeksterslab.github.io/cTMed/reference/BootIndirectCentral.md),
+[`BootIndirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/BootIndirectCentralStd.md),
+[`BootMed()`](https://jeksterslab.github.io/cTMed/reference/BootMed.md),
+[`BootMedStd()`](https://jeksterslab.github.io/cTMed/reference/BootMedStd.md),
+[`BootTotalCentral()`](https://jeksterslab.github.io/cTMed/reference/BootTotalCentral.md),
+[`BootTotalCentralStd()`](https://jeksterslab.github.io/cTMed/reference/BootTotalCentralStd.md),
+[`DeltaBeta()`](https://jeksterslab.github.io/cTMed/reference/DeltaBeta.md),
+[`DeltaBetaStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaBetaStd.md),
+[`DeltaDirectCentral()`](https://jeksterslab.github.io/cTMed/reference/DeltaDirectCentral.md),
+[`DeltaDirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaDirectCentralStd.md),
+[`DeltaIndirectCentral()`](https://jeksterslab.github.io/cTMed/reference/DeltaIndirectCentral.md),
+[`DeltaMed()`](https://jeksterslab.github.io/cTMed/reference/DeltaMed.md),
+[`DeltaMedStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaMedStd.md),
+[`DeltaTotalCentral()`](https://jeksterslab.github.io/cTMed/reference/DeltaTotalCentral.md),
+[`DeltaTotalCentralStd()`](https://jeksterslab.github.io/cTMed/reference/DeltaTotalCentralStd.md),
+[`Direct()`](https://jeksterslab.github.io/cTMed/reference/Direct.md),
+[`DirectCentral()`](https://jeksterslab.github.io/cTMed/reference/DirectCentral.md),
+[`DirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/DirectCentralStd.md),
+[`DirectStd()`](https://jeksterslab.github.io/cTMed/reference/DirectStd.md),
+[`IndirectCentral()`](https://jeksterslab.github.io/cTMed/reference/IndirectCentral.md),
+[`IndirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/IndirectCentralStd.md),
+[`IndirectStd()`](https://jeksterslab.github.io/cTMed/reference/IndirectStd.md),
+[`MCBeta()`](https://jeksterslab.github.io/cTMed/reference/MCBeta.md),
+[`MCBetaStd()`](https://jeksterslab.github.io/cTMed/reference/MCBetaStd.md),
+[`MCDirectCentral()`](https://jeksterslab.github.io/cTMed/reference/MCDirectCentral.md),
+[`MCDirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/MCDirectCentralStd.md),
+[`MCIndirectCentral()`](https://jeksterslab.github.io/cTMed/reference/MCIndirectCentral.md),
+[`MCIndirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/MCIndirectCentralStd.md),
+[`MCMed()`](https://jeksterslab.github.io/cTMed/reference/MCMed.md),
+[`MCMedStd()`](https://jeksterslab.github.io/cTMed/reference/MCMedStd.md),
+[`MCPhi()`](https://jeksterslab.github.io/cTMed/reference/MCPhi.md),
+[`MCPhiSigma()`](https://jeksterslab.github.io/cTMed/reference/MCPhiSigma.md),
+[`MCTotalCentral()`](https://jeksterslab.github.io/cTMed/reference/MCTotalCentral.md),
+[`MCTotalCentralStd()`](https://jeksterslab.github.io/cTMed/reference/MCTotalCentralStd.md),
+[`Med()`](https://jeksterslab.github.io/cTMed/reference/Med.md),
+[`MedStd()`](https://jeksterslab.github.io/cTMed/reference/MedStd.md),
+[`PosteriorBeta()`](https://jeksterslab.github.io/cTMed/reference/PosteriorBeta.md),
+[`PosteriorBetaStd()`](https://jeksterslab.github.io/cTMed/reference/PosteriorBetaStd.md),
+[`PosteriorDirectCentral()`](https://jeksterslab.github.io/cTMed/reference/PosteriorDirectCentral.md),
+[`PosteriorDirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/PosteriorDirectCentralStd.md),
+[`PosteriorIndirectCentral()`](https://jeksterslab.github.io/cTMed/reference/PosteriorIndirectCentral.md),
+[`PosteriorIndirectCentralStd()`](https://jeksterslab.github.io/cTMed/reference/PosteriorIndirectCentralStd.md),
+[`PosteriorMed()`](https://jeksterslab.github.io/cTMed/reference/PosteriorMed.md),
+[`PosteriorMedStd()`](https://jeksterslab.github.io/cTMed/reference/PosteriorMedStd.md),
+[`PosteriorTotalCentral()`](https://jeksterslab.github.io/cTMed/reference/PosteriorTotalCentral.md),
+[`PosteriorTotalCentralStd()`](https://jeksterslab.github.io/cTMed/reference/PosteriorTotalCentralStd.md),
+[`Total()`](https://jeksterslab.github.io/cTMed/reference/Total.md),
+[`TotalCentral()`](https://jeksterslab.github.io/cTMed/reference/TotalCentral.md),
+[`TotalCentralStd()`](https://jeksterslab.github.io/cTMed/reference/TotalCentralStd.md),
+[`TotalStd()`](https://jeksterslab.github.io/cTMed/reference/TotalStd.md),
+[`Trajectory()`](https://jeksterslab.github.io/cTMed/reference/Trajectory.md)
 
 ## Author
 

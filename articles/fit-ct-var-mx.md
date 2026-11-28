@@ -58,7 +58,7 @@
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`simStateSpace`](https://github.com/jeksterslab/simStateSpace)`)`\
-`sim`` ``<-`` `[`SimSSMOUFixed`](https://github.com/jeksterslab/simStateSpace/reference/SimSSMOUFixed.html)`(`\
+`sim`` ``<-`` `[`SimSSMOUFixed`](https://jeksterslab.github.io/simStateSpace//reference/SimSSMOUFixed.html)`(`\
 `  n ``=`` ``n``,`\
 `  time ``=`` ``time``,`\
 `  delta_t ``=`` ``delta_t``,`\
@@ -650,22 +650,6 @@ remain fixed across individuals.
 `#> sigma_3_3  1.873694e-07 -1.974478e-06 -4.580901e-08 -9.723002e-08  4.567723e-06`
 
 ## References
-
-Hunter, M. D. (2017). State space modeling in an open source, modular,
-structural equation modeling environment. *Structural Equation Modeling:
-A Multidisciplinary Journal*, *25*(2), 307–324.
-<https://doi.org/10.1080/10705511.2017.1369354>
-
-Neale, M. C., Hunter, M. D., Pritikin, J. N., Zahery, M., Brick, T. R.,
-Kirkpatrick, R. M., Estabrook, R., Bates, T. C., Maes, H. H., & Boker,
-S. M. (2015). OpenMx 2.0: Extended structural equation and statistical
-modeling. *Psychometrika*, *81*(2), 535–549.
-<https://doi.org/10.1007/s11336-014-9435-8>
-
-Pesigan, I. J. A., Russell, M. A., & Chow, S.-M. (2025). Inferences and
-effect sizes for direct, indirect, and total effects in continuous-time
-mediation models. *Psychological Methods*.
-<https://doi.org/10.1037/met0000779>
 
 R Core Team. (2026). *R: A language and environment for statistical
 computing*. R Foundation for Statistical Computing.
