@@ -1,7 +1,7 @@
 ---
 title: "cTMed: Session"
 author: "Ivan Jacob Agaloos Pesigan"
-date: "2026-11-28 04:14:31 UTC"
+date: "2026-11-28 05:46:13 UTC"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{cTMed: Session}
@@ -488,7 +488,7 @@ utils::installed.packages()[, c("Package", "Version")]
 #> Socket(s):                               1
 #> Stepping:                                0
 #> Frequency boost:                         enabled
-#> CPU(s) scaling MHz:                      56%
+#> CPU(s) scaling MHz:                      75%
 #> CPU max MHz:                             5060.9761
 #> CPU min MHz:                             1219.5129
 #> BogoMIPS:                                4990.62
@@ -528,5 +528,5 @@ utils::installed.packages()[, c("Package", "Version")]
 #>                total        used        free      shared  buff/cache   available
 #> Mem:            44Gi       3.8Gi        27Gi        21Mi        13Gi        40Gi
 #> Swap:           22Gi          0B        22Gi
-#> Total:          66Gi       3.8Gi        50Gi
+#> Total:          66Gi       3.8Gi        49Gi
 ```
