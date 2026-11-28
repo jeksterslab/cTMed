@@ -32,7 +32,7 @@
   if (sigma_diag) {
     v <- c(
       .Vec(phi),
-      diag(sigma)
+      diag(x = sigma)
     )
   } else {
     v <- c(
@@ -48,6 +48,6 @@
     delta_t = delta_t,
     jacobian = jacobian,
     est = func(x = v),
-    vcov = jacobian %*% vcov_theta %*% t(jacobian)
+    vcov = jacobian %*% vcov_theta %*% t(x = jacobian)
   )
 }

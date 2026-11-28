@@ -24,7 +24,7 @@
     to = to,
     med = med
   )
-  dim(phi) <- NULL
+  dim(x = phi) <- NULL
   jacobian <- numDeriv::jacobian(
     func = func,
     x = phi
@@ -33,6 +33,6 @@
     delta_t = delta_t,
     jacobian = jacobian,
     est = func(x = phi),
-    vcov = jacobian %*% vcov_phi_vec %*% t(jacobian)
+    vcov = jacobian %*% vcov_phi_vec %*% t(x = jacobian)
   )
 }

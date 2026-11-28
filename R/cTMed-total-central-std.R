@@ -72,8 +72,8 @@ TotalCentralStd <- function(phi,
                             delta_t,
                             tol = 0.001) {
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -87,7 +87,7 @@ TotalCentralStd <- function(phi,
     type = "total",
     standardized = TRUE
   )
-  if (length(delta_t) > 1) {
+  if (length(x = delta_t) > 1) {
     output <- .TotalCentralStds(
       phi = phi,
       sigma = sigma,
@@ -106,13 +106,13 @@ TotalCentralStd <- function(phi,
     )
   }
   output <- cbind(output, delta_t)
-  colnames(output) <- c(colnames(phi), "interval")
+  colnames(x = output) <- c(colnames(x = phi), "interval")
   out <- list(
     call = match.call(),
     args = args,
     fun = "TotalCentralStd",
     output = output
   )
-  class(out) <- c("ctmedmed", class(out))
+  class(x = out) <- c("ctmedmed", class(x = out))
   out
 }

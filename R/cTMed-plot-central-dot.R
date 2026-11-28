@@ -41,7 +41,7 @@
 .PlotCentral <- function(object,
                          col = NULL,
                          legend_pos = "topright") {
-  if (dim(object$output)[1] == 1) {
+  if (dim(x = object$output)[1] == 1) {
     stop(
       paste0(
         "The input argument \'object\' only has a single `delta_t` value.",
@@ -62,10 +62,10 @@
   }
   delta_t <- object$output[, "interval"]
   varnames <- colnames(
-    object$args$phi
+    x = object$args$phi
   )
-  if (is.null(col)) {
-    col <- grDevices::rainbow(length(varnames))
+  if (is.null(x = col)) {
+    col <- grDevices::rainbow(n = length(x = varnames))
   }
   graphics::plot.default(
     x = 0,
@@ -85,7 +85,7 @@
   graphics::abline(
     h = 0
   )
-  for (i in seq_along(varnames)) {
+  for (i in seq_along(along.with = varnames)) {
     graphics::lines(
       x = delta_t,
       y = object$output[
@@ -101,10 +101,10 @@
   graphics::legend(
     x = legend_pos,
     legend = varnames,
-    lty = seq_along(varnames),
+    lty = seq_along(along.with = varnames),
     col = col,
     cex = 0.8,
     lwd = 2
   )
-  invisible(NULL)
+  invisible(x = NULL)
 }

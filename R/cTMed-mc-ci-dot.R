@@ -3,16 +3,16 @@
   lapply(
     X = object$output,
     FUN = function(x) {
-      idx <- seq_len(length(x$est) - 1)
+      idx <- seq_len(length.out = length(x = x$est) - 1)
       thetahat <- x$est[idx]
       thetahatstar <- x$thetahatstar[, idx, drop = FALSE]
       probs <- .PCProbs(alpha = alpha)
       ci <- vector(
         mode = "list",
-        length = length(idx)
+        length = length(x = idx)
       )
       for (i in idx) {
-        thetahatstar_i <- as.vector(thetahatstar[, i])
+        thetahatstar_i <- as.vector(x = thetahatstar[, i])
         thetahatstar_i <- thetahatstar_i[
           stats::complete.cases(thetahatstar_i)
         ]
@@ -30,7 +30,7 @@
         interval = x$delta_t,
         ci
       )
-      rownames(ci) <- colnames(thetahatstar)
+      rownames(x = ci) <- colnames(x = thetahatstar)
       ci
     }
   )

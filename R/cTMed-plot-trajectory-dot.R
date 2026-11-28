@@ -40,10 +40,10 @@
 .PlotTrajectory <- function(object,
                             legend_pos = "topright",
                             total) {
-  idx <- rownames(object$args$phi)
-  p <- length(idx)
+  idx <- rownames(x = object$args$phi)
+  p <- length(x = idx)
   ylab <- idx
-  varnames <- paste0("y", seq_len(p))
+  varnames <- paste0("y", seq_len(length.out = p))
   phi <- simStateSpace:::as.data.frame.simstatespace(
     object$output$total
   )
@@ -55,18 +55,18 @@
   )
   time <- phi[, "time"]
   phi_vec <- phi[, varnames]
-  dim(phi_vec) <- NULL
+  dim(x = phi_vec) <- NULL
   phi_direct_vec <- phi_direct[, varnames]
-  dim(phi_direct_vec) <- NULL
+  dim(x = phi_direct_vec) <- NULL
   phi_indirect_vec <- phi_indirect[, varnames]
-  dim(phi_indirect_vec) <- NULL
+  dim(x = phi_indirect_vec) <- NULL
   phi <- phi[, varnames]
   phi_direct <- phi_direct[, varnames]
   phi_indirect <- phi_indirect[, varnames]
   col_direct <- "#2c7bb6"
   col_indirect <- "#d7191c"
   col_total <- "#5e3c99"
-  for (i in seq_len(p)) {
+  for (i in seq_len(length.out = p)) {
     graphics::plot.default(
       x = 0,
       y = 0,
@@ -126,5 +126,5 @@
       )
     }
   }
-  invisible(NULL)
+  invisible(x = NULL)
 }

@@ -1,42 +1,23 @@
 ## ---- test-cTMed-total-std
-# nolint start: cyclocomp_linter
+# nolint start: cyclocomp_linter. Reason: many checks in one test.
 lapply(
   X = 1,
   FUN = function(i,
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "TotalStd"),
-      {
+      desc = paste(text, "TotalStd"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.0854
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         delta_t <- 2
-        total <- expm::expm(delta_t * phi)
+        total <- expm::expm(x = delta_t * phi)
         total_cov <- simStateSpace::LinSDECovEta(
           phi = phi,
           sigma = sigma
@@ -49,12 +30,12 @@ lapply(
         for (j in 1:3) {
           for (i in 1:3) {
             total_std[i, j] <- (
-              sqrt(total_cov[j, j]) * total[i, j]
-            ) * (1 / sqrt(total_cov[i, i]))
+              sqrt(x = total_cov[j, j]) * total[i, j]
+            ) * (1 / sqrt(x = total_cov[i, i]))
           }
         }
         testthat::expect_true(
-          (
+          object = (
             answer - TotalStd(
               phi = phi,
               sigma = sigma,
@@ -65,29 +46,15 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "TotalStdVec"),
-      {
+      desc = paste(text, "TotalStdVec"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.0854
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         delta_t <- 2
-        total <- expm::expm(delta_t * phi)
+        total <- expm::expm(x = delta_t * phi)
         total_cov <- simStateSpace::LinSDECovEta(
           phi = phi,
           sigma = sigma
@@ -100,17 +67,17 @@ lapply(
         for (j in 1:3) {
           for (i in 1:3) {
             total_std[i, j] <- (
-              sqrt(total_cov[j, j]) * total[i, j]
-            ) * (1 / sqrt(total_cov[i, i]))
+              sqrt(x = total_cov[j, j]) * total[i, j]
+            ) * (1 / sqrt(x = total_cov[i, i]))
           }
         }
         testthat::expect_true(
-          all(
+          object = all(
             (
               as.vector(
-                total_std
+                x = total_std
               ) - as.vector(
-                cTMed:::.TotalStdVec(
+                x = cTMed:::.TotalStdVec(
                   v = c(cTMed:::.Vec(phi), cTMed:::.Vech(sigma)),
                   delta_t = delta_t
                 )
@@ -121,29 +88,15 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "TotalStdDeltaT"),
-      {
+      desc = paste(text, "TotalStdDeltaT"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.0854
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         delta_t <- 2
-        total <- expm::expm(delta_t * phi)
+        total <- expm::expm(x = delta_t * phi)
         total_cov <- simStateSpace::LinSDECovEta(
           phi = phi,
           sigma = sigma
@@ -156,51 +109,37 @@ lapply(
         for (j in 1:3) {
           for (i in 1:3) {
             total_std[i, j] <- (
-              sqrt(total_cov[j, j]) * total[i, j]
-            ) * (1 / sqrt(total_cov[i, i]))
+              sqrt(x = total_cov[j, j]) * total[i, j]
+            ) * (1 / sqrt(x = total_cov[i, i]))
           }
         }
         testthat::expect_true(
-          all(
+          object = all(
             (
               as.vector(
-                total_std
+                x = total_std
               ) - as.vector(
-                cTMed:::.TotalStdDeltaT(
+                x = cTMed:::.TotalStdDeltaT(
                   phi = phi,
                   sigma = sigma,
                   delta_t = delta_t
                 )
-              )[seq_len(3 * 3)]
+              )[seq_len(length.out = 3 * 3)]
             ) <= tol
           )
         )
       }
     )
     testthat::test_that(
-      paste(text, "MedStd"),
-      {
+      desc = paste(text, "MedStd"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.0854
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         delta_t <- 2
-        total <- expm::expm(delta_t * phi)
+        total <- expm::expm(x = delta_t * phi)
         total_cov <- simStateSpace::LinSDECovEta(
           phi = phi,
           sigma = sigma
@@ -213,12 +152,12 @@ lapply(
         for (j in 1:3) {
           for (i in 1:3) {
             total_std[i, j] <- (
-              sqrt(total_cov[j, j]) * total[i, j]
-            ) * (1 / sqrt(total_cov[i, i]))
+              sqrt(x = total_cov[j, j]) * total[i, j]
+            ) * (1 / sqrt(x = total_cov[i, i]))
           }
         }
         testthat::expect_true(
-          (
+          object = (
             answer - MedStd(
               phi = phi,
               sigma = sigma,
@@ -232,27 +171,13 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "plot error"),
-      {
+      desc = paste(text, "plot error"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.0854
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         med <- MedStd(
           phi = phi,
           sigma = sigma,
@@ -261,10 +186,10 @@ lapply(
           to = "y",
           med = "m"
         )
-        print(med)
-        summary(med)
-        plot(med)
-        plot(med, col = 1:3)
+        print(x = med)
+        summary(object = med)
+        plot(x = med)
+        plot(x = med, col = 1:3)
         med <- MedStd(
           phi = phi,
           sigma = sigma,
@@ -273,17 +198,17 @@ lapply(
           to = "y",
           med = "m"
         )
-        print(med)
-        summary(med)
+        print(x = med)
+        summary(object = med)
         testthat::expect_error(
-          plot(med)
+          object = plot(x = med)
         )
         total <- TotalStd(
           phi = phi,
           sigma = sigma,
           delta_t = 2
         )
-        print(total)
+        print(x = total)
       }
     )
   },

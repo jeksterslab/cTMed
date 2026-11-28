@@ -288,61 +288,18 @@ summary.ctmedboot <- function(object,
                               type = "pc",
                               digits = 4,
                               ...) {
-  ci <- .BootCI(
+  .SummaryCI(
     object = object,
+    ci = .BootCI(
+      object = object,
+      alpha = alpha,
+      type = type
+    ),
     alpha = alpha,
+    digits = digits,
+    class = "summary.ctmedboot",
     type = type
   )
-  ci <- do.call(
-    what = "rbind",
-    args = ci
-  )
-  effect <- rownames(ci)
-  ci <- as.data.frame(
-    ci
-  )
-  if (object$args$network) {
-    ci$variable <- effect
-  } else {
-    ci$effect <- effect
-  }
-  rownames(ci) <- NULL
-  varnames <- colnames(ci)
-  p <- dim(ci)[2]
-  varnames <- varnames[c(p, 1:(p - 1))]
-  ci <- ci[, varnames]
-  print_summary <- ci
-  num_cols <- sapply(
-    X = print_summary,
-    FUN = is.numeric
-  )
-  print_summary[num_cols] <- lapply(
-    X = print_summary[num_cols],
-    FUN = round,
-    digits = digits
-  )
-  attr(
-    x = ci,
-    which = "fit"
-  ) <- object
-  attr(
-    x = ci,
-    which = "print_summary"
-  ) <- print_summary
-  attr(
-    x = ci,
-    which = "alpha"
-  ) <- alpha
-  attr(
-    x = ci,
-    which = "type"
-  ) <- type
-  attr(
-    x = ci,
-    which = "digits"
-  ) <- digits
-  class(ci) <- "summary.ctmedboot"
-  ci
 }
 
 #' @noRd
@@ -350,55 +307,9 @@ summary.ctmedboot <- function(object,
 #' @exportS3Method print summary.ctmedboot
 print.summary.ctmedboot <- function(x,
                                     ...) {
-  print_summary <- attr(
-    x = x,
-    which = "print_summary"
+  .PrintCI(
+    x = x
   )
-  object <- attr(
-    x = x,
-    which = "fit"
-  )
-  type <- attr(
-    x = x,
-    which = "type"
-  )
-  cat("Call:\n")
-  base::print(object$call)
-  if (object$args$network) {
-    if (object$args$type == "total") {
-      cat(
-        paste0(
-          "\nTotal Effect Centrality\n",
-          "type = ", type, "\n"
-        )
-      )
-    }
-    if (object$args$type == "direct") {
-      cat(
-        paste0(
-          "\nDirect Effect Centrality\n",
-          "type = ", type, "\n"
-        )
-      )
-    }
-    if (object$args$type == "indirect") {
-      cat(
-        paste0(
-          "\nIndirect Effect Centrality\n",
-          "type = ", type, "\n"
-        )
-      )
-    }
-  } else {
-    cat(
-      paste0(
-        "\nTotal, Direct, and Indirect Effects\n",
-        "type = ", type, "\n"
-      )
-    )
-  }
-  print(print_summary)
-  invisible(x)
 }
 
 #' Bootstrap Method Confidence Intervals
@@ -537,48 +448,21 @@ confint.ctmedboot <- function(object,
                               level = 0.95,
                               type = "pc",
                               ...) {
-  if (is.null(parm)) {
+  if (is.null(x = parm)) {
     parm <- seq_len(
-      length(object$output[[1]]$est) - 1
+      length.out = length(x = object$output[[1]]$est) - 1
     )
   }
-  ci <- .BootCI(
+  .ConfintCI(
     object = object,
-    alpha = 1 - level[1],
-    type = type
+    ci = .BootCI(
+      object = object,
+      alpha = 1 - level[1],
+      type = type
+    ),
+    parm = parm,
+    cols = c(1, 5, 6) # always z
   )
-  ci <- lapply(
-    X = ci,
-    FUN = function(i) {
-      out <- i[parm, c(1, 5, 6), drop = FALSE] # always z
-      varnames <- colnames(out)
-      varnames <- gsub(
-        pattern = "%",
-        replacement = " %",
-        x = varnames
-      )
-      colnames(out) <- varnames
-      out
-    }
-  )
-  ci <- do.call(
-    what = "rbind",
-    args = ci
-  )
-  effect <- rownames(ci)
-  ci <- as.data.frame(
-    ci
-  )
-  if (object$args$network) {
-    ci$variable <- effect
-  } else {
-    ci$effect <- effect
-  }
-  rownames(ci) <- NULL
-  varnames <- colnames(ci)
-  p <- dim(ci)[2]
-  varnames <- varnames[c(p, 1:(p - 1))]
-  ci[, varnames]
 }
 
 #' Plot Method for an Object of Class `ctmedboot`
@@ -705,28 +589,10 @@ plot.ctmedboot <- function(x,
                            col = NULL,
                            type = "pc",
                            ...) {
-  if (x$args$network) {
-    .PlotCentralCI(
-      object = x,
-      alpha = alpha,
-      col = col
-    )
-  } else {
-    if (x$fun == "BootMed" || x$fun == "BootMedStd") {
-      .PlotMedCI(
-        object = x,
-        alpha = alpha,
-        col = col,
-        type = type
-      )
-    }
-    if (x$fun == "BootBeta" || x$fun == "BootBetaStd") {
-      .PlotBetaCI(
-        object = x,
-        alpha = alpha,
-        col = col,
-        type = type
-      )
-    }
-  }
+  .PlotCI(
+    x = x,
+    alpha = alpha,
+    col = col,
+    type = type
+  )
 }

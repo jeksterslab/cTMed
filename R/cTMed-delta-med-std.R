@@ -9,7 +9,7 @@
 #' for the standardized total, direct, and indirect effects
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' or a range of time intervals
 #' using the first-order stochastic differential equation model's
@@ -23,44 +23,44 @@
 #' ## Delta Method
 #'   Let \eqn{\boldsymbol{\theta}} be
 #'   a vector that combines
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)},
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)},
 #'   that is,
 #'   the elements of the \eqn{\boldsymbol{\Phi}} matrix
 #'   in vector form sorted column-wise and
-#'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)},
+#'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)},
 #'   that is,
 #'   the unique elements of the \eqn{\boldsymbol{\Sigma}} matrix
 #'   in vector form sorted column-wise.
 #'   Let \eqn{\hat{\boldsymbol{\theta}}} be
 #'   a vector that combines
-#'   \eqn{\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)} and
-#'   \eqn{\mathrm{vech} \left( \hat{\boldsymbol{\Sigma}} \right)}.
+#'   \eqn{\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)} and
+#'   \eqn{\operatorname{vech} \left( \hat{\boldsymbol{\Sigma}} \right)}.
 #'   By the multivariate central limit theory,
-#'   the function \eqn{\mathbf{g}}
+#'   the function \eqn{\boldsymbol{g}}
 #'   using \eqn{\hat{\boldsymbol{\theta}}} as input
 #'   can be expressed as:
 #'
 #'   \deqn{
 #'   	\sqrt{n}
 #'   	\left(
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	-
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	\right)
 #'   	\xrightarrow[]{
-#'   		\mathrm{D}
+#'   		\operatorname{D}
 #'   	}
 #'   	\mathcal{N}
 #'   	\left(
 #'   	0,
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\boldsymbol{\Gamma}
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right)
 #'   }
 #'
-#'   where \eqn{\mathbf{J}} is the matrix of first-order derivatives
-#'   of the function \eqn{\mathbf{g}}
+#'   where \eqn{\boldsymbol{J}} is the matrix of first-order derivatives
+#'   of the function \eqn{\boldsymbol{g}}
 #'   with respect to the elements of \eqn{\boldsymbol{\theta}}
 #'   and
 #'   \eqn{\boldsymbol{\Gamma}}
@@ -69,26 +69,26 @@
 #'
 #'   From the former,
 #'   we can derive the distribution of
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
 #'
 #'   \deqn{
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	\approx
 #'   	\mathcal{N}
 #'   	\left(
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	,
 #'   	n^{-1}
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\boldsymbol{\Gamma}
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right)
 #'   }
 #'
 #'   The uncertainty associated with the estimator
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 #'   is, therefore, given by
-#'   \eqn{n^{-1} \mathbf{J} \boldsymbol{\Gamma} \mathbf{J}^{\prime}} .
+#'   \eqn{n^{-1} \boldsymbol{J} \boldsymbol{\Gamma} \boldsymbol{J}^{\prime}} .
 #'   When \eqn{\boldsymbol{\Gamma}} is unknown,
 #'   by substitution,
 #'   we can use
@@ -99,19 +99,19 @@
 #'   for \eqn{n^{-1} \boldsymbol{\Gamma}}.
 #'   Therefore,
 #'   the sampling variance-covariance matrix of
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 #'   is given by
 #'
 #'   \deqn{
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	\approx
 #'   	\mathcal{N}
 #'   	\left(
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	,
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\hat{\mathbb{V}} \left( \hat{\boldsymbol{\theta}} \right)
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right) .
 #'   }
 #'
@@ -250,34 +250,34 @@ DeltaMedStd <- function(phi,
                         sigma_diag = FALSE,
                         ncores = NULL,
                         tol = 0.001) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
   }
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
     )
   )
-  from <- which(idx == from)
-  to <- which(idx == to)
+  from <- which(x = idx == from)
+  to <- which(x = idx == to)
   med <- sapply(
     X = med,
     FUN = function(x,
                    idx) {
-      which(idx == x)
+      which(x = idx == x)
     },
     idx = idx
   )
@@ -294,82 +294,28 @@ DeltaMedStd <- function(phi,
     method = "delta",
     network = FALSE
   )
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    R <- length(delta_t)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      output <- parallel::mclapply(
-        X = delta_t,
-        FUN = .DeltaMedStd,
-        phi = phi,
-        sigma = sigma,
-        vcov_theta = vcov_theta,
-        from = from,
-        to = to,
-        med = med,
-        sigma_diag = sigma_diag,
-        mc.cores = ncores
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      output <- parallel::parLapply(
-        cl = cl,
-        X = delta_t,
-        fun = .DeltaMedStd,
-        phi = phi,
-        sigma = sigma,
-        vcov_theta = vcov_theta,
-        from = from,
-        to = to,
-        med = med,
-        sigma_diag = sigma_diag
-      )
-    }
-    # nocov end
-  } else {
-    output <- lapply(
-      X = delta_t,
-      FUN = .DeltaMedStd,
-      phi = phi,
-      sigma = sigma,
-      vcov_theta = vcov_theta,
-      from = from,
-      to = to,
-      med = med,
-      sigma_diag = sigma_diag
-    )
-  }
-  names(output) <- delta_t
+  output <- .Lapply(
+    X = delta_t,
+    FUN = .DeltaMedStd,
+    phi = phi,
+    sigma = sigma,
+    vcov_theta = vcov_theta,
+    from = from,
+    to = to,
+    med = med,
+    sigma_diag = sigma_diag,
+    ncores = ncores
+  )
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "DeltaMedStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmeddelta",
-    class(out)
+    class(x = out)
   )
   out
 }

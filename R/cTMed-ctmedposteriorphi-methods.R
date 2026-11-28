@@ -11,25 +11,25 @@
 #' @export
 summary.ctmedposteriorphi <- function(object, # nocov start
                                       ...) {
-  varnames <- colnames(object[[1]])
-  p <- dim(object[[1]])[1]
+  varnames <- colnames(x = object[[1]])
+  p <- dim(x = object[[1]])[1]
   x <- do.call(
     what = "rbind",
     args = lapply(
       X = object,
       FUN = function(x) {
-        dim(x) <- NULL
+        dim(x = x) <- NULL
         x
       }
     )
   )
-  phi_vec <- colMeans(x)
+  phi_vec <- colMeans(x = x)
   phi <- matrix(
     data = phi_vec,
     nrow = p
   )
-  colnames(phi) <- rownames(phi) <- varnames
-  vcov_phi_vec <- stats::var(x)
+  colnames(x = phi) <- rownames(x = phi) <- varnames
+  vcov_phi_vec <- stats::var(x = x)
   list(
     phi = phi,
     vcov_phi_vec = vcov_phi_vec

@@ -117,7 +117,7 @@ summary.ctmedtraj <- function(object,
     x = out,
     which = "digits"
   ) <- digits
-  class(out) <- "summary.ctmedtraj"
+  class(x = out) <- "summary.ctmedtraj"
   out
 }
 
@@ -135,9 +135,9 @@ print.summary.ctmedtraj <- function(x,
     which = "fit"
   )
   cat("Call:\n")
-  base::print(object$call)
-  print(print_summary)
-  invisible(x)
+  base::print(x = object$call)
+  print(x = print_summary)
+  invisible(x = x)
 }
 
 #' Plot Method for an Object of Class `ctmedtraj`

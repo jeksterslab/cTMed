@@ -167,13 +167,13 @@ BootBetaStd <- function(phi,
                         delta_t,
                         ncores = NULL,
                         tol = 0.001) {
-  idx <- rownames(phi_hat)
+  idx <- rownames(x = phi_hat)
   stopifnot(
-    idx == colnames(phi_hat)
+    idx == colnames(x = phi_hat)
   )
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -197,16 +197,16 @@ BootBetaStd <- function(phi,
     delta_t = delta_t,
     ncores = ncores
   )
-  names(output) <- delta_t
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "BootBetaStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedboot",
-    class(out)
+    class(x = out)
   )
   out
 }

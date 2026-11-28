@@ -32,7 +32,7 @@ print.ctmedmcphi <- function(x,
                              ...) {
   if (x$fun == "MCPhi") {
     base::print(
-      lapply(
+      x = lapply(
         X = x$output,
         FUN = round,
         digits = digits
@@ -41,15 +41,15 @@ print.ctmedmcphi <- function(x,
   }
   if (x$fun == "MCPhiSigma") {
     base::print(
-      lapply(
+      x = lapply(
         X = x$output,
         FUN = function(x) {
           x[[1]] <- round(
-            x[[1]],
+            x = x[[1]],
             digits = digits
           )
           x[[2]] <- round(
-            x[[2]],
+            x = x[[2]],
             digits = digits
           )
           x

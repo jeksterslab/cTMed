@@ -8,12 +8,12 @@
 #' @details
 #' ## Monte Carlo Method
 #'   Let \eqn{\boldsymbol{\theta}} be
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)},
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)},
 #'   that is,
 #'   the elements of the \eqn{\boldsymbol{\Phi}} matrix
 #'   in vector form sorted column-wise.
 #'   Let \eqn{\hat{\boldsymbol{\theta}}} be
-#'   \eqn{\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
+#'   \eqn{\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
 #'   Based on the asymptotic properties of maximum likelihood estimators,
 #'   we can assume that estimators are normally distributed
 #'   around the population parameters.
@@ -47,7 +47,7 @@
 #' @inheritParams Indirect
 #' @param vcov_phi_vec Numeric matrix.
 #'   The sampling variance-covariance matrix of
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.
 #' @param R Positive integer.
 #'   Number of replications.
 #' @param test_phi Logical.
@@ -65,6 +65,10 @@
 #'   Consider using multiple cores
 #'   when number of replications `R`
 #'   is a large value.
+#'   With more than one core, limit the BLAS library to one thread
+#'   (for example, set the environment variable
+#'   `OPENBLAS_NUM_THREADS=1` before starting R);
+#'   otherwise the workers can oversubscribe the cores.
 #' @param seed Random seed.
 #'
 #' @return Returns an object
@@ -118,9 +122,9 @@ MCPhi <- function(phi,
                   test_phi = TRUE,
                   ncores = NULL,
                   seed = NULL) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi)
+    idx == colnames(x = phi)
   )
   args <- list(
     phi = phi,
@@ -131,80 +135,33 @@ MCPhi <- function(phi,
     seed = seed,
     method = "mc"
   )
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      if (!is.null(seed)) {
-        set.seed(seed)
-      }
-      output <- parallel::mclapply(
-        X = seq_len(R),
-        FUN = function(i) {
-          .MCPhiI(
-            phi = phi,
-            vcov_phi_vec_l = t(chol(vcov_phi_vec)),
-            test_phi = test_phi
-          )
-        },
-        mc.cores = ncores
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      if (!is.null(seed)) {
-        parallel::clusterSetRNGStream(
-          cl = cl,
-          iseed = seed
+  vcov_phi_vec_l <- t(x = chol(x = vcov_phi_vec))
+  output <- do.call(
+    what = "c",
+    args = .Lapply(
+      X = lapply(
+        X = .Chunks(
+          n = R,
+          ncores = ncores
+        ),
+        FUN = length
+      ),
+      FUN = function(x) {
+        .MCPhi(
+          phi = phi,
+          vcov_phi_vec_l = vcov_phi_vec_l,
+          r_n = x,
+          test_phi = test_phi
         )
-      }
-      output <- parallel::parLapply(
-        cl = cl,
-        X = seq_len(R),
-        fun = function(i) {
-          .MCPhiI(
-            phi = phi,
-            vcov_phi_vec_l = t(chol(vcov_phi_vec)),
-            test_phi = test_phi
-          )
-        }
-      )
-    }
-    # nocov end
-  } else {
-    if (!is.null(seed)) {
-      set.seed(seed)
-    }
-    output <- .MCPhi(
-      phi = phi,
-      vcov_phi_vec_l = t(chol(vcov_phi_vec)),
-      R = R,
-      test_phi = test_phi
+      },
+      ncores = ncores,
+      seed = seed
     )
-  }
+  )
   output <- lapply(
     X = output,
     FUN = function(x) {
-      colnames(x) <- rownames(x) <- idx
+      colnames(x = x) <- rownames(x = x) <- idx
       x
     }
   )
@@ -214,9 +171,9 @@ MCPhi <- function(phi,
     fun = "MCPhi",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmcphi",
-    class(out)
+    class(x = out)
   )
   out
 }

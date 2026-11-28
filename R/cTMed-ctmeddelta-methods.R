@@ -187,56 +187,16 @@ summary.ctmeddelta <- function(object,
                                alpha = 0.05,
                                digits = 4,
                                ...) {
-  ci <- .DeltaCI(
+  .SummaryCI(
     object = object,
-    alpha = alpha
+    ci = .DeltaCI(
+      object = object,
+      alpha = alpha
+    ),
+    alpha = alpha,
+    digits = digits,
+    class = "summary.ctmeddelta"
   )
-  ci <- do.call(
-    what = "rbind",
-    args = ci
-  )
-  effect <- rownames(ci)
-  ci <- as.data.frame(
-    ci
-  )
-  if (object$args$network) {
-    ci$variable <- effect
-  } else {
-    ci$effect <- effect
-  }
-  rownames(ci) <- NULL
-  varnames <- colnames(ci)
-  p <- dim(ci)[2]
-  varnames <- varnames[c(p, 1:(p - 1))]
-  ci <- ci[, varnames]
-  print_summary <- ci
-  num_cols <- sapply(
-    X = print_summary,
-    FUN = is.numeric
-  )
-  print_summary[num_cols] <- lapply(
-    X = print_summary[num_cols],
-    FUN = round,
-    digits = digits
-  )
-  attr(
-    x = ci,
-    which = "fit"
-  ) <- object
-  attr(
-    x = ci,
-    which = "print_summary"
-  ) <- print_summary
-  attr(
-    x = ci,
-    which = "alpha"
-  ) <- alpha
-  attr(
-    x = ci,
-    which = "digits"
-  ) <- digits
-  class(ci) <- "summary.ctmeddelta"
-  ci
 }
 
 #' @noRd
@@ -244,55 +204,9 @@ summary.ctmeddelta <- function(object,
 #' @exportS3Method print summary.ctmeddelta
 print.summary.ctmeddelta <- function(x,
                                      ...) {
-  print_summary <- attr(
-    x = x,
-    which = "print_summary"
+  .PrintCI(
+    x = x
   )
-  object <- attr(
-    x = x,
-    which = "fit"
-  )
-  cat("Call:\n")
-  base::print(object$call)
-  if (object$args$network) {
-    if (object$args$type == "total") {
-      cat(
-        paste0(
-          "\nTotal Effect Centrality\n"
-        )
-      )
-    }
-    if (object$args$type == "direct") {
-      cat(
-        paste0(
-          "\nDirect Effect Centrality\n"
-        )
-      )
-    }
-    if (object$args$type == "indirect") {
-      cat(
-        paste0(
-          "\nIndirect Effect Centrality\n"
-        )
-      )
-    }
-  } else {
-    if (object$fun == "DeltaMed" || object$fun == "DeltaMedStd") {
-      cat(
-        paste0(
-          "\nTotal, Direct, and Indirect Effects\n\n"
-        )
-      )
-    } else {
-      cat(
-        paste0(
-          "\nElements of the matrix of lagged coefficients\n\n"
-        )
-      )
-    }
-  }
-  print(print_summary)
-  invisible(x)
 }
 
 #' Delta Method Confidence Intervals
@@ -380,47 +294,20 @@ confint.ctmeddelta <- function(object,
                                parm = NULL,
                                level = 0.95,
                                ...) {
-  if (is.null(parm)) {
+  if (is.null(x = parm)) {
     parm <- seq_along(
-      object$output[[1]]$est
+      along.with = object$output[[1]]$est
     )
   }
-  ci <- .DeltaCI(
+  .ConfintCI(
     object = object,
-    alpha = 1 - level[1]
+    ci = .DeltaCI(
+      object = object,
+      alpha = 1 - level[1]
+    ),
+    parm = parm,
+    cols = c(1, 6, 7) # always z
   )
-  ci <- lapply(
-    X = ci,
-    FUN = function(i) {
-      out <- i[parm, c(1, 6, 7), drop = FALSE] # always z
-      varnames <- colnames(out)
-      varnames <- gsub(
-        pattern = "%",
-        replacement = " %",
-        x = varnames
-      )
-      colnames(out) <- varnames
-      out
-    }
-  )
-  ci <- do.call(
-    what = "rbind",
-    args = ci
-  )
-  effect <- rownames(ci)
-  ci <- as.data.frame(
-    ci
-  )
-  if (object$args$network) {
-    ci$variable <- effect
-  } else {
-    ci$effect <- effect
-  }
-  rownames(ci) <- NULL
-  varnames <- colnames(ci)
-  p <- dim(ci)[2]
-  varnames <- varnames[c(p, 1:(p - 1))]
-  ci[, varnames]
 }
 
 #' Plot Method for an Object of Class `ctmeddelta`
@@ -497,26 +384,9 @@ plot.ctmeddelta <- function(x,
                             alpha = 0.05,
                             col = NULL,
                             ...) {
-  if (x$args$network) {
-    .PlotCentralCI(
-      object = x,
-      alpha = alpha,
-      col = col
-    )
-  } else {
-    if (x$fun == "DeltaMed" || x$fun == "DeltaMedStd") {
-      .PlotMedCI(
-        object = x,
-        alpha = alpha,
-        col = col
-      )
-    }
-    if (x$fun == "DeltaBeta" || x$fun == "DeltaBetaStd") {
-      .PlotBetaCI(
-        object = x,
-        alpha = alpha,
-        col = col
-      )
-    }
-  }
+  .PlotCI(
+    x = x,
+    alpha = alpha,
+    col = col
+  )
 }

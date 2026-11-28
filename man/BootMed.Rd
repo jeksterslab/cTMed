@@ -40,7 +40,11 @@ If \code{ncores = NULL},
 use a single core.
 Consider using multiple cores
 when number of replications \code{R}
-is a large value.}
+is a large value.
+With more than one core, limit the BLAS library to one thread
+(for example, set the environment variable
+\code{OPENBLAS_NUM_THREADS=1} before starting R);
+otherwise the workers can oversubscribe the cores.}
 
 \item{tol}{Numeric.
 Smallest possible time interval to allow.}
@@ -67,7 +71,7 @@ sampling distribution
 of the total, direct and indirect effects
 of the independent variable \eqn{X}
 on the dependent variable \eqn{Y}
-through mediator variables \eqn{\mathbf{m}}
+through mediator variables \eqn{\boldsymbol{m}}
 over a specific time interval \eqn{\Delta t}
 or a range of time intervals
 using the first-order stochastic differential equation model

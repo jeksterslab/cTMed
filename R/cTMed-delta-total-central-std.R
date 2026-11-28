@@ -17,44 +17,44 @@
 #' ## Delta Method
 #'   Let \eqn{\boldsymbol{\theta}} be
 #'   a vector that combines
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)},
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)},
 #'   that is,
 #'   the elements of the \eqn{\boldsymbol{\Phi}} matrix
 #'   in vector form sorted column-wise and
-#'   \eqn{\mathrm{vech} \left( \boldsymbol{\Sigma} \right)},
+#'   \eqn{\operatorname{vech} \left( \boldsymbol{\Sigma} \right)},
 #'   that is,
 #'   the unique elements of the \eqn{\boldsymbol{\Sigma}} matrix
 #'   in vector form sorted column-wise.
 #'   Let \eqn{\hat{\boldsymbol{\theta}}} be
 #'   a vector that combines
-#'   \eqn{\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)} and
-#'   \eqn{\mathrm{vech} \left( \hat{\boldsymbol{\Sigma}} \right)}.
+#'   \eqn{\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)} and
+#'   \eqn{\operatorname{vech} \left( \hat{\boldsymbol{\Sigma}} \right)}.
 #'   By the multivariate central limit theory,
-#'   the function \eqn{\mathbf{g}}
+#'   the function \eqn{\boldsymbol{g}}
 #'   using \eqn{\hat{\boldsymbol{\theta}}} as input
 #'   can be expressed as:
 #'
 #'   \deqn{
 #'   	\sqrt{n}
 #'   	\left(
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	-
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	\right)
 #'   	\xrightarrow[]{
-#'   		\mathrm{D}
+#'   		\operatorname{D}
 #'   	}
 #'   	\mathcal{N}
 #'   	\left(
 #'   	0,
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\boldsymbol{\Gamma}
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right)
 #'   }
 #'
-#'   where \eqn{\mathbf{J}} is the matrix of first-order derivatives
-#'   of the function \eqn{\mathbf{g}}
+#'   where \eqn{\boldsymbol{J}} is the matrix of first-order derivatives
+#'   of the function \eqn{\boldsymbol{g}}
 #'   with respect to the elements of \eqn{\boldsymbol{\theta}}
 #'   and
 #'   \eqn{\boldsymbol{\Gamma}}
@@ -63,26 +63,26 @@
 #'
 #'   From the former,
 #'   we can derive the distribution of
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
 #'
 #'   \deqn{
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	\approx
 #'   	\mathcal{N}
 #'   	\left(
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	,
 #'   	n^{-1}
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\boldsymbol{\Gamma}
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right)
 #'   }
 #'
 #'   The uncertainty associated with the estimator
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 #'   is, therefore, given by
-#'   \eqn{n^{-1} \mathbf{J} \boldsymbol{\Gamma} \mathbf{J}^{\prime}} .
+#'   \eqn{n^{-1} \boldsymbol{J} \boldsymbol{\Gamma} \boldsymbol{J}^{\prime}} .
 #'   When \eqn{\boldsymbol{\Gamma}} is unknown,
 #'   by substitution,
 #'   we can use
@@ -93,19 +93,19 @@
 #'   for \eqn{n^{-1} \boldsymbol{\Gamma}}.
 #'   Therefore,
 #'   the sampling variance-covariance matrix of
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 #'   is given by
 #'
 #'   \deqn{
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	\approx
 #'   	\mathcal{N}
 #'   	\left(
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	,
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\hat{\mathbb{V}} \left( \hat{\boldsymbol{\theta}} \right)
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right) .
 #'   }
 #'
@@ -236,25 +236,25 @@ DeltaTotalCentralStd <- function(phi,
                                  sigma_diag = FALSE,
                                  ncores = NULL,
                                  tol = 0.001) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi),
-    is.matrix(sigma),
-    all(dim(sigma) == dim(phi))
+    idx == colnames(x = phi),
+    is.matrix(x = sigma),
+    all(dim(x = sigma) == dim(x = phi))
   )
   q <- if (sigma_diag) {
-    length(.Vec(phi)) + length(diag(sigma))
+    length(x = .Vec(phi)) + length(x = diag(x = sigma))
   } else {
-    length(.Vec(phi)) + length(.Vech(sigma))
+    length(x = .Vec(phi)) + length(x = .Vech(sigma))
   }
   stopifnot(
-    is.matrix(vcov_theta),
-    all(dim(vcov_theta) == c(q, q))
+    is.matrix(x = vcov_theta),
+    all(dim(x = vcov_theta) == c(q, q))
   )
   type <- "total"
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -272,76 +272,26 @@ DeltaTotalCentralStd <- function(phi,
     type = type,
     standardized = TRUE
   )
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    R <- length(delta_t)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      output <- parallel::mclapply(
-        X = delta_t,
-        FUN = .DeltaCentralStd,
-        phi = phi,
-        sigma = sigma,
-        vcov_theta = vcov_theta,
-        sigma_diag = sigma_diag,
-        type = type,
-        mc.cores = ncores
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      output <- parallel::parLapply(
-        cl = cl,
-        X = delta_t,
-        fun = .DeltaCentralStd,
-        phi = phi,
-        sigma = sigma,
-        vcov_theta = vcov_theta,
-        sigma_diag = sigma_diag,
-        type = type
-      )
-    }
-    # nocov end
-  } else {
-    output <- lapply(
-      X = delta_t,
-      FUN = .DeltaCentralStd,
-      phi = phi,
-      sigma = sigma,
-      vcov_theta = vcov_theta,
-      sigma_diag = sigma_diag,
-      type = type
-    )
-  }
-  names(output) <- delta_t
+  output <- .Lapply(
+    X = delta_t,
+    FUN = .DeltaCentralStd,
+    phi = phi,
+    sigma = sigma,
+    vcov_theta = vcov_theta,
+    sigma_diag = sigma_diag,
+    type = type,
+    ncores = ncores
+  )
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "DeltaTotalCentralStd",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmeddelta",
-    class(out)
+    class(x = out)
   )
   out
 }

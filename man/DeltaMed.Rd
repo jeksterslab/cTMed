@@ -18,7 +18,7 @@ pertaining to the variables in the system.}
 
 \item{vcov_phi_vec}{Numeric matrix.
 The sampling variance-covariance matrix of
-\eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)}.}
+\eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)}.}
 
 \item{delta_t}{Vector of positive numbers.
 Time interval
@@ -38,7 +38,11 @@ Number of cores to use.
 If \code{ncores = NULL},
 use a single core.
 Consider using multiple cores
-when the length of \code{delta_t} is long.}
+when the length of \code{delta_t} is long.
+With more than one core, limit the BLAS library to one thread
+(for example, set the environment variable
+\code{OPENBLAS_NUM_THREADS=1} before starting R);
+otherwise the workers can oversubscribe the cores.}
 
 \item{tol}{Numeric.
 Smallest possible time interval to allow.}
@@ -67,7 +71,7 @@ sampling variance-covariance matrix
 for the total, direct, and indirect effects
 of the independent variable \eqn{X}
 on the dependent variable \eqn{Y}
-through mediator variables \eqn{\mathbf{m}}
+through mediator variables \eqn{\boldsymbol{m}}
 over a specific time interval \eqn{\Delta t}
 or a range of time intervals
 using the first-order stochastic differential equation model's
@@ -80,38 +84,38 @@ See \code{\link[=Total]{Total()}},
 \subsection{Delta Method}{
 
 Let \eqn{\boldsymbol{\theta}} be
-\eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)},
+\eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)},
 that is,
 the elements of the \eqn{\boldsymbol{\Phi}} matrix
 in vector form sorted column-wise.
 Let \eqn{\hat{\boldsymbol{\theta}}} be
-\eqn{\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
+\eqn{\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
 By the multivariate central limit theory,
-the function \eqn{\mathbf{g}}
+the function \eqn{\boldsymbol{g}}
 using \eqn{\hat{\boldsymbol{\theta}}} as input
 can be expressed as:
 
 \deqn{
   	\sqrt{n}
   	\left(
-  	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+  	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
   	-
-  	\mathbf{g} \left( \boldsymbol{\theta} \right)
+  	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
   	\right)
   	\xrightarrow[]{
-  		\mathrm{D}
+  		\operatorname{D}
   	}
   	\mathcal{N}
   	\left(
   	0,
-  	\mathbf{J}
+  	\boldsymbol{J}
   	\boldsymbol{\Gamma}
-  	\mathbf{J}^{\prime}
+  	\boldsymbol{J}^{\prime}
   	\right)
   }
 
-where \eqn{\mathbf{J}} is the matrix of first-order derivatives
-of the function \eqn{\mathbf{g}}
+where \eqn{\boldsymbol{J}} is the matrix of first-order derivatives
+of the function \eqn{\boldsymbol{g}}
 with respect to the elements of \eqn{\boldsymbol{\theta}}
 and
 \eqn{\boldsymbol{\Gamma}}
@@ -120,26 +124,26 @@ is the asymptotic variance-covariance matrix of
 
 From the former,
 we can derive the distribution of
-\eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
+\eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
 
 \deqn{
-  	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+  	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
   	\approx
   	\mathcal{N}
   	\left(
-  	\mathbf{g} \left( \boldsymbol{\theta} \right)
+  	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
   	,
   	n^{-1}
-  	\mathbf{J}
+  	\boldsymbol{J}
   	\boldsymbol{\Gamma}
-  	\mathbf{J}^{\prime}
+  	\boldsymbol{J}^{\prime}
   	\right)
   }
 
 The uncertainty associated with the estimator
-\eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+\eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 is, therefore, given by
-\eqn{n^{-1} \mathbf{J} \boldsymbol{\Gamma} \mathbf{J}^{\prime}} .
+\eqn{n^{-1} \boldsymbol{J} \boldsymbol{\Gamma} \boldsymbol{J}^{\prime}} .
 When \eqn{\boldsymbol{\Gamma}} is unknown,
 by substitution,
 we can use
@@ -150,19 +154,19 @@ that is,
 for \eqn{n^{-1} \boldsymbol{\Gamma}}.
 Therefore,
 the sampling variance-covariance matrix of
-\eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+\eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 is given by
 
 \deqn{
-  	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+  	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
   	\approx
   	\mathcal{N}
   	\left(
-  	\mathbf{g} \left( \boldsymbol{\theta} \right)
+  	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
   	,
-  	\mathbf{J}
+  	\boldsymbol{J}
   	\hat{\mathbb{V}} \left( \hat{\boldsymbol{\theta}} \right)
-  	\mathbf{J}^{\prime}
+  	\boldsymbol{J}^{\prime}
   	\right) .
   }
 }

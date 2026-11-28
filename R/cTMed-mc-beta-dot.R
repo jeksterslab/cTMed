@@ -1,3 +1,19 @@
+#' Monte Carlo Draws of the Total Effect Matrix
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @inheritParams .Draws
+#' @param phi Numeric matrix.
+#'   Drift matrix.
+#' @param vcov_phi_vec Numeric matrix.
+#'   Sampling variance-covariance matrix of `vec(phi)`.
+#' @param test_phi Logical.
+#'   If `TRUE`, keep only draws with a stable drift matrix.
+#'
+#' @return See `.Draws()`.
+#'
+#' @keywords cTMed internal
+#' @noRd
 .MCBeta <- function(phi,
                     vcov_phi_vec,
                     delta_t,
@@ -5,173 +21,17 @@
                     test_phi = TRUE,
                     ncores = NULL,
                     seed = NULL) {
-  varnames <- colnames(phi)
-  x <- expand.grid(
-    to = varnames,
-    from = varnames
-  )
-  varnames <- c(
-    sapply(
-      X = seq_len(dim(x)[1]),
-      FUN = function(i) {
-        paste0("from ", x[i, 2], " to ", x[i, 1])
-      }
+  .BetaDraws(
+    delta_t = delta_t,
+    varnames = colnames(x = phi),
+    phi_hat = phi,
+    mc = list(
+      phi = phi,
+      vcov_phi_vec_l = t(x = chol(x = vcov_phi_vec)),
+      test_phi = test_phi
     ),
-    "interval"
+    R = R,
+    ncores = ncores,
+    seed = seed
   )
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      # generate phi
-      if (!is.null(seed)) {
-        set.seed(seed)
-      }
-      phis <- parallel::mclapply(
-        X = seq_len(R),
-        FUN = function(i) {
-          .MCPhiI(
-            phi = phi,
-            vcov_phi_vec_l = t(chol(vcov_phi_vec)),
-            test_phi = test_phi
-          )
-        },
-        mc.cores = ncores
-      )
-      output <- lapply(
-        X = delta_t,
-        FUN = function(i) {
-          thetahatstar <- parallel::mclapply(
-            X = phis,
-            FUN = .TotalDeltaT,
-            delta_t = i,
-            mc.cores = ncores
-          )
-          thetahatstar <- do.call(
-            what = "rbind",
-            args = thetahatstar
-          )
-          colnames(thetahatstar) <- varnames
-          est <- .TotalDeltaT(
-            phi = phi,
-            delta_t = i
-          )
-          names(est) <- varnames
-          list(
-            delta_t = i,
-            est = est,
-            thetahatstar = thetahatstar
-          )
-        }
-      )
-    } else {
-      # generate phi
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      if (!is.null(seed)) {
-        parallel::clusterSetRNGStream(
-          cl = cl,
-          iseed = seed
-        )
-      }
-      phis <- parallel::parLapply(
-        cl = cl,
-        X = seq_len(R),
-        fun = function(i) {
-          .MCPhiI(
-            phi = phi,
-            vcov_phi_vec_l = t(chol(vcov_phi_vec)),
-            test_phi = test_phi
-          )
-        }
-      )
-      output <- lapply(
-        X = delta_t,
-        FUN = function(i) {
-          thetahatstar <- parallel::parLapply(
-            cl = cl,
-            X = phis,
-            fun = .TotalDeltaT,
-            delta_t = i
-          )
-          thetahatstar <- do.call(
-            what = "rbind",
-            args = thetahatstar
-          )
-          colnames(thetahatstar) <- varnames
-          est <- .TotalDeltaT(
-            phi = phi,
-            delta_t = i
-          )
-          names(est) <- varnames
-          list(
-            delta_t = i,
-            est = est,
-            thetahatstar = thetahatstar
-          )
-        }
-      )
-    }
-    # nocov end
-  } else {
-    # generate phi
-    if (!is.null(seed)) {
-      set.seed(seed)
-    }
-    phis <- lapply(
-      X = seq_len(R),
-      FUN = function(i) {
-        .MCPhiI(
-          phi = phi,
-          vcov_phi_vec_l = t(chol(vcov_phi_vec)),
-          test_phi = test_phi
-        )
-      }
-    )
-    output <- lapply(
-      X = delta_t,
-      FUN = function(i) {
-        thetahatstar <- lapply(
-          X = phis,
-          FUN = .TotalDeltaT,
-          delta_t = i
-        )
-        thetahatstar <- do.call(
-          what = "rbind",
-          args = thetahatstar
-        )
-        colnames(thetahatstar) <- varnames
-        est <- .TotalDeltaT(
-          phi = phi,
-          delta_t = i
-        )
-        names(est) <- varnames
-        list(
-          delta_t = i,
-          est = est,
-          thetahatstar = thetahatstar
-        )
-      }
-    )
-  }
-  output
 }

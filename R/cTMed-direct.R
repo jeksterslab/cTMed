@@ -4,7 +4,7 @@
 #' This function computes the direct effect
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' using the first-order stochastic differential equation model's
 #' drift matrix \eqn{\boldsymbol{\Phi}}.
@@ -12,24 +12,24 @@
 #' @details The direct effect
 #'   of the independent variable \eqn{X}
 #'   on the dependent variable \eqn{Y}
-#'   relative to some mediator variables \eqn{\mathbf{m}}
+#'   relative to some mediator variables \eqn{\boldsymbol{m}}
 #'   is given by
 #'   \deqn{
-#'     \mathrm{Direct}_{{\Delta t}_{i, j}}
+#'     \operatorname{Direct}_{{\Delta t}_{i, j}}
 #'     =
 #'     \exp
 #'     \left(
 #'       \Delta t
-#'       \mathbf{D}
+#'       \boldsymbol{D}
 #'       \boldsymbol{\Phi}
-#'       \mathbf{D}
+#'       \boldsymbol{D}
 #'     \right)_{i, j}
 #'   }
 #'   where
 #'   \eqn{\boldsymbol{\Phi}} denotes the drift matrix,
-#'   \eqn{\mathbf{D}} a diagonal matrix
+#'   \eqn{\boldsymbol{D}} a diagonal matrix
 #'   where the diagonal elements corresponding
-#'   to mediator variables \eqn{\mathbf{m}}
+#'   to mediator variables \eqn{\boldsymbol{m}}
 #'   are set to zero and the rest to one,
 #'   \eqn{i} the row index of \eqn{Y} in \eqn{\boldsymbol{\Phi}},
 #'   \eqn{j} the column index of \eqn{X} in \eqn{\boldsymbol{\Phi}}, and
@@ -39,7 +39,7 @@
 #'
 #'   The measurement model is given by
 #'   \deqn{
-#'     \mathbf{y}_{i, t}
+#'     \boldsymbol{y}_{i, t}
 #'     =
 #'     \boldsymbol{\nu}
 #'     +
@@ -48,18 +48,18 @@
 #'     +
 #'     \boldsymbol{\varepsilon}_{i, t},
 #'     \quad
-#'     \mathrm{with}
+#'     \operatorname{with}
 #'     \quad
 #'     \boldsymbol{\varepsilon}_{i, t}
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
+#'     \boldsymbol{0},
 #'     \boldsymbol{\Theta}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{y}_{i, t}},
+#'   \eqn{\boldsymbol{y}_{i, t}},
 #'   \eqn{\boldsymbol{\eta}_{i, t}},
 #'   and
 #'   \eqn{\boldsymbol{\varepsilon}_{i, t}}
@@ -70,7 +70,7 @@
 #'   and
 #'   \eqn{\boldsymbol{\Theta}}
 #'   are model parameters.
-#'   \eqn{\mathbf{y}_{i, t}}
+#'   \eqn{\boldsymbol{y}_{i, t}}
 #'   represents a vector of observed random variables,
 #'   \eqn{\boldsymbol{\eta}_{i, t}}
 #'   a vector of latent random variables,
@@ -93,20 +93,20 @@
 #'     \boldsymbol{\varepsilon}_{i, t}
 #'     =
 #'     \boldsymbol{\Theta}^{\frac{1}{2}}
-#'     \mathbf{z}_{i, t},
+#'     \boldsymbol{z}_{i, t},
 #'     \quad
-#'     \mathrm{with}
+#'     \operatorname{with}
 #'     \quad
-#'     \mathbf{z}_{i, t}
+#'     \boldsymbol{z}_{i, t}
 #'     \sim
 #'     \mathcal{N}
 #'     \left(
-#'     \mathbf{0},
-#'     \mathbf{I}
+#'     \boldsymbol{0},
+#'     \boldsymbol{I}
 #'     \right)
 #'   }
 #'   where
-#'   \eqn{\mathbf{z}_{i, t}} is a vector of
+#'   \eqn{\boldsymbol{z}_{i, t}} is a vector of
 #'   independent standard normal random variables and
 #'   \eqn{
 #'     \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)
@@ -129,7 +129,7 @@
 #'     +
 #'     \boldsymbol{\Sigma}^{\frac{1}{2}}
 #'     \mathrm{d}
-#'     \mathbf{W}_{i, t}
+#'     \boldsymbol{W}_{i, t}
 #'   }
 #'   where
 #'   \eqn{\boldsymbol{\iota}}
@@ -203,15 +203,15 @@ Direct <- function(phi,
                    from,
                    to,
                    med) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
@@ -230,13 +230,13 @@ Direct <- function(phi,
   output <- .Direct(
     phi = phi,
     delta_t = delta_t,
-    from = which(idx == from),
-    to = which(idx == to),
+    from = which(x = idx == from),
+    to = which(x = idx == to),
     med = sapply(
       X = med,
       FUN = function(x,
                      idx) {
-        which(idx == x)
+        which(x = idx == x)
       },
       idx = idx
     )
@@ -247,9 +247,9 @@ Direct <- function(phi,
     fun = "Direct",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedeffect",
-    class(out)
+    class(x = out)
   )
   out
 }

@@ -54,8 +54,8 @@ print.ctmedeffect <- function(x,
                               digits = 4,
                               ...) {
   base::print(
-    round(
-      x$output,
+    x = round(
+      x = x$output,
       digits = digits
     )
   )

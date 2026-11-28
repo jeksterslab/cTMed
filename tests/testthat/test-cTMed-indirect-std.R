@@ -5,38 +5,19 @@ lapply(
                  text,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
     testthat::test_that(
-      paste(text, "IndirectStd"),
-      {
+      desc = paste(text, "IndirectStd"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.4283
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         delta_t <- 2
         testthat::expect_true(
-          (
+          object = (
             answer - IndirectStd(
               phi = phi,
               sigma = sigma,
@@ -50,30 +31,16 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "MedStd"),
-      {
+      desc = paste(text, "MedStd"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.4283
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         delta_t <- 2
         testthat::expect_true(
-          (
+          object = (
             answer - MedStd(
               phi = phi,
               sigma = sigma,
@@ -87,27 +54,13 @@ lapply(
       }
     )
     testthat::test_that(
-      paste(text, "plot error"),
-      {
+      desc = paste(text, "plot error"),
+      code = {
         testthat::skip_on_cran()
         answer <- 0.4283
-        phi <- matrix(
-          data = c(
-            -0.357, 0.771, -0.450,
-            0.0, -0.511, 0.729,
-            0, 0, -0.693
-          ),
-          nrow = 3
-        )
-        colnames(phi) <- rownames(phi) <- c("x", "m", "y")
-        sigma <- matrix(
-          data = c(
-            0.24455556, 0.02201587, -0.05004762,
-            0.02201587, 0.07067800, 0.01539456,
-            -0.05004762, 0.01539456, 0.07553061
-          ),
-          nrow = 3
-        )
+        phi <- .FixturePhi()
+        colnames(x = phi) <- rownames(x = phi) <- c("x", "m", "y")
+        sigma <- .FixtureSigma()
         delta_t <- 2
         med <- MedStd(
           phi = phi,
@@ -117,10 +70,10 @@ lapply(
           to = "y",
           med = "m"
         )
-        print(med)
-        summary(med)
-        plot(med)
-        plot(med, col = 1:3)
+        print(x = med)
+        summary(object = med)
+        plot(x = med)
+        plot(x = med, col = 1:3)
         med <- Med(
           phi = phi,
           delta_t = 1,
@@ -128,10 +81,10 @@ lapply(
           to = "y",
           med = "m"
         )
-        print(med)
-        summary(med)
+        print(x = med)
+        summary(object = med)
         testthat::expect_error(
-          plot(med)
+          object = plot(x = med)
         )
         indirect <- IndirectStd(
           phi = phi,
@@ -141,7 +94,7 @@ lapply(
           to = "y",
           med = "m"
         )
-        print(indirect)
+        print(x = indirect)
       }
     )
   },

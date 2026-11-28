@@ -38,7 +38,7 @@ The total effect matrix
 over a specific time interval \eqn{\Delta t}
 is given by
 \deqn{
-    \mathrm{Total}_{\Delta t}
+    \operatorname{Total}_{\Delta t}
     =
     \exp
     \left(
@@ -53,7 +53,7 @@ where
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\nu}
     +
@@ -62,18 +62,18 @@ The measurement model is given by
     +
     \boldsymbol{\varepsilon}_{i, t},
     \quad
-    \mathrm{with}
+    \operatorname{with}
     \quad
     \boldsymbol{\varepsilon}_{i, t}
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Theta}
     \right)
   }
 where
-\eqn{\mathbf{y}_{i, t}},
+\eqn{\boldsymbol{y}_{i, t}},
 \eqn{\boldsymbol{\eta}_{i, t}},
 and
 \eqn{\boldsymbol{\varepsilon}_{i, t}}
@@ -84,7 +84,7 @@ and
 and
 \eqn{\boldsymbol{\Theta}}
 are model parameters.
-\eqn{\mathbf{y}_{i, t}}
+\eqn{\boldsymbol{y}_{i, t}}
 represents a vector of observed random variables,
 \eqn{\boldsymbol{\eta}_{i, t}}
 a vector of latent random variables,
@@ -107,20 +107,20 @@ is given by
     \boldsymbol{\varepsilon}_{i, t}
     =
     \boldsymbol{\Theta}^{\frac{1}{2}}
-    \mathbf{z}_{i, t},
+    \boldsymbol{z}_{i, t},
     \quad
-    \mathrm{with}
+    \operatorname{with}
     \quad
-    \mathbf{z}_{i, t}
+    \boldsymbol{z}_{i, t}
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
-    \mathbf{I}
+    \boldsymbol{0},
+    \boldsymbol{I}
     \right)
   }
 where
-\eqn{\mathbf{z}_{i, t}} is a vector of
+\eqn{\boldsymbol{z}_{i, t}} is a vector of
 independent standard normal random variables and
 \eqn{
     \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)
@@ -143,7 +143,7 @@ The dynamic structure is given by
     +
     \boldsymbol{\Sigma}^{\frac{1}{2}}
     \mathrm{d}
-    \mathbf{W}_{i, t}
+    \boldsymbol{W}_{i, t}
   }
 where
 \eqn{\boldsymbol{\iota}}

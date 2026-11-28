@@ -9,7 +9,7 @@
 #' of the total, direct and indirect effects
 #' of the independent variable \eqn{X}
 #' on the dependent variable \eqn{Y}
-#' through mediator variables \eqn{\mathbf{m}}
+#' through mediator variables \eqn{\boldsymbol{m}}
 #' over a specific time interval \eqn{\Delta t}
 #' or a range of time intervals
 #' using the posterior distribution
@@ -134,37 +134,37 @@ PosteriorMed <- function(phi,
                          ncores = NULL,
                          tol = 0.001) {
   stopifnot(
-    is.list(phi),
-    is.matrix(phi[[1]])
+    is.list(x = phi),
+    is.matrix(x = phi[[1]])
   )
-  idx <- rownames(phi[[1]])
+  idx <- rownames(x = phi[[1]])
   stopifnot(
-    idx == colnames(phi[[1]]),
-    length(from) == 1,
-    length(to) == 1,
+    idx == colnames(x = phi[[1]]),
+    length(x = from) == 1,
+    length(x = to) == 1,
     from %in% idx,
     to %in% idx
   )
-  for (i in seq_along(med)) {
+  for (i in seq_along(along.with = med)) {
     stopifnot(
       med[i] %in% idx
     )
   }
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
     )
   )
-  from <- which(idx == from)
-  to <- which(idx == to)
+  from <- which(x = idx == from)
+  to <- which(x = idx == to)
   med <- sapply(
     X = med,
     FUN = function(x,
                    idx) {
-      which(idx == x)
+      which(x = idx == x)
     },
     idx = idx
   )
@@ -186,16 +186,16 @@ PosteriorMed <- function(phi,
     med = med,
     ncores = ncores
   )
-  names(output) <- delta_t
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "PosteriorMed",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmedmc",
-    class(out)
+    class(x = out)
   )
   out
 }

@@ -103,7 +103,7 @@ summary.ctmedmed <- function(object,
       ,
       c(
         "interval",
-        colnames(object$args$phi)
+        colnames(x = object$args$phi)
       ),
       drop = FALSE
     ]
@@ -135,7 +135,7 @@ summary.ctmedmed <- function(object,
     x = out,
     which = "digits"
   ) <- digits
-  class(out) <- "summary.ctmedmed"
+  class(x = out) <- "summary.ctmedmed"
   out
 }
 
@@ -153,7 +153,7 @@ print.summary.ctmedmed <- function(x,
     which = "fit"
   )
   cat("Call:\n")
-  base::print(object$call)
+  base::print(x = object$call)
   if (object$args$network) {
     if (object$args$type == "total") {
       cat(
@@ -183,8 +183,8 @@ print.summary.ctmedmed <- function(x,
       )
     )
   }
-  print(print_summary)
-  invisible(x)
+  print(x = print_summary)
+  invisible(x = x)
 }
 
 #' Plot Method for an Object of Class `ctmedmed`

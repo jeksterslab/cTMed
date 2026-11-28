@@ -15,38 +15,38 @@
 #'
 #' ## Delta Method
 #'   Let \eqn{\boldsymbol{\theta}} be
-#'   \eqn{\mathrm{vec} \left( \boldsymbol{\Phi} \right)},
+#'   \eqn{\operatorname{vec} \left( \boldsymbol{\Phi} \right)},
 #'   that is,
 #'   the elements of the \eqn{\boldsymbol{\Phi}} matrix
 #'   in vector form sorted column-wise.
 #'   Let \eqn{\hat{\boldsymbol{\theta}}} be
-#'   \eqn{\mathrm{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
+#'   \eqn{\operatorname{vec} \left( \hat{\boldsymbol{\Phi}} \right)}.
 #'   By the multivariate central limit theory,
-#'   the function \eqn{\mathbf{g}}
+#'   the function \eqn{\boldsymbol{g}}
 #'   using \eqn{\hat{\boldsymbol{\theta}}} as input
 #'   can be expressed as:
 #'
 #'   \deqn{
 #'   	\sqrt{n}
 #'   	\left(
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	-
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	\right)
 #'   	\xrightarrow[]{
-#'   		\mathrm{D}
+#'   		\operatorname{D}
 #'   	}
 #'   	\mathcal{N}
 #'   	\left(
 #'   	0,
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\boldsymbol{\Gamma}
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right)
 #'   }
 #'
-#'   where \eqn{\mathbf{J}} is the matrix of first-order derivatives
-#'   of the function \eqn{\mathbf{g}}
+#'   where \eqn{\boldsymbol{J}} is the matrix of first-order derivatives
+#'   of the function \eqn{\boldsymbol{g}}
 #'   with respect to the elements of \eqn{\boldsymbol{\theta}}
 #'   and
 #'   \eqn{\boldsymbol{\Gamma}}
@@ -55,26 +55,26 @@
 #'
 #'   From the former,
 #'   we can derive the distribution of
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)} as follows:
 #'
 #'   \deqn{
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	\approx
 #'   	\mathcal{N}
 #'   	\left(
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	,
 #'   	n^{-1}
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\boldsymbol{\Gamma}
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right)
 #'   }
 #'
 #'   The uncertainty associated with the estimator
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 #'   is, therefore, given by
-#'   \eqn{n^{-1} \mathbf{J} \boldsymbol{\Gamma} \mathbf{J}^{\prime}} .
+#'   \eqn{n^{-1} \boldsymbol{J} \boldsymbol{\Gamma} \boldsymbol{J}^{\prime}} .
 #'   When \eqn{\boldsymbol{\Gamma}} is unknown,
 #'   by substitution,
 #'   we can use
@@ -85,19 +85,19 @@
 #'   for \eqn{n^{-1} \boldsymbol{\Gamma}}.
 #'   Therefore,
 #'   the sampling variance-covariance matrix of
-#'   \eqn{\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)}
+#'   \eqn{\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)}
 #'   is given by
 #'
 #'   \deqn{
-#'   	\mathbf{g} \left( \hat{\boldsymbol{\theta}} \right)
+#'   	\boldsymbol{g} \left( \hat{\boldsymbol{\theta}} \right)
 #'   	\approx
 #'   	\mathcal{N}
 #'   	\left(
-#'   	\mathbf{g} \left( \boldsymbol{\theta} \right)
+#'   	\boldsymbol{g} \left( \boldsymbol{\theta} \right)
 #'   	,
-#'   	\mathbf{J}
+#'   	\boldsymbol{J}
 #'   	\hat{\mathbb{V}} \left( \hat{\boldsymbol{\theta}} \right)
-#'   	\mathbf{J}^{\prime}
+#'   	\boldsymbol{J}^{\prime}
 #'   	\right) .
 #'   }
 #'
@@ -109,6 +109,10 @@
 #'   use a single core.
 #'   Consider using multiple cores
 #'   when the length of `delta_t` is long.
+#'   With more than one core, limit the BLAS library to one thread
+#'   (for example, set the environment variable
+#'   `OPENBLAS_NUM_THREADS=1` before starting R);
+#'   otherwise the workers can oversubscribe the cores.
 #' @inheritParams Med
 #' @inheritParams MCMed
 #' @inherit Indirect references
@@ -204,14 +208,14 @@ DeltaTotalCentral <- function(phi,
                               delta_t,
                               ncores = NULL,
                               tol = 0.001) {
-  idx <- rownames(phi)
+  idx <- rownames(x = phi)
   stopifnot(
-    idx == colnames(phi)
+    idx == colnames(x = phi)
   )
   type <- "total"
   delta_t <- sort(
-    unique(
-      pmax(
+    x = unique(
+      x = pmax(
         delta_t,
         tol
       )
@@ -226,70 +230,24 @@ DeltaTotalCentral <- function(phi,
     network = TRUE,
     type = type
   )
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    R <- length(delta_t)
-    if (ncores > R) {
-      ncores <- R
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
-  }
-  if (par) {
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      output <- parallel::mclapply(
-        X = delta_t,
-        FUN = .DeltaCentral,
-        phi = phi,
-        vcov_phi_vec = vcov_phi_vec,
-        type = type,
-        mc.cores = ncores
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl)
-      )
-      output <- parallel::parLapply(
-        cl = cl,
-        X = delta_t,
-        fun = .DeltaCentral,
-        phi = phi,
-        vcov_phi_vec = vcov_phi_vec,
-        type = type
-      )
-    }
-    # nocov end
-  } else {
-    output <- lapply(
-      X = delta_t,
-      FUN = .DeltaCentral,
-      phi = phi,
-      vcov_phi_vec = vcov_phi_vec,
-      type = type
-    )
-  }
-  names(output) <- delta_t
+  output <- .Lapply(
+    X = delta_t,
+    FUN = .DeltaCentral,
+    phi = phi,
+    vcov_phi_vec = vcov_phi_vec,
+    type = type,
+    ncores = ncores
+  )
+  names(x = output) <- delta_t
   out <- list(
     call = match.call(),
     args = args,
     fun = "DeltaTotalCentral",
     output = output
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "ctmeddelta",
-    class(out)
+    class(x = out)
   )
   out
 }

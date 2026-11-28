@@ -92,7 +92,7 @@
 #' @family Continuous-Time Mediation Functions
 #' @keywords cTMed plot
 #' @noRd
-# nolint start: cyclocomp_linter
+# nolint start: cyclocomp_linter. Reason: one plot with many options.
 .PlotCentralCI <- function(object,
                            alpha = 0.05,
                            col = NULL,
@@ -100,7 +100,7 @@
   stopifnot(
     type %in% c("pc", "bc")
   )
-  if (length(object$output) == 1) {
+  if (length(x = object$output) == 1) {
     stop(
       paste0(
         "The input argument \'object\' only has a single `delta_t` value.",
@@ -110,7 +110,7 @@
       )
     )
   }
-  stopifnot(length(alpha) == 1)
+  stopifnot(length(x = alpha) == 1)
   stopifnot(
     alpha > 0 && alpha < 1
   )
@@ -144,7 +144,7 @@
       what = "rbind",
       args = ci
     )
-    colnames(ci) <- c(
+    colnames(x = ci) <- c(
       "interval",
       "est",
       "se",
@@ -163,7 +163,7 @@
       what = "rbind",
       args = ci
     )
-    colnames(ci) <- c(
+    colnames(x = ci) <- c(
       "interval",
       "est",
       "se",
@@ -181,7 +181,7 @@
       what = "rbind",
       args = ci
     )
-    colnames(ci) <- c(
+    colnames(x = ci) <- c(
       "interval",
       "est",
       "se",
@@ -191,17 +191,17 @@
       "ul"
     )
   }
-  effect <- rownames(ci)
+  effect <- rownames(x = ci)
   ci <- as.data.frame(
-    ci
+    x = ci
   )
   ci$effect <- effect
-  rownames(ci) <- NULL
+  rownames(x = ci) <- NULL
   effect <- unique(
-    ci$effect
+    x = ci$effect
   )
-  if (is.null(col)) {
-    col <- grDevices::rainbow(length(effect))
+  if (is.null(x = col)) {
+    col <- grDevices::rainbow(n = length(x = effect))
   }
   if (object$args$type == "total") {
     type <- " Total Effect Centrality of "
@@ -215,7 +215,7 @@
   foo <- function(effect,
                   col,
                   ci) {
-    ci <- ci[which(ci$effect == effect), ]
+    ci <- ci[which(x = ci$effect == effect), ]
     main <- paste0(
       (1 - alpha) * 100,
       "% CI for the",
@@ -235,7 +235,7 @@
       ylab = ylab,
       main = main
     )
-    for (i in seq_along(ci$interval)) {
+    for (i in seq_along(along.with = ci$interval)) {
       if (!(ci$ll[i] <= 0 && 0 <= ci$ul[i])) {
         graphics::segments(
           x0 = ci$interval[i],
@@ -276,13 +276,13 @@
       lwd = 2
     )
   }
-  for (i in seq_along(effect)) {
+  for (i in seq_along(along.with = effect)) {
     foo(
       effect = effect[i],
       col = col[i],
       ci = ci
     )
   }
-  invisible(NULL)
+  invisible(x = NULL)
 }
 # nolint end
